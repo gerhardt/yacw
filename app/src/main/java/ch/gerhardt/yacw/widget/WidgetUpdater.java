@@ -574,9 +574,14 @@ public final class WidgetUpdater {
 
     public static String weatherLine(Context c, WeatherData w) {
         StringBuilder b = new StringBuilder(Units.tempWithUnit(c, w.temp));
-        if (Prefs.bool(c, Prefs.SHOW_COND_TEXT, true)) b.append("  ").append(c.getString(w.cond.text));
+        if (Prefs.bool(c, Prefs.SHOW_COND_TEXT, true)) b.append("  ").append(condText(c, w));
         if (!w.alerts.isEmpty() && Prefs.bool(c, Prefs.SWA_ICON, true)) b.append("  ⚠");
         return b.toString();
+    }
+
+    /** Current condition as shown next to the temperature on the clock widgets, e.g. "(Cloudy)". */
+    private static String condText(Context c, WeatherData w) {
+        return c.getString(R.string.weather_cond_in_widget, c.getString(w.cond.text));
     }
 
     private static void wideWeather(Context c, RemoteViews v, WidgetStyle s, WeatherData w, boolean show, int id, boolean preview) {
@@ -596,7 +601,7 @@ public final class WidgetUpdater {
             v.setImageViewBitmap(R.id.wide_weather_icon, WeatherIcons.bitmap(c, w.cond, w.isDay, s.weatherIcons, s.cWeather, isz));
             setText(v, R.id.wide_temp, Units.temp(c, w.temp), big, s.cWeather);
             if (Prefs.bool(c, Prefs.SHOW_COND_TEXT, true)) {
-                String cond = c.getString(w.cond.text);
+                String cond = condText(c, w);
                 if (!w.alerts.isEmpty() && Prefs.bool(c, Prefs.SWA_ICON, true)) cond += "  ⚠";
                 setText(v, R.id.wide_cond, cond, s.dateSp, s.cWeather);
             } else {

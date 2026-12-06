@@ -286,4 +286,6 @@
     <string name="seconds_now_shown">Seconds are shown again (SYSTEM fonts only)</string>
     <string name="seconds_now_hidden">Seconds are hidden (SYSTEM fonts only)</string>
     <string name="pref_clockSize">Clock size</string>
+    <!-- current condition next to the temperature on the clock widgets -->
+    <string name="weather_cond_in_widget" translatable="false">(%1$s)</string>
 </resources>

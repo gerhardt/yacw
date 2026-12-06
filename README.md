@@ -180,7 +180,7 @@ The sections follow in this order. Each has a large header with an icon.
 | Weather → Weather icons | Monochromatic / Color / **Emoji (Unicode symbols)** |
 | Weather → Show air quality index | US AQI in the forecast window |
 | Weather → Invert low/high temperature | Order of the daily temperatures |
-| Weather → Show current condition text | e.g. "Cloudy" after the temperature |
+| Weather → Show current condition text | e.g. "(Cloudy)" after the temperature on the clock widgets |
 | Weather → Wide widget: show location / show last update time | on / off |
 | Weather → Semi-transparent forecast window | on / off |
 | Weather → Show unit settings button | *Units* button in the forecast window |
