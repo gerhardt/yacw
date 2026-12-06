@@ -13,7 +13,7 @@ A privacy-friendly digital clock and weather widget for Android.
 <img src="docs/screenshots/04_home_widgets.png" width="200" alt="Big, Tall, Small and Wide clock widgets">
 <img src="docs/screenshots/20_forecast_popup.png" width="200" alt="Forecast window">
 <img src="docs/screenshots/30_main_top.png" width="200" alt="Settings page with section tabs">
-<img src="docs/screenshots/37_time_font.png" width="200" alt="Time font chooser">
+<img src="docs/screenshots/37_time_font.png" width="200" alt="Time font chooser with all fonts">
 </p>
 <p>
 <img src="docs/screenshots/47_clock_size_maximal.png" width="200" alt="Clock size: Maximal">
