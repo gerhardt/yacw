@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ListPreference android:key="fw_forecastWidgetColors" android:title="@string/pref_weather_forecast_widget_colors" android:entries="@array/forecastWidgetColors" android:entryValues="@array/val2" android:defaultValue="0" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="fw_showBackplate" android:title="@string/pref_showBackplateTitle" android:defaultValue="true" app:iconSpaceReserved="false"/>
+    <ch.gerhardt.yacw.ui.pref.SliderPreference android:key="fw_textOpacity" android:title="@string/pref_textOpacity" app:minValue="0" app:maxValue="90" app:defValue="0" app:unit="%" app:iconSpaceReserved="false"/>
+    <ListPreference android:key="fw_weatherIcons" android:title="@string/pref_weatherIcons" android:entries="@array/weatherIconStyles" android:entryValues="@array/val3" android:defaultValue="1" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="fw_showFeelsLike" android:title="@string/pref_weather_forecast_widget_show_option" android:defaultValue="true" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="fw_showWind" android:title="@string/pref_weather_forecast_widget_show_wind" android:defaultValue="true" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="fw_showHumidity" android:title="@string/pref_weather_forecast_widget_show_humidity" android:defaultValue="true" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="fw_showPressure" android:title="@string/pref_weather_forecast_widget_show_pressure" android:defaultValue="true" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="fw_showAQI" android:title="@string/pref_weather_aqi" android:defaultValue="false" app:iconSpaceReserved="false"/>
+    <PreferenceCategory android:key="tapActions" android:title="@string/pref_section_taps" app:iconSpaceReserved="false">
+        <ListPreference android:key="fw_clickActionTop" android:title="@string/pref_clickActionForecastTop" android:entries="@array/forecastClickActions" android:entryValues="@array/val6" android:defaultValue="0" app:iconSpaceReserved="false"/>
+        <ListPreference android:key="fw_clickActionBottom" android:title="@string/pref_clickActionForecastBottom" android:entries="@array/forecastClickActions" android:entryValues="@array/val6" android:defaultValue="1" app:iconSpaceReserved="false"/>
+    </PreferenceCategory>
+</PreferenceScreen>

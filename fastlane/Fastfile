@@ -1,0 +1,32 @@
+# Fastlane configuration for YACW Clock – https://github.com/gerhardt/yacw
+# Usage:  bundle exec fastlane android <lane>
+
+default_platform(:android)
+
+platform :android do
+  desc "Build a debug APK"
+  lane :debug do
+    gradle(task: "clean assembleDebug")
+  end
+
+  desc "Build the (unsigned) release APK"
+  lane :build do
+    gradle(task: "clean assembleRelease")
+  end
+
+  desc "Upload the store listing (texts, icon, screenshots, changelogs) to Google Play – no binaries"
+  lane :metadata do
+    upload_to_play_store(
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_changelogs: false,
+      metadata_path: "fastlane/metadata/android"
+    )
+  end
+
+  desc "Build a signed bundle and upload it to the internal track (signing via ~/.gradle/gradle.properties or env)"
+  lane :internal do
+    gradle(task: "clean bundleRelease")
+    upload_to_play_store(track: "internal", metadata_path: "fastlane/metadata/android")
+  end
+end

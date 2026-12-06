@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only: lets the test scripts refresh all widgets with
+     adb shell am broadcast -n ch.gerhardt.yacw/.debug.RefreshReceiver -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <receiver android:name=".debug.RefreshReceiver" android:exported="true" />
+    </application>
+</manifest>

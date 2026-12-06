@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="val2"><item>0</item><item>1</item></string-array>
+    <string-array name="val3"><item>0</item><item>1</item><item>2</item></string-array>
+    <string-array name="val5"><item>0</item><item>1</item><item>2</item><item>3</item><item>4</item></string-array>
+    <string-array name="val6"><item>0</item><item>1</item><item>2</item><item>3</item><item>4</item><item>5</item></string-array>
+    <!-- shown as Top / Center / Bottom -->
+    <string-array name="val3x"><item>2</item><item>0</item><item>1</item></string-array>
+
+    <string-array name="appTheme_values"><item>Dark</item><item>Light</item><item>System default</item></string-array>
+    <string-array name="timeFormats"><item>System time format</item><item>12-hour</item><item>24-hour</item></string-array>
+    <string-array name="smallMinutesAlignments"><item>Top</item><item>Center</item><item>Bottom</item></string-array>
+    <string-array name="systemFontAmpmPosition"><item>Time area</item><item>Date area</item></string-array>
+    <string-array name="horAlignOptions"><item>Left</item><item>Center</item><item>Right</item></string-array>
+    <!-- android.view.Gravity values: LEFT=3, CENTER_HORIZONTAL=1, RIGHT=5 -->
+    <string-array name="horAlignVals"><item>3</item><item>1</item><item>5</item></string-array>
+
+    <string-array name="secondsTimeAlignments"><item>Left</item><item>Center</item></string-array>
+    <string-array name="timeMinSecSeparatorOptions"><item>Colon</item><item>Apostrophe</item><item>Space</item><item>None</item></string-array>
+    <string-array name="timeMinSecSeparatorVals"><item>0</item><item>3</item><item>1</item><item>2</item></string-array>
+
+    <string-array name="weatherProviders">
+        <item>Open-Meteo (worldwide, no key)</item>
+        <item>MeteoSwiss ICON-CH (Alps, no key)</item>
+        <item>MET Norway (worldwide, no key)</item>
+        <item>OpenWeatherMap (API key)</item>
+        <item>Tomorrow.io (API key)</item>
+        <item>Weather.com (API key)</item>
+    </string-array>
+    <string-array name="weatherProviders_values">
+        <item>openmeteo</item><item>meteoswiss</item><item>yrno</item><item>openweathermap</item><item>tomorrowio</item><item>weathercom</item>
+    </string-array>
+    <string-array name="weatherUpdateIntervals">
+        <item>Manual</item><item>Every 30 minutes</item><item>Every hour</item><item>Every 2 hours</item><item>Every 4 hours</item><item>Every 6 hours</item><item>Every 12 hours</item>
+    </string-array>
+    <string-array name="weatherUpdateIntervals_vals"><item>-1</item><item>0</item><item>1</item><item>2</item><item>4</item><item>6</item><item>12</item></string-array>
+    <string-array name="weatherLocationTypes"><item>Select city</item><item>Automatic (geolocation)</item></string-array>
+    <string-array name="weatherIconStyles"><item>Monochromatic</item><item>Color</item><item>Emoji (Unicode symbols)</item></string-array>
+    <string-array name="weatherTempFormats"><item>°F</item><item>°C</item></string-array>
+    <string-array name="weatherTempFormats_values"><item>f</item><item>c</item></string-array>
+    <string-array name="weatherWindSpeedFormats"><item>mph</item><item>km/h</item><item>m/s</item><item>kn</item></string-array>
+    <string-array name="weatherWindSpeedFormats_values"><item>mph</item><item>kph</item><item>mps</item><item>kn</item></string-array>
+    <string-array name="weatherAirPressureFormats"><item>inHg</item><item>mmHg</item><item>mbar</item><item>hPa</item></string-array>
+    <string-array name="weatherAirPressureFormats_values"><item>in</item><item>mmHg</item><item>mBar</item><item>hPa</item></string-array>
+    <string-array name="weatherPrecipitationFormats"><item>Inches (in)</item><item>mm / cm</item></string-array>
+    <string-array name="weatherPrecipitationFormats_values"><item>in</item><item>mm</item></string-array>
+
+    <string-array name="weather_notifications_icon_types"><item>Current temperature</item><item>Current condition</item></string-array>
+    <string-array name="weather_notifications_priority"><item>Minimum</item><item>Low</item><item>Normal</item><item>High</item><item>Maximum</item></string-array>
+    <string-array name="severeWeatherAlertDescrLanguages"><item>Country official language</item><item>English (if available)</item></string-array>
+
+    <string-array name="forecastWidgetColors"><item>Use clock widget colors</item><item>Use colors from \"App theme\"</item></string-array>
+    <string-array name="forecastClickActions">
+        <item>Show detailed weather forecast</item>
+        <item>Switch between Daily and Hourly forecast mode</item>
+        <item>Refresh weather info</item>
+        <item>Open custom weather app</item>
+        <item>Open widget settings</item>
+        <item>Do nothing</item>
+    </string-array>
+
+
+    <!-- Tap actions. The last entry, "Open another app…", opens an app picker. -->
+    <string-array name="clickActions">
+        <item>Open alarm app</item><item>Open calendar app</item><item>Open widget settings</item><item>Do nothing</item><item>Open another app…</item>
+    </string-array>
+    <string-array name="clickActionsBattery">
+        <item>Show power usage information</item><item>Open alarm app</item><item>Open calendar app</item><item>Open widget settings</item><item>Do nothing</item><item>Open another app…</item>
+    </string-array>
+    <string-array name="clickActionsWeather">
+        <item>Show weather forecast</item><item>Refresh weather info</item><item>Open custom weather app</item><item>Open widget settings</item><item>Do nothing</item><item>Open another app…</item>
+    </string-array>
+
+    <string-array name="aqi_us_categories">
+        <item>Good</item><item>Moderate</item><item>Unhealthy for Sensitive Groups</item><item>Unhealthy</item><item>Very Unhealthy</item><item>Hazardous</item>
+    </string-array>
+    <string-array name="displayMethods"><item>Automatic</item><item>TextClock (rendered by the launcher)</item><item>Bitmap (rendered by the app)</item></string-array>
+    <string-array name="clockSizes"><item>Small</item><item>Normal</item><item>Big</item><item>Bigger</item><item>Maximal</item></string-array>
+</resources>

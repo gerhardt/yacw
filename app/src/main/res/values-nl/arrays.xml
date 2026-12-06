@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nederlands: visible lists only; value arrays are not translated. -->
+<resources>
+    <string-array name="appTheme_values"><item>Donker</item><item>Licht</item><item>Systeemstandaard</item></string-array>
+    <string-array name="timeFormats"><item>Tijdnotatie van het systeem</item><item>12-uurs</item><item>24-uurs</item></string-array>
+    <string-array name="smallMinutesAlignments"><item>Boven</item><item>Midden</item><item>Onder</item></string-array>
+    <string-array name="systemFontAmpmPosition"><item>Bij de tijd</item><item>Bij de datum</item></string-array>
+    <string-array name="horAlignOptions"><item>Links</item><item>Midden</item><item>Rechts</item></string-array>
+    <string-array name="secondsTimeAlignments"><item>Links</item><item>Midden</item></string-array>
+    <string-array name="timeMinSecSeparatorOptions"><item>Dubbele punt</item><item>Apostrof</item><item>Spatie</item><item>Geen</item></string-array>
+    <string-array name="weatherProviders">
+        <item>Open-Meteo (wereldwijd, zonder sleutel)</item>
+        <item>MeteoSwiss ICON-CH (Alpen, zonder sleutel)</item>
+        <item>MET Norway (wereldwijd, zonder sleutel)</item>
+        <item>OpenWeatherMap (API-sleutel)</item>
+        <item>Tomorrow.io (API-sleutel)</item>
+        <item>Weather.com (API-sleutel)</item>
+    </string-array>
+    <string-array name="weatherUpdateIntervals">
+        <item>Handmatig</item><item>Elke 30 minuten</item><item>Elk uur</item><item>Elke 2 uur</item><item>Elke 4 uur</item><item>Elke 6 uur</item><item>Elke 12 uur</item>
+    </string-array>
+    <string-array name="weatherLocationTypes"><item>Stad kiezen</item><item>Automatisch (geolocatie)</item></string-array>
+    <string-array name="weatherIconStyles"><item>Eenkleurig</item><item>Kleur</item><item>Emoji (Unicode-symbolen)</item></string-array>
+    <string-array name="weatherTempFormats"><item>°F</item><item>°C</item></string-array>
+    <string-array name="weatherWindSpeedFormats"><item>mph</item><item>km/u</item><item>m/s</item><item>kn</item></string-array>
+    <string-array name="weatherAirPressureFormats"><item>inHg</item><item>mmHg</item><item>mbar</item><item>hPa</item></string-array>
+    <string-array name="weatherPrecipitationFormats"><item>Inch (in)</item><item>mm / cm</item></string-array>
+    <string-array name="weather_notifications_icon_types"><item>Huidige temperatuur</item><item>Huidig weer</item></string-array>
+    <string-array name="weather_notifications_priority"><item>Minimaal</item><item>Laag</item><item>Normaal</item><item>Hoog</item><item>Maximaal</item></string-array>
+    <string-array name="severeWeatherAlertDescrLanguages"><item>Officiële taal van het land</item><item>Engels (indien beschikbaar)</item></string-array>
+    <string-array name="forecastWidgetColors"><item>Kleuren van de klokwidget</item><item>Kleuren van het ‘App-thema’</item></string-array>
+    <string-array name="forecastClickActions">
+        <item>Uitgebreide weersverwachting tonen</item>
+        <item>Wisselen tussen verwachting per dag en per uur</item>
+        <item>Weer vernieuwen</item>
+        <item>Eigen weer-app openen</item>
+        <item>Widgetinstellingen openen</item>
+        <item>Niets doen</item>
+    </string-array>
+    <string-array name="clickActions">
+        <item>Wekker-app openen</item><item>Agenda-app openen</item><item>Widgetinstellingen openen</item><item>Niets doen</item><item>Andere app openen…</item>
+    </string-array>
+    <string-array name="clickActionsBattery">
+        <item>Energieverbruik tonen</item><item>Wekker-app openen</item><item>Agenda-app openen</item><item>Widgetinstellingen openen</item><item>Niets doen</item><item>Andere app openen…</item>
+    </string-array>
+    <string-array name="clickActionsWeather">
+        <item>Weersverwachting tonen</item><item>Weer vernieuwen</item><item>Eigen weer-app openen</item><item>Widgetinstellingen openen</item><item>Niets doen</item><item>Andere app openen…</item>
+    </string-array>
+    <string-array name="aqi_us_categories">
+        <item>Goed</item><item>Matig</item><item>Ongezond voor gevoelige groepen</item><item>Ongezond</item><item>Zeer ongezond</item><item>Gevaarlijk</item>
+    </string-array>
+    <string-array name="displayMethods"><item>Automatisch</item><item>TextClock (door de launcher getekend)</item><item>Bitmap (door de app getekend)</item></string-array>
+    <string-array name="clockSizes"><item>Klein</item><item>Normaal</item><item>Groot</item><item>Groter</item><item>Maximaal</item></string-array>
+</resources>

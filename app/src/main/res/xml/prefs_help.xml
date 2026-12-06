@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <Preference android:key="dlg_about" android:title="@string/pref_about" app:iconSpaceReserved="false"/>
+    <Preference android:key="dlg_help" android:title="@string/pref_menu_help" app:iconSpaceReserved="false"/>
+    <Preference android:key="dlg_email" android:title="@string/pref_menu_contact" app:iconSpaceReserved="false"/>
+    <Preference android:key="dlg_privacy" android:title="@string/consent_privacy_settings" app:iconSpaceReserved="false"/>
+    <Preference android:key="dlg_rate" android:summary="@string/pref_menu_rate_description" app:iconSpaceReserved="false"/>
+    <Preference android:key="dlg_licenses" android:title="@string/pref_licensesTitle" app:iconSpaceReserved="false"/>
+</PreferenceScreen>

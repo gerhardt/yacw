@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Svenska: visible lists only; value arrays are not translated. -->
+<resources>
+    <string-array name="appTheme_values"><item>Mörkt</item><item>Ljust</item><item>Systemstandard</item></string-array>
+    <string-array name="timeFormats"><item>Systemets tidsformat</item><item>12 timmar</item><item>24 timmar</item></string-array>
+    <string-array name="smallMinutesAlignments"><item>Överst</item><item>Mitten</item><item>Nederst</item></string-array>
+    <string-array name="systemFontAmpmPosition"><item>Vid tiden</item><item>Vid datumet</item></string-array>
+    <string-array name="horAlignOptions"><item>Vänster</item><item>Mitten</item><item>Höger</item></string-array>
+    <string-array name="secondsTimeAlignments"><item>Vänster</item><item>Mitten</item></string-array>
+    <string-array name="timeMinSecSeparatorOptions"><item>Kolon</item><item>Apostrof</item><item>Mellanslag</item><item>Ingen</item></string-array>
+    <string-array name="weatherProviders">
+        <item>Open-Meteo (hela världen, ingen nyckel)</item>
+        <item>MeteoSwiss ICON-CH (Alperna, ingen nyckel)</item>
+        <item>MET Norway (hela världen, ingen nyckel)</item>
+        <item>OpenWeatherMap (API-nyckel)</item>
+        <item>Tomorrow.io (API-nyckel)</item>
+        <item>Weather.com (API-nyckel)</item>
+    </string-array>
+    <string-array name="weatherUpdateIntervals">
+        <item>Manuellt</item><item>Var 30:e minut</item><item>Varje timme</item><item>Varannan timme</item><item>Var 4:e timme</item><item>Var 6:e timme</item><item>Var 12:e timme</item>
+    </string-array>
+    <string-array name="weatherLocationTypes"><item>Välj stad</item><item>Automatisk (geografisk plats)</item></string-array>
+    <string-array name="weatherIconStyles"><item>Enfärgade</item><item>Färg</item><item>Emoji (Unicode-symboler)</item></string-array>
+    <string-array name="weatherTempFormats"><item>°F</item><item>°C</item></string-array>
+    <string-array name="weatherWindSpeedFormats"><item>mph</item><item>km/h</item><item>m/s</item><item>knop</item></string-array>
+    <string-array name="weatherAirPressureFormats"><item>inHg</item><item>mmHg</item><item>mbar</item><item>hPa</item></string-array>
+    <string-array name="weatherPrecipitationFormats"><item>Tum (in)</item><item>mm / cm</item></string-array>
+    <string-array name="weather_notifications_icon_types"><item>Aktuell temperatur</item><item>Aktuellt väder</item></string-array>
+    <string-array name="weather_notifications_priority"><item>Minimal</item><item>Låg</item><item>Normal</item><item>Hög</item><item>Maximal</item></string-array>
+    <string-array name="severeWeatherAlertDescrLanguages"><item>Landets officiella språk</item><item>Engelska (om tillgängligt)</item></string-array>
+    <string-array name="forecastWidgetColors"><item>Klockwidgetens färger</item><item>Färger från ”Apptema”</item></string-array>
+    <string-array name="forecastClickActions">
+        <item>Visa detaljerad väderprognos</item>
+        <item>Växla mellan prognos per dag och per timme</item>
+        <item>Uppdatera vädret</item>
+        <item>Öppna egen väderapp</item>
+        <item>Öppna widgetinställningar</item>
+        <item>Gör ingenting</item>
+    </string-array>
+    <string-array name="clickActions">
+        <item>Öppna alarmappen</item><item>Öppna kalenderappen</item><item>Öppna widgetinställningar</item><item>Gör ingenting</item><item>Öppna en annan app…</item>
+    </string-array>
+    <string-array name="clickActionsBattery">
+        <item>Visa energianvändning</item><item>Öppna alarmappen</item><item>Öppna kalenderappen</item><item>Öppna widgetinställningar</item><item>Gör ingenting</item><item>Öppna en annan app…</item>
+    </string-array>
+    <string-array name="clickActionsWeather">
+        <item>Visa väderprognos</item><item>Uppdatera vädret</item><item>Öppna egen väderapp</item><item>Öppna widgetinställningar</item><item>Gör ingenting</item><item>Öppna en annan app…</item>
+    </string-array>
+    <string-array name="aqi_us_categories">
+        <item>Bra</item><item>Måttlig</item><item>Ohälsosam för känsliga grupper</item><item>Ohälsosam</item><item>Mycket ohälsosam</item><item>Farlig</item>
+    </string-array>
+    <string-array name="displayMethods"><item>Automatiskt</item><item>TextClock (ritas av startprogrammet)</item><item>Bitmapp (ritas av appen)</item></string-array>
+    <string-array name="clockSizes"><item>Liten</item><item>Normal</item><item>Stor</item><item>Större</item><item>Maximal</item></string-array>
+</resources>

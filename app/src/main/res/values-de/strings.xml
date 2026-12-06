@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- German translation. Keep the placeholders (%1$s, %1$d …) and the HTML tags of the English text. -->
+<resources>
+    <string name="app_name_long">YACW – Yet Another Clock Widget</string>
+
+    <!-- widget names -->
+    <string name="w_name_small">YACW Clock (2x2)</string>
+    <string name="w_name_wide">YACW Clock (4x1)</string>
+    <string name="w_name_big">YACW Clock (4x3)</string>
+    <string name="w_name_tall">YACW Clock (2x3)</string>
+    <string name="w_name_forecast">YACW Forecast (4x2)</string>
+    <string name="w_desc">Anpassbare Digitaluhr mit Datum, Wecker, Akkustand und Wetter</string>
+
+    <!-- main screen -->
+    <string name="previewWidgetSmall">Klein (2x2)</string>
+    <string name="previewWidgetWide">Breit (4x1)</string>
+    <string name="previewWidgetBig">Groß (4x3)</string>
+    <string name="previewWidgetTall">Hoch (2x3)</string>
+    <string name="previewWidgetForecast">Vorhersage</string>
+    <string name="more_info">Mehr erfahren</string>
+    <string name="allow">Erlauben</string>
+    <string name="warn_location_bg">Zugriff auf den &lt;b&gt;Standort&lt;/b&gt; „Immer erlauben“ sorgt für genauere Wettervorhersagen</string>
+    <string name="warn_location_none">Für das Wetter wird Zugriff auf deinen &lt;b&gt;Standort&lt;/b&gt; benötigt (oder wähle eine Stadt unter Wetter → Standort)</string>
+    <string name="warn_exact_alarm">Die gewählte Uhrzeit-Schriftart benötigt die Berechtigung &lt;b&gt;Wecker und Erinnerungen&lt;/b&gt;, um die Uhrzeit jede Minute zu aktualisieren</string>
+    <string name="warn_notifications">Wetterbenachrichtigungen benötigen die Berechtigung &lt;b&gt;Benachrichtigungen&lt;/b&gt;</string>
+    <string name="add_widget_title">Widget hinzufügen</string>
+    <string name="add_widget_how">Wie?</string>
+    <string name="add_widget_howto">Tippe lange auf eine freie Stelle des Startbildschirms, wähle „Widgets“ und suche nach „%1$s“. Ziehe das gewünschte Widget auf den Startbildschirm und passe dort die Größe an.</string>
+    <string name="loading">Wird geladen…</string>
+
+    <!-- sections / tabs -->
+    <string name="pref_section_general">Allgemein</string>
+    <string name="pref_section_fontSettings">Schrift</string>
+    <string name="pref_section_weather">Wetter</string>
+    <string name="pref_section_taps">Tipp-Aktionen</string>
+    <string name="pref_section_help">Info</string>
+    <string name="pref_section_seconds">Sekunden</string>
+    <string name="pref_notifications">Benachrichtigungen</string>
+
+    <string name="current_s">Aktuell: %1$s</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="use_defaults">Standardwerte</string>
+    <string name="none">keine</string>
+
+    <!-- General -->
+    <string name="pref_appThemeTitle">App-Design</string>
+    <string name="pref_widget_elements_title">Widget-Elemente</string>
+    <string name="pref_widget_elements_summary">Wähle, was auf den Widgets angezeigt wird</string>
+    <string name="pref_showDateTitle">Datum anzeigen</string>
+    <string name="pref_showAlarmTitle">Weckzeit anzeigen</string>
+    <string name="pref_showBatteryTitle">Akkustand anzeigen</string>
+    <string name="pref_showWeatherTitle">Wetterinformationen anzeigen</string>
+    <string name="pref_showBackplateTitle">Hintergrund anzeigen</string>
+    <string name="pref_wallpaperColors">Dynamische Farben aus dem Hintergrundbild</string>
+    <string name="pref_wallpaperColorsNote">Je nach Helligkeit deines Hintergrundbilds empfiehlt es sich, &lt;b&gt;Hintergrund anzeigen&lt;/b&gt; einzuschalten, damit der Text gut lesbar ist</string>
+    <string name="pref_wallpaperColorsUnsupported">Erfordert Android 12 oder neuer</string>
+    <string name="pref_backplateTransparency">Transparenz des Hintergrunds</string>
+    <string name="pref_timeFormatTitle">Zeitformat</string>
+    <string name="pref_showAmPm">AM / PM anzeigen</string>
+    <string name="pref_showLeadingZero">Führende Null anzeigen</string>
+    <string name="pref_dateFormatTitle">Datumsformat</string>
+    <string name="pref_dateFormatBoldDay">(Tag fett)</string>
+    <string name="xiaomi_next_alarm_time_fix">Xiaomi: Korrektur der nächsten Weckzeit</string>
+    <string name="pref_batterySyncServiceTitle">Akkustand-Synchronisierung</string>
+    <string name="pref_batterySyncServiceSummary">Ein Vordergrunddienst, der die Akkuanzeige im Widget immer aktuell hält\n\nZeigt eine dauerhafte Benachrichtigung, solange er aktiv ist</string>
+    <string name="pref_batterySyncServiceRunning">Akkustand-Synchronisierung läuft…</string>
+    <string name="pref_timeSyncServiceTitle">Uhrzeit-Synchronisierung</string>
+    <string name="pref_timeSyncServiceSummary">Ein Vordergrunddienst, der die Uhrzeit jede Minute aktualisiert, wenn die Berechtigung „Wecker und Erinnerungen“ nicht erteilt ist. Nur für Nicht-SYSTEM-Schriftarten nötig.\n\nZeigt eine dauerhafte Benachrichtigung, solange er aktiv ist</string>
+    <string name="pref_timeSyncServiceRunning">Uhrzeit-Synchronisierung läuft…</string>
+    <string name="pref_colorBackplateTitle">Farbe und Transparenz des Hintergrunds</string>
+    <string name="pref_cornersBackplateTitle">Abgerundete Ecken</string>
+    <string name="pref_widget_alignment">Ausrichtung und Abstände</string>
+    <string name="pref_horizontalAlignment">Horizontale Ausrichtung</string>
+    <string name="pref_wideWidgetAlignment">Breites Widget: vertikale Ausrichtung</string>
+    <string name="pref_itemVerticalPaddingTitle">Zusätzlicher vertikaler Abstand</string>
+    <string name="pref_itemVerticalPaddingSummary">Vergrößert den Abstand zwischen den Elementen und damit auch die Tippflächen</string>
+
+    <!-- Fonts -->
+    <string name="pref_timeFontTitle">Uhrzeit-Schriftart</string>
+    <string name="pref_useTimeFontEverywhere">%1$s für alle Elemente verwenden</string>
+    <string name="pref_useTimeFontEverywhereSummary">Datum, Weckzeit, Akkustand und Wetter verwenden die Uhrzeit-Schriftart</string>
+    <string name="pref_textColorsTitle">Textfarben</string>
+    <string name="pref_textOpacity">Texttransparenz</string>
+    <string name="pref_smallWTStitle">Schriftgröße: kleines und breites Widget</string>
+    <string name="pref_bigWTStitle">Schriftgröße: großes Widget</string>
+    <string name="pref_tallWTStitle">Schriftgröße: hohes Widget</string>
+    <string name="fnt_size_time">Uhrzeit</string>
+    <string name="fnt_size_date">Datum und Weckzeit</string>
+    <string name="fnt_size_summary">Uhrzeit: %1$d, Datum: %2$d</string>
+    <string name="pref_boldHours">Stunden fett</string>
+    <string name="pref_boldMinutes">Minuten fett</string>
+    <string name="pref_showColon">Doppelpunkt anzeigen</string>
+    <string name="pref_smallMinutes">Kleine Minuten</string>
+    <string name="pref_smallMinutesSummary">Verfügbar im kleinen, breiten und großen Widget</string>
+    <string name="pref_smallMinutesAlignment">Ausrichtung der kleinen Minuten</string>
+    <string name="pref_showTextShadowTitle">Textschatten anzeigen</string>
+    <string name="pref_amCapitalTitle">AM PM / am pm</string>
+    <string name="pref_amCapitalSummaryOn">AM PM</string>
+    <string name="pref_amCapitalSummaryOff">am pm</string>
+    <string name="pref_systemFontAmPmPosition">SYSTEM-Schriftarten: Position von AM/PM</string>
+    <string name="font_badge_system">SYSTEM</string>
+    <string name="font_badge_user">EIGENE</string>
+    <string name="font_show_all">Alle zeigen</string>
+    <string name="font_show_system">Nur SYSTEM</string>
+    <string name="font_install">Schriftarten installieren…</string>
+    <string name="font_showing_system">Es werden nur „SYSTEM“-Schriftarten angezeigt. SYSTEM-Schriftarten werden vom Launcher gezeichnet und zeigen nie eine falsche Uhrzeit.</string>
+    <string name="font_showing_all">Alle Schriftarten werden angezeigt. Nicht-SYSTEM-Schriftarten zeichnet die App selbst; sie benötigen die Berechtigung „Wecker und Erinnerungen“ (oder die Uhrzeit-Synchronisierung), um jede Minute aktualisiert zu werden. Tippe lange auf eine eigene Schriftart, um sie umzubenennen oder zu entfernen.</string>
+    <string name="font_installed">%1$d Schriftart(en) installiert</string>
+    <string name="font_install_bad">Keine gültige .TTF- / .OTF-Schriftdatei: %1$s</string>
+    <string name="font_manage_title">Schriftart „%1$s“ verwalten</string>
+    <string name="font_rename">Umbenennen</string>
+    <string name="font_remove">Entfernen</string>
+    <string name="font_remove_confirm">Schriftart „%1$s“ entfernen?</string>
+
+    <!-- Colors -->
+    <string name="pref_colorHoursTitle">Farbe der Stunden</string>
+    <string name="pref_colorSingleTitle">Eine Farbe für alles</string>
+    <string name="pref_colorSingleSummary"><b>Farbe der Stunden</b> für alle Elemente verwenden</string>
+    <string name="pref_colorMinutesTitle">Farbe der Minuten</string>
+    <string name="pref_colorSecondsTitle">Farbe der Sekunden</string>
+    <string name="pref_colorAmPmTitle">Farbe von AM/PM</string>
+    <string name="pref_color2_date">Farbe des Datums</string>
+    <string name="pref_color2_alarm">Farbe der nächsten Weckzeit</string>
+    <string name="pref_color2_battery">Farbe des Akkustands</string>
+    <string name="pref_color2_weather">Farbe der Wetterinfo</string>
+    <string name="color_hex">Hex</string>
+    <string name="color_dynamic_active">Dynamische Farben aus dem Hintergrundbild sind aktiv. Schalte sie aus, um eigene Farben zu wählen.</string>
+
+    <!-- Seconds -->
+    <string name="pref_timeShowSeconds">Sekunden anzeigen</string>
+    <string name="pref_timeShowSeconds_summary">Experimentelle Funktion</string>
+    <string name="pref_timeSecondsTimeAlignment">Sekunden: Ausrichtung der Uhrzeit</string>
+    <string name="pref_timeMinutesSecondsSeparator">Trennzeichen zwischen Minuten und Sekunden</string>
+    <string name="note_seconds_font">Sekunden werden nur mit SYSTEM-Schriftarten angezeigt, weil diese vom Launcher gezeichnet werden. Bei anderen Schriftarten sind die Sekunden ausgeblendet.</string>
+    <string name="note_seconds_size">Sekunden werden mit 50 % der Uhrzeit-Schriftgröße angezeigt.</string>
+
+    <!-- Weather -->
+    <string name="pref_weather_forecast_widget_settings">Einstellungen des Vorhersage-Widgets</string>
+    <string name="pref_weatherSourceTitle">Wetterquelle</string>
+    <string name="pref_weatherUpdateIntervalTitle">Aktualisierungsintervall</string>
+    <string name="pref_weatherLocationTypeTitle">Standort</string>
+    <string name="pref_weatherUnits">Einheiten</string>
+    <string name="pref_weatherIcons">Wettersymbole</string>
+    <string name="pref_weather_aqi">Luftqualitätsindex anzeigen</string>
+    <string name="pref_weather_aqi_details">Der Luftqualitätsindex (AQI) wird im Wettervorhersage-Fenster angezeigt</string>
+    <string name="pref_weatherInvertLowHighTemp">Tiefst-/Höchsttemperatur vertauschen</string>
+    <string name="pref_weatherShowCurrentConditionText">Aktuelle Wetterlage als Text anzeigen</string>
+    <string name="pref_weatherWideWidgetLocation">Breites Widget: Ort anzeigen</string>
+    <string name="pref_weatherWideWidgetUpdateTime">Breites Widget: Zeit der letzten Aktualisierung anzeigen</string>
+    <string name="pref_weatherSemitransparentForecast">Halbtransparentes Vorhersage-Fenster</string>
+    <string name="pref_weatherForecastShowChangeUnitsButton">Schaltfläche für Einheiten anzeigen</string>
+    <string name="pref_weatherForecastShowChangeUnitsButton_summary">Wettervorhersage-Fenster: Schaltfläche zum schnellen Wechseln der Maßeinheiten, z. B. Fahrenheit / Celsius</string>
+    <string name="pref_weatherNote">Hinweis: Unter <b>Tipp-Aktionen</b> - <b>Tipp-Aktion Wetter</b> legst du fest, was beim Tippen auf die Wetterinfo im Widget passiert</string>
+    <string name="pref_weather_notifications">Wetterbenachrichtigungen</string>
+    <string name="pref_weather_notifications_severe_weather">Unwetterwarnungen</string>
+    <string name="weather_unit_temperature">Temperatur</string>
+    <string name="weather_unit_wind_speed">Windgeschwindigkeit</string>
+    <string name="weather_unit_air_pressure">Luftdruck</string>
+    <string name="weather_unit_precipitation">Niederschlag</string>
+    <string name="api_key_title">API-Schlüssel für %1$s</string>
+    <string name="api_key_msg">%1$s benötigt einen persönlichen API-Schlüssel. Du erhältst ihn kostenlos unter %2$s; füge ihn unten ein. Der Schlüssel wird nur auf diesem Gerät gespeichert.</string>
+    <string name="api_key_msg_twc">Weather.com benötigt einen API-Schlüssel. Schlüssel erhalten in der Regel nur Besitzer einer eigenen Wetterstation, die Daten an Weather Underground sendet. Der Schlüssel wird nur auf diesem Gerät gespeichert.</string>
+    <string name="api_key_hint">API-Schlüssel</string>
+    <string name="api_key_missing">Kein API-Schlüssel für %1$s festgelegt</string>
+    <string name="city_search_title">Stadt wählen</string>
+    <string name="city_search_none">Keine Städte gefunden</string>
+    <string name="city_search_error">Suche fehlgeschlagen: %1$s</string>
+    <string name="weather_no_data">Keine Wetterdaten</string>
+    <string name="weather_updating">Wird aktualisiert…</string>
+    <string name="weather_error">Wetteraktualisierung fehlgeschlagen: %1$s</string>
+    <string name="weather_no_location">Standort nicht verfügbar</string>
+    <string name="weather_feels_like">Gefühlt</string>
+    <string name="weather_wind">Wind</string>
+    <string name="weather_humidity">Luftfeuchtigkeit</string>
+    <string name="weather_pressure">Luftdruck</string>
+    <string name="weather_sunrise">Sonnenaufgang</string>
+    <string name="weather_sunset">Sonnenuntergang</string>
+    <string name="weather_aqi">Luftqualität</string>
+    <string name="weather_precip">Niederschlag</string>
+    <string name="weather_hourly">Stündlich</string>
+    <string name="weather_daily">Täglich</string>
+    <string name="weather_today">Heute</string>
+    <string name="weather_updated">Aktualisiert %1$s</string>
+    <string name="weather_data_by">Wetterdaten: %1$s</string>
+    <string name="forecast_continue_to_website">Weiter zur Website von %1$s</string>
+    <string name="weather_alerts_title">Unwetterwarnungen</string>
+    <string name="weather_alert_until">Bis %1$s</string>
+    <string name="refresh">Aktualisieren</string>
+    <string name="units">Einheiten</string>
+
+    <!-- weather conditions -->
+    <string name="cond_clear">Klar</string>
+    <string name="cond_mostly_clear">Überwiegend klar</string>
+    <string name="cond_partly_cloudy">Teilweise bewölkt</string>
+    <string name="cond_cloudy">Bewölkt</string>
+    <string name="cond_fog">Nebel</string>
+    <string name="cond_drizzle">Nieselregen</string>
+    <string name="cond_rain">Regen</string>
+    <string name="cond_heavy_rain">Starker Regen</string>
+    <string name="cond_showers">Schauer</string>
+    <string name="cond_snow">Schnee</string>
+    <string name="cond_sleet">Schneeregen</string>
+    <string name="cond_thunder">Gewitter</string>
+    <string name="cond_hail">Hagel</string>
+    <string name="cond_wind">Windig</string>
+    <string name="cond_unknown">Unbekannt</string>
+
+    <!-- forecast widget -->
+    <string name="pref_weather_forecast_widget_colors">Text- und Hintergrundfarben</string>
+    <string name="pref_weather_forecast_widget_show_option">„Gefühlt“ anzeigen</string>
+    <string name="pref_weather_forecast_widget_show_wind">Wind anzeigen</string>
+    <string name="pref_weather_forecast_widget_show_humidity">Luftfeuchtigkeit anzeigen</string>
+    <string name="pref_weather_forecast_widget_show_pressure">Luftdruck anzeigen</string>
+    <string name="pref_clickActionForecastTop">Tipp-Aktion oberer Bereich</string>
+    <string name="pref_clickActionForecastBottom">Tipp-Aktion unterer Bereich</string>
+
+    <!-- weather notifications -->
+    <string name="pref_show_weather_notifications">Wetterbenachrichtigung anzeigen</string>
+    <string name="pref_show_weather_notifications_summary">Nach jeder Wetteraktualisierung eine Systembenachrichtigung anzeigen</string>
+    <string name="pref_weather_notifications_icon_type">Symbol in der Statusleiste</string>
+    <string name="pref_weather_notifications_forecast">Vorhersage anzeigen</string>
+    <string name="pref_weather_notifications_forecast_summary">Als erweiterbare Benachrichtigung mit 5-Tage-Vorhersage anzeigen</string>
+    <string name="pref_weather_notifications_persistent">Dauerhafte Benachrichtigung</string>
+    <string name="pref_weather_notifications_persistent_summary">Als laufende Benachrichtigung anzeigen, die sich nicht wegwischen lässt</string>
+    <string name="pref_weather_notifications_priority">Priorität</string>
+    <string name="pref_weather_notifications_severe_weather_warning_forecast">Warnsymbol im Vorhersage-Fenster</string>
+    <string name="pref_weather_notifications_severe_weather_warning_forecast_summary">Zeigt im Wettervorhersage-Fenster ein antippbares Warnsymbol, wenn eine oder mehrere Unwetterwarnungen aktiv sind</string>
+    <string name="pref_weather_notifications_severe_weather_description_language">Sprache der Warnungstexte</string>
+    <string name="pref_severe_sources">Quellen der Warnungen: US National Weather Service (USA) und MeteoAlarm (Europa). Andere Regionen werden nicht abgedeckt.</string>
+    <string name="channel_weather">Wetter</string>
+    <string name="channel_alerts">Unwetterwarnungen</string>
+    <string name="channel_services">Hintergrunddienste</string>
+
+
+    <!-- Tap actions -->
+    <string name="pref_clickActionTitle">Tipp-Aktion Uhrzeit</string>
+    <string name="pref_clickAction2Title">Tipp-Aktion Datum / Weckzeit</string>
+    <string name="pref_clickActionBatteryTitle">Tipp-Aktion Akkustand</string>
+    <string name="pref_clickActionWeatherTitle">Tipp-Aktion Wetter</string>
+    <string name="pref_highlightTapTitle">Tippfläche hervorheben</string>
+    <string name="pref_setAlarmAppTitle">Wecker-App festlegen</string>
+    <string name="pref_setCalendarAppTitle">Kalender-App festlegen</string>
+    <string name="pref_setWeatherAppTitle">Eigene Wetter-App festlegen</string>
+    <string name="tap_open_app_s">%1$s öffnen</string>
+    <string name="app_default_clock">System-Uhr (Standard)</string>
+    <string name="app_default_calendar">System-Kalender (Standard)</string>
+    <string name="choose_app">App wählen</string>
+
+
+    <!-- About -->
+    <string name="pref_about">Info</string>
+    <string name="pref_menu_help">Hilfe</string>
+    <string name="pref_menu_contact">Technischen Support kontaktieren</string>
+    <string name="consent_privacy_settings">Datenschutz</string>
+    <string name="pref_menu_rate">%1$s bewerten</string>
+    <string name="pref_menu_rate_description">Hilf uns, mehr Nutzer zu erreichen!</string>
+    <string name="pref_licensesTitle">Lizenzen</string>
+    <string name="about_text">&lt;b&gt;%1$s&lt;/b&gt;\nVersion %2$s\n\nEin datenschutzfreundliches Digitaluhr- und Wetter-Widget.\n\n• Keine Werbung\n• Keine Analyse, kein Tracking, keine Absturzberichte\n• Keine Google-Play-Dienste\n• Alle Funktionen kostenlos</string>
+    <string name="privacy_text">Diese App erhebt keine Daten und enthält keine Werbe-, Analyse- oder Tracking-Bibliotheken.\n\nNetzwerkanfragen gehen nur an:\n• die gewählte Wetterquelle (Koordinaten auf ca. 1 km gerundet)\n• Open-Meteo für die Städtesuche und die Luftqualität\n• OpenStreetMap Nominatim für den Namen deines aktuellen Orts (nur bei automatischem Standort)\n• US NWS / MeteoAlarm für Unwetterwarnungen (falls eingeschaltet)\n\nDein Standort wird nur zum Abrufen des Wetters verwendet und nirgends außer auf diesem Gerät gespeichert.</string>
+    <string name="privacy_app_permissions">App-Berechtigungen</string>
+
+    <!-- Tutorial / welcome -->
+    <string name="tutorial_welcome_title">Willkommen bei %1$s</string>
+    <string name="tutorial_welcome">Danke für die Installation!\n\nKeine Werbung. Kein Tracking. Einfach eine Uhr.</string>
+    <string name="tutorial_howtoTitle">So verwendest du %1$s</string>
+    <string name="tutorial_howtoMsg">Mit &lt;b&gt;%1$s&lt;/b&gt; platzierst du &lt;b&gt;anpassbare Digitaluhr-Widgets&lt;/b&gt; auf deinem Startbildschirm.\n\n&lt;b&gt;Widgets&lt;/b&gt; sind kleine Elemente, die Informationen wie die Uhrzeit direkt auf dem Startbildschirm anzeigen.</string>
+    <string name="tutorial_addTitle">Widget hinzufügen</string>
+    <string name="tutorial_addMsg">1. Tippe lange auf eine freie Stelle des Startbildschirms (oder ziehe ihn mit zwei Fingern zusammen)\n2. Wähle „Widgets“\n3. Scrolle zu „%1$s“ und halte eine der Widget-Varianten gedrückt\n4. Ziehe es auf den Startbildschirm und passe dort die Größe an</string>
+    <string name="tutorial_settingsTitle">Widget-Einstellungen ändern</string>
+    <string name="tutorial_settingsMsg">In &lt;b&gt;%1$s&lt;/b&gt; kannst du viele Einstellungen der Digitaluhr-Widgets auf deinem Startbildschirm anpassen, darunter Uhrzeit-Schriftart, Zeit- und Datumsformat, Farben, Wetter, Tipp-Aktionen und vieles mehr. Alle Änderungen werden sofort auf deine Widgets angewendet.</string>
+    <string name="next">Weiter</string>
+    <string name="done">Fertig</string>
+    <string name="location_rationale_title">Standort verwenden</string>
+    <string name="location_rationale">Damit das Wetter für deinen Aufenthaltsort angezeigt wird, erlaube <b>%1$s</b> den Zugriff auf deinen ungefähren Standort.\n\nDer Standort wird nur verwendet, um das Wetter bei der gewählten Wetterquelle abzufragen. Es wird nichts gesammelt und nichts für Werbung verwendet. Du kannst stattdessen auch eine Stadt manuell wählen.</string>
+    <string name="location_bg_rationale">Damit das Wetter für deinen aktuellen Ort auch bei geschlossener App aktualisiert wird, verlangt Android die Standortberechtigung <b>Immer erlauben</b>. Andernfalls wird der zuletzt bekannte Ort verwendet.</string>
+    <string name="exact_alarm_rationale">Nicht-SYSTEM-Schriftarten zeichnet die App selbst. Damit die Uhrzeit genau jede Minute neu gezeichnet wird, verlangt Android die Berechtigung <b>Wecker und Erinnerungen</b>. Alternativ kannst du eine SYSTEM-Schriftart wählen oder die <b>Uhrzeit-Synchronisierung</b> einschalten.</string>
+    <string name="open_settings">Einstellungen öffnen</string>
+
+    <string name="pref_displayMethodTitle">Darstellungsmethode des Widgets</string>
+    <string name="pref_text_colors_summary">Stunden, Minuten, Datum, Weckzeit, Akku, Wetter</string>
+    <string name="m3_off">Aus</string>
+    <string name="m3_on">An</string>
+    <string name="sub_seconds">Sekunden</string>
+    <string name="app_picker_default">Systemstandard</string>
+    <string name="warn_no_widget">Es ist noch kein &lt;b&gt;YACW Clock&lt;/b&gt;-Widget auf deinem Startbildschirm.</string>
+    <string name="seconds_now_shown">Sekunden wieder sichtbar (nur mit SYSTEM-Schriftarten)</string>
+    <string name="seconds_now_hidden">Sekunden ausgeblendet (nur mit SYSTEM-Schriftarten)</string>
+    <string name="pref_clockSize">Uhrzeit-Größe</string>
+</resources>

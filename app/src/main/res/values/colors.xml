@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="warning_bar">#FFB74D</color>
+    <color name="preview_label_bg">#33000000</color>
+    <color name="text_full_white">#FFFFFFFF</color>
+    <color name="shadow">#B0000000</color>
+    <color name="badge_system">#1DBE9E</color>
+    <color name="badge_user">#5C6BC0</color>
+    <color name="seed">#4A5C92</color>
+    <color name="ic_launcher_bg">#1B2440</color>
+</resources>

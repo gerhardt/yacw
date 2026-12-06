@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <Preference android:key="dlg_timeFont" android:title="@string/pref_timeFontTitle" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="useTimeFontEvr" android:title="@string/pref_useTimeFontEverywhere" android:summary="@string/pref_useTimeFontEverywhereSummary" android:defaultValue="false" app:iconSpaceReserved="false"/>
+    <ch.gerhardt.yacw.ui.pref.SwatchPreference android:key="dlg_textColors" android:title="@string/pref_textColorsTitle" app:widgetLayout="@layout/pref_color_swatch" app:iconSpaceReserved="false"/>
+    <ch.gerhardt.yacw.ui.pref.SliderPreference android:key="textOpacity" android:title="@string/pref_textOpacity" app:minValue="0" app:maxValue="90" app:defValue="0" app:unit="%" app:iconSpaceReserved="false"/>
+    <Preference android:key="dlg_size_small" android:title="@string/pref_smallWTStitle" app:iconSpaceReserved="false"/>
+    <Preference android:key="dlg_size_big" android:title="@string/pref_bigWTStitle" app:iconSpaceReserved="false"/>
+    <Preference android:key="dlg_size_tall" android:title="@string/pref_tallWTStitle" app:iconSpaceReserved="false"/>
+    <ListPreference android:key="clockSize" android:title="@string/pref_clockSize" android:entries="@array/clockSizes" android:entryValues="@array/val5" android:defaultValue="1" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="boldHours" android:title="@string/pref_boldHours" android:defaultValue="false" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="boldMinutes" android:title="@string/pref_boldMinutes" android:defaultValue="false" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="showColon" android:title="@string/pref_showColon" android:defaultValue="true" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="smallMinutes" android:title="@string/pref_smallMinutes" android:summary="@string/pref_smallMinutesSummary" android:defaultValue="false" app:iconSpaceReserved="false"/>
+    <ListPreference android:key="smallMinutesAlign" android:title="@string/pref_smallMinutesAlignment" android:entries="@array/smallMinutesAlignments" android:entryValues="@array/val3x" android:defaultValue="0" android:dependency="smallMinutes" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="showTextShadow" android:title="@string/pref_showTextShadowTitle" android:defaultValue="true" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="amCapital" android:title="@string/pref_amCapitalTitle" android:summaryOn="@string/pref_amCapitalSummaryOn" android:summaryOff="@string/pref_amCapitalSummaryOff" android:defaultValue="false" app:iconSpaceReserved="false"/>
+    <ListPreference android:key="systemFontsAmpmPos" android:title="@string/pref_systemFontAmPmPosition" android:entries="@array/systemFontAmpmPosition" android:entryValues="@array/val2" android:defaultValue="1" app:iconSpaceReserved="false"/>
+</PreferenceScreen>

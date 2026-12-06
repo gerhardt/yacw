@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ListPreference android:key="appTheme" android:title="@string/pref_appThemeTitle" android:entries="@array/appTheme_values" android:entryValues="@array/val3" android:defaultValue="2" app:iconSpaceReserved="false"/>
+    <Preference android:key="dlg_widgetElements" android:title="@string/pref_widget_elements_title" android:summary="@string/pref_widget_elements_summary" app:iconSpaceReserved="false"/>
+    <Preference android:key="dlg_m3colors" android:title="@string/pref_wallpaperColors" app:iconSpaceReserved="false"/>
+    <Preference android:key="dlg_timeFormat" android:title="@string/pref_timeFormatTitle" app:iconSpaceReserved="false"/>
+    <ListPreference android:key="dateFormat" android:title="@string/pref_dateFormatTitle" android:defaultValue="29" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="miuiAlarmFix" android:title="@string/xiaomi_next_alarm_time_fix" android:defaultValue="true" app:isPreferenceVisible="false" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="batterySyncService" android:title="@string/pref_batterySyncServiceTitle" android:summary="@string/pref_batterySyncServiceSummary" android:defaultValue="false" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="timeSyncService" android:title="@string/pref_timeSyncServiceTitle" android:summary="@string/pref_timeSyncServiceSummary" android:defaultValue="false" app:iconSpaceReserved="false"/>
+    <ListPreference android:key="widgetDisplayMethod" android:title="@string/pref_displayMethodTitle" android:entries="@array/displayMethods" android:entryValues="@array/val3" android:defaultValue="0" app:iconSpaceReserved="false"/>
+    <ch.gerhardt.yacw.ui.pref.ColorPreference android:key="backplateColor" android:title="@string/pref_colorBackplateTitle" app:defaultColor="#99000000" app:alphaSlider="true" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="backplateRounded" android:title="@string/pref_cornersBackplateTitle" android:defaultValue="true" app:iconSpaceReserved="false"/>
+    <Preference android:key="dlg_alignment" android:title="@string/pref_widget_alignment" app:iconSpaceReserved="false"/>
+</PreferenceScreen>

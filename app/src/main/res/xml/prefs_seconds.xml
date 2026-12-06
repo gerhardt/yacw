@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <SwitchPreferenceCompat android:key="showSeconds" android:title="@string/pref_timeShowSeconds" android:summary="@string/pref_timeShowSeconds_summary" android:defaultValue="false" app:iconSpaceReserved="false"/>
+    <ListPreference android:key="secondsTimeAlignment" android:title="@string/pref_timeSecondsTimeAlignment" android:entries="@array/secondsTimeAlignments" android:entryValues="@array/val2" android:defaultValue="0" android:dependency="showSeconds" app:iconSpaceReserved="false"/>
+    <ch.gerhardt.yacw.ui.pref.ColorPreference android:key="colorSec" android:title="@string/pref_colorSecondsTitle" app:defaultColor="#ffffffff" android:dependency="showSeconds" app:iconSpaceReserved="false"/>
+    <ListPreference android:key="min_sec_separator" android:title="@string/pref_timeMinutesSecondsSeparator" android:entries="@array/timeMinSecSeparatorOptions" android:entryValues="@array/timeMinSecSeparatorVals" android:defaultValue="0" android:dependency="showSeconds" app:iconSpaceReserved="false"/>
+    <Preference android:key="note_seconds1" android:summary="@string/note_seconds_font" android:icon="@drawable/ic_info" android:selectable="false" android:dependency="showSeconds"/>
+    <Preference android:key="note_seconds2" android:summary="@string/note_seconds_size" android:icon="@drawable/ic_info" android:selectable="false" android:dependency="showSeconds"/>
+</PreferenceScreen>

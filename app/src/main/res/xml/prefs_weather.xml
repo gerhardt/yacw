@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <SwitchPreferenceCompat android:key="showWeather" android:title="@string/pref_showWeatherTitle" android:defaultValue="true" app:iconSpaceReserved="false"/>
+    <Preference android:key="dlg_forecastWidget" android:title="@string/pref_weather_forecast_widget_settings" android:dependency="showWeather" app:iconSpaceReserved="false"/>
+    <ListPreference android:key="weatherSource" android:title="@string/pref_weatherSourceTitle" android:entries="@array/weatherProviders" android:entryValues="@array/weatherProviders_values" android:defaultValue="openmeteo" android:dependency="showWeather" app:iconSpaceReserved="false"/>
+    <ListPreference android:key="weatherUpdateInterval" android:title="@string/pref_weatherUpdateIntervalTitle" android:entries="@array/weatherUpdateIntervals" android:entryValues="@array/weatherUpdateIntervals_vals" android:defaultValue="2" android:dependency="showWeather" app:iconSpaceReserved="false"/>
+    <ListPreference android:key="weatherLocationType" android:title="@string/pref_weatherLocationTypeTitle" android:entries="@array/weatherLocationTypes" android:entryValues="@array/val2" android:defaultValue="1" android:dependency="showWeather" app:iconSpaceReserved="false"/>
+    <Preference android:key="dlg_units" android:title="@string/pref_weatherUnits" android:dependency="showWeather" app:iconSpaceReserved="false"/>
+    <Preference android:key="dlg_weatherIcons" android:title="@string/pref_weatherIcons" android:dependency="showWeather" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="showAQI" android:title="@string/pref_weather_aqi" android:summary="@string/pref_weather_aqi_details" android:defaultValue="false" android:dependency="showWeather" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="weatherInvertLowHighTemp" android:title="@string/pref_weatherInvertLowHighTemp" android:defaultValue="false" android:dependency="showWeather" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="weatherShowCurrentConditionText" android:title="@string/pref_weatherShowCurrentConditionText" android:defaultValue="true" android:dependency="showWeather" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="wideWidgetShowWeatherLocation" android:title="@string/pref_weatherWideWidgetLocation" android:defaultValue="true" android:dependency="showWeather" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="wideWidgetShowWeatherUpdateTime" android:title="@string/pref_weatherWideWidgetUpdateTime" android:defaultValue="true" android:dependency="showWeather" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="semitransparentForecast" android:title="@string/pref_weatherSemitransparentForecast" android:defaultValue="false" android:dependency="showWeather" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="forecastShowChangeUnitsButton" android:title="@string/pref_weatherForecastShowChangeUnitsButton" android:summary="@string/pref_weatherForecastShowChangeUnitsButton_summary" android:defaultValue="true" android:dependency="showWeather" app:iconSpaceReserved="false"/>
+    <Preference android:key="note_weather" android:summary="@string/pref_weatherNote" android:selectable="false" app:iconSpaceReserved="false"/>
+    <PreferenceCategory android:key="notifs" android:title="@string/pref_notifications" app:iconSpaceReserved="false">
+        <Preference android:key="dlg_weatherNotifications" android:title="@string/pref_weather_notifications" android:dependency="showWeather" app:iconSpaceReserved="false"/>
+        <Preference android:key="dlg_severeNotifications" android:title="@string/pref_weather_notifications_severe_weather" android:dependency="showWeather" app:iconSpaceReserved="false"/>
+    </PreferenceCategory>
+</PreferenceScreen>

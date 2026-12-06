@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dansk: visible lists only; value arrays are not translated. -->
+<resources>
+    <string-array name="appTheme_values"><item>Mørkt</item><item>Lyst</item><item>Systemstandard</item></string-array>
+    <string-array name="timeFormats"><item>Systemets tidsformat</item><item>12 timer</item><item>24 timer</item></string-array>
+    <string-array name="smallMinutesAlignments"><item>Øverst</item><item>Midten</item><item>Nederst</item></string-array>
+    <string-array name="systemFontAmpmPosition"><item>Ved tiden</item><item>Ved datoen</item></string-array>
+    <string-array name="horAlignOptions"><item>Venstre</item><item>Midten</item><item>Højre</item></string-array>
+    <string-array name="secondsTimeAlignments"><item>Venstre</item><item>Midten</item></string-array>
+    <string-array name="timeMinSecSeparatorOptions"><item>Kolon</item><item>Apostrof</item><item>Mellemrum</item><item>Ingen</item></string-array>
+    <string-array name="weatherProviders">
+        <item>Open-Meteo (hele verden, uden nøgle)</item>
+        <item>MeteoSwiss ICON-CH (Alperne, uden nøgle)</item>
+        <item>MET Norway (hele verden, uden nøgle)</item>
+        <item>OpenWeatherMap (API-nøgle)</item>
+        <item>Tomorrow.io (API-nøgle)</item>
+        <item>Weather.com (API-nøgle)</item>
+    </string-array>
+    <string-array name="weatherUpdateIntervals">
+        <item>Manuelt</item><item>Hvert 30. minut</item><item>Hver time</item><item>Hver 2. time</item><item>Hver 4. time</item><item>Hver 6. time</item><item>Hver 12. time</item>
+    </string-array>
+    <string-array name="weatherLocationTypes"><item>Vælg by</item><item>Automatisk (geografisk placering)</item></string-array>
+    <string-array name="weatherIconStyles"><item>Ensfarvede</item><item>Farve</item><item>Emoji (Unicode-symboler)</item></string-array>
+    <string-array name="weatherTempFormats"><item>°F</item><item>°C</item></string-array>
+    <string-array name="weatherWindSpeedFormats"><item>mph</item><item>km/t</item><item>m/s</item><item>knob</item></string-array>
+    <string-array name="weatherAirPressureFormats"><item>inHg</item><item>mmHg</item><item>mbar</item><item>hPa</item></string-array>
+    <string-array name="weatherPrecipitationFormats"><item>Tommer (in)</item><item>mm / cm</item></string-array>
+    <string-array name="weather_notifications_icon_types"><item>Aktuel temperatur</item><item>Aktuelt vejr</item></string-array>
+    <string-array name="weather_notifications_priority"><item>Minimal</item><item>Lav</item><item>Normal</item><item>Høj</item><item>Maksimal</item></string-array>
+    <string-array name="severeWeatherAlertDescrLanguages"><item>Landets officielle sprog</item><item>Engelsk (hvis tilgængeligt)</item></string-array>
+    <string-array name="forecastWidgetColors"><item>Urwidgettens farver</item><item>Farver fra »App-tema«</item></string-array>
+    <string-array name="forecastClickActions">
+        <item>Vis detaljeret vejrudsigt</item>
+        <item>Skift mellem prognose pr. dag og pr. time</item>
+        <item>Opdater vejret</item>
+        <item>Åbn egen vejrapp</item>
+        <item>Åbn widgetindstillinger</item>
+        <item>Gør ingenting</item>
+    </string-array>
+    <string-array name="clickActions">
+        <item>Åbn alarmappen</item><item>Åbn kalenderappen</item><item>Åbn widgetindstillinger</item><item>Gør ingenting</item><item>Åbn en anden app…</item>
+    </string-array>
+    <string-array name="clickActionsBattery">
+        <item>Vis strømforbrug</item><item>Åbn alarmappen</item><item>Åbn kalenderappen</item><item>Åbn widgetindstillinger</item><item>Gør ingenting</item><item>Åbn en anden app…</item>
+    </string-array>
+    <string-array name="clickActionsWeather">
+        <item>Vis vejrudsigt</item><item>Opdater vejret</item><item>Åbn egen vejrapp</item><item>Åbn widgetindstillinger</item><item>Gør ingenting</item><item>Åbn en anden app…</item>
+    </string-array>
+    <string-array name="aqi_us_categories">
+        <item>God</item><item>Moderat</item><item>Usund for følsomme grupper</item><item>Usund</item><item>Meget usund</item><item>Farlig</item>
+    </string-array>
+    <string-array name="displayMethods"><item>Automatisk</item><item>TextClock (tegnes af launcheren)</item><item>Bitmap (tegnes af appen)</item></string-array>
+    <string-array name="clockSizes"><item>Lille</item><item>Normal</item><item>Stor</item><item>Større</item><item>Maksimal</item></string-array>
+</resources>

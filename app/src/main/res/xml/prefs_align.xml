@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ListPreference android:key="hAlign" android:title="@string/pref_horizontalAlignment" android:entries="@array/horAlignOptions" android:entryValues="@array/horAlignVals" android:defaultValue="1" app:iconSpaceReserved="false"/>
+    <ListPreference android:key="wideWidgetVertAlign" android:title="@string/pref_wideWidgetAlignment" android:entries="@array/smallMinutesAlignments" android:entryValues="@array/val3x" android:defaultValue="2" app:iconSpaceReserved="false"/>
+    <ch.gerhardt.yacw.ui.pref.SliderPreference android:key="itemVerticalPadding" android:title="@string/pref_itemVerticalPaddingTitle" android:summary="@string/pref_itemVerticalPaddingSummary" app:minValue="0" app:maxValue="20" app:defValue="0" app:unit="dp" app:iconSpaceReserved="false"/>
+</PreferenceScreen>

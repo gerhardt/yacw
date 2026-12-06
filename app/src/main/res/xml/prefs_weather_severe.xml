@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <SwitchPreferenceCompat android:key="weatherSevereNotifications2" android:title="@string/pref_weather_notifications_severe_weather" android:defaultValue="true" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="weatherSevereAlertsIconInForecast" android:title="@string/pref_weather_notifications_severe_weather_warning_forecast" android:summary="@string/pref_weather_notifications_severe_weather_warning_forecast_summary" android:defaultValue="true" app:iconSpaceReserved="false"/>
+    <ListPreference android:key="weatherSevereAlertsEngDescr" android:title="@string/pref_weather_notifications_severe_weather_description_language" android:entries="@array/severeWeatherAlertDescrLanguages" android:entryValues="@array/val2" android:defaultValue="0" app:iconSpaceReserved="false"/>
+    <Preference android:key="note_severe" android:summary="@string/pref_severe_sources" android:icon="@drawable/ic_info" android:selectable="false"/>
+</PreferenceScreen>

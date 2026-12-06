@@ -1,0 +1,29 @@
+<p><b>YACW – Yet Another Clock Widget</b> is a privacy-friendly digital clock and weather widget for your home screen.</p>
+
+<p><b>No ads. No tracking. All features free.</b> The app contains no advertising, analytics or crash-reporting libraries and does not use Google Play Services.</p>
+
+<p><b>Widgets</b></p>
+<ul>
+<li>Small (2×2), Wide (4×1), Big (4×3) and Tall (2×3) clock widgets with date, next alarm, battery level and weather</li>
+<li>Forecast widget with current conditions and a daily or hourly forecast</li>
+<li>The clock grows to fill the widget (Clock size: Small … Maximal), and all texts fit when you resize it</li>
+</ul>
+
+<p><b>Make it yours</b></p>
+<ul>
+<li>Install as many of your own fonts (.ttf / .otf) as you like; 20 open-licensed fonts are bundled</li>
+<li>Colours for every element, dynamic Material You colours, transparency, backplate, text shadow</li>
+<li>32 date formats, 12/24-hour, seconds, bold hours/minutes, small minutes, alignment and font sizes</li>
+<li>Choose what happens when you tap the time, date, battery or weather, including opening any other app</li>
+</ul>
+
+<p><b>Weather</b></p>
+<ul>
+<li>Keyless sources: Open-Meteo, MeteoSwiss ICON-CH (via Open-Meteo) and MET Norway</li>
+<li>With your own API key: OpenWeatherMap, Tomorrow.io, Weather.com</li>
+<li>Detailed forecast window, air quality index, weather notifications and severe weather alerts (US NWS, MeteoAlarm)</li>
+<li>Monochrome, colour or emoji weather icons</li>
+<li>Automatic location (rounded to about 1 km) or a city you choose</li>
+</ul>
+
+<p>Available in English, German, French, Italian, Spanish, Portuguese, Dutch, Polish, Swedish, Danish and Czech. Free software under the GNU GPL v3.</p>

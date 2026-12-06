@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Italiano: visible lists only; value arrays are not translated. -->
+<resources>
+    <string-array name="appTheme_values"><item>Scuro</item><item>Chiaro</item><item>Predefinito di sistema</item></string-array>
+    <string-array name="timeFormats"><item>Formato di sistema</item><item>12 ore</item><item>24 ore</item></string-array>
+    <string-array name="smallMinutesAlignments"><item>In alto</item><item>Al centro</item><item>In basso</item></string-array>
+    <string-array name="systemFontAmpmPosition"><item>Area dell’ora</item><item>Area della data</item></string-array>
+    <string-array name="horAlignOptions"><item>Sinistra</item><item>Centro</item><item>Destra</item></string-array>
+    <string-array name="secondsTimeAlignments"><item>Sinistra</item><item>Centro</item></string-array>
+    <string-array name="timeMinSecSeparatorOptions"><item>Due punti</item><item>Apostrofo</item><item>Spazio</item><item>Nessuno</item></string-array>
+    <string-array name="weatherProviders">
+        <item>Open-Meteo (mondiale, senza chiave)</item>
+        <item>MeteoSvizzera ICON-CH (Alpi, senza chiave)</item>
+        <item>MET Norway (mondiale, senza chiave)</item>
+        <item>OpenWeatherMap (chiave API)</item>
+        <item>Tomorrow.io (chiave API)</item>
+        <item>Weather.com (chiave API)</item>
+    </string-array>
+    <string-array name="weatherUpdateIntervals">
+        <item>Manuale</item><item>Ogni 30 minuti</item><item>Ogni ora</item><item>Ogni 2 ore</item><item>Ogni 4 ore</item><item>Ogni 6 ore</item><item>Ogni 12 ore</item>
+    </string-array>
+    <string-array name="weatherLocationTypes"><item>Scegli città</item><item>Automatica (geolocalizzazione)</item></string-array>
+    <string-array name="weatherIconStyles"><item>Monocromatiche</item><item>A colori</item><item>Emoji (simboli Unicode)</item></string-array>
+    <string-array name="weatherTempFormats"><item>°F</item><item>°C</item></string-array>
+    <string-array name="weatherWindSpeedFormats"><item>mph</item><item>km/h</item><item>m/s</item><item>nodi</item></string-array>
+    <string-array name="weatherAirPressureFormats"><item>inHg</item><item>mmHg</item><item>mbar</item><item>hPa</item></string-array>
+    <string-array name="weatherPrecipitationFormats"><item>Pollici (in)</item><item>mm / cm</item></string-array>
+    <string-array name="weather_notifications_icon_types"><item>Temperatura attuale</item><item>Condizioni attuali</item></string-array>
+    <string-array name="weather_notifications_priority"><item>Minima</item><item>Bassa</item><item>Normale</item><item>Alta</item><item>Massima</item></string-array>
+    <string-array name="severeWeatherAlertDescrLanguages"><item>Lingua ufficiale del paese</item><item>Inglese (se disponibile)</item></string-array>
+    <string-array name="forecastWidgetColors"><item>Colori del widget orologio</item><item>Colori del «Tema dell’app»</item></string-array>
+    <string-array name="forecastClickActions">
+        <item>Mostra previsioni dettagliate</item>
+        <item>Passa tra previsioni giornaliere e orarie</item>
+        <item>Aggiorna il meteo</item>
+        <item>Apri l’app meteo personalizzata</item>
+        <item>Apri le impostazioni del widget</item>
+        <item>Non fare nulla</item>
+    </string-array>
+    <string-array name="clickActions">
+        <item>Apri l’app sveglia</item><item>Apri l’app calendario</item><item>Apri le impostazioni del widget</item><item>Non fare nulla</item><item>Apri un’altra app…</item>
+    </string-array>
+    <string-array name="clickActionsBattery">
+        <item>Mostra il consumo energetico</item><item>Apri l’app sveglia</item><item>Apri l’app calendario</item><item>Apri le impostazioni del widget</item><item>Non fare nulla</item><item>Apri un’altra app…</item>
+    </string-array>
+    <string-array name="clickActionsWeather">
+        <item>Mostra le previsioni</item><item>Aggiorna il meteo</item><item>Apri l’app meteo personalizzata</item><item>Apri le impostazioni del widget</item><item>Non fare nulla</item><item>Apri un’altra app…</item>
+    </string-array>
+    <string-array name="aqi_us_categories">
+        <item>Buona</item><item>Moderata</item><item>Malsana per i gruppi sensibili</item><item>Malsana</item><item>Molto malsana</item><item>Pericolosa</item>
+    </string-array>
+    <string-array name="displayMethods"><item>Automatico</item><item>TextClock (disegnato dal launcher)</item><item>Bitmap (disegnato dall’app)</item></string-array>
+    <string-array name="clockSizes"><item>Piccolo</item><item>Normale</item><item>Grande</item><item>Più grande</item><item>Massimo</item></string-array>
+</resources>

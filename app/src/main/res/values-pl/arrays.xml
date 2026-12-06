@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Polski: visible lists only; value arrays are not translated. -->
+<resources>
+    <string-array name="appTheme_values"><item>Ciemny</item><item>Jasny</item><item>Domyślny systemowy</item></string-array>
+    <string-array name="timeFormats"><item>Format systemowy</item><item>12-godzinny</item><item>24-godzinny</item></string-array>
+    <string-array name="smallMinutesAlignments"><item>Góra</item><item>Środek</item><item>Dół</item></string-array>
+    <string-array name="systemFontAmpmPosition"><item>Obszar czasu</item><item>Obszar daty</item></string-array>
+    <string-array name="horAlignOptions"><item>Do lewej</item><item>Do środka</item><item>Do prawej</item></string-array>
+    <string-array name="secondsTimeAlignments"><item>Do lewej</item><item>Do środka</item></string-array>
+    <string-array name="timeMinSecSeparatorOptions"><item>Dwukropek</item><item>Apostrof</item><item>Spacja</item><item>Brak</item></string-array>
+    <string-array name="weatherProviders">
+        <item>Open-Meteo (cały świat, bez klucza)</item>
+        <item>MeteoSwiss ICON-CH (Alpy, bez klucza)</item>
+        <item>MET Norway (cały świat, bez klucza)</item>
+        <item>OpenWeatherMap (klucz API)</item>
+        <item>Tomorrow.io (klucz API)</item>
+        <item>Weather.com (klucz API)</item>
+    </string-array>
+    <string-array name="weatherUpdateIntervals">
+        <item>Ręcznie</item><item>Co 30 minut</item><item>Co godzinę</item><item>Co 2 godziny</item><item>Co 4 godziny</item><item>Co 6 godzin</item><item>Co 12 godzin</item>
+    </string-array>
+    <string-array name="weatherLocationTypes"><item>Wybierz miasto</item><item>Automatycznie (geolokalizacja)</item></string-array>
+    <string-array name="weatherIconStyles"><item>Jednokolorowe</item><item>Kolorowe</item><item>Emoji (symbole Unicode)</item></string-array>
+    <string-array name="weatherTempFormats"><item>°F</item><item>°C</item></string-array>
+    <string-array name="weatherWindSpeedFormats"><item>mph</item><item>km/h</item><item>m/s</item><item>w</item></string-array>
+    <string-array name="weatherAirPressureFormats"><item>inHg</item><item>mmHg</item><item>mbar</item><item>hPa</item></string-array>
+    <string-array name="weatherPrecipitationFormats"><item>Cale (in)</item><item>mm / cm</item></string-array>
+    <string-array name="weather_notifications_icon_types"><item>Bieżąca temperatura</item><item>Bieżąca pogoda</item></string-array>
+    <string-array name="weather_notifications_priority"><item>Minimalny</item><item>Niski</item><item>Normalny</item><item>Wysoki</item><item>Maksymalny</item></string-array>
+    <string-array name="severeWeatherAlertDescrLanguages"><item>Język urzędowy kraju</item><item>Angielski (jeśli dostępny)</item></string-array>
+    <string-array name="forecastWidgetColors"><item>Kolory widżetu zegara</item><item>Kolory z „Motywu aplikacji”</item></string-array>
+    <string-array name="forecastClickActions">
+        <item>Pokaż szczegółową prognozę</item>
+        <item>Przełącz między prognozą dzienną i godzinową</item>
+        <item>Odśwież pogodę</item>
+        <item>Otwórz własną aplikację pogody</item>
+        <item>Otwórz ustawienia widżetu</item>
+        <item>Nic nie rób</item>
+    </string-array>
+    <string-array name="clickActions">
+        <item>Otwórz aplikację alarmów</item><item>Otwórz aplikację kalendarza</item><item>Otwórz ustawienia widżetu</item><item>Nic nie rób</item><item>Otwórz inną aplikację…</item>
+    </string-array>
+    <string-array name="clickActionsBattery">
+        <item>Pokaż zużycie energii</item><item>Otwórz aplikację alarmów</item><item>Otwórz aplikację kalendarza</item><item>Otwórz ustawienia widżetu</item><item>Nic nie rób</item><item>Otwórz inną aplikację…</item>
+    </string-array>
+    <string-array name="clickActionsWeather">
+        <item>Pokaż prognozę</item><item>Odśwież pogodę</item><item>Otwórz własną aplikację pogody</item><item>Otwórz ustawienia widżetu</item><item>Nic nie rób</item><item>Otwórz inną aplikację…</item>
+    </string-array>
+    <string-array name="aqi_us_categories">
+        <item>Dobra</item><item>Umiarkowana</item><item>Niezdrowa dla wrażliwych</item><item>Niezdrowa</item><item>Bardzo niezdrowa</item><item>Niebezpieczna</item>
+    </string-array>
+    <string-array name="displayMethods"><item>Automatycznie</item><item>TextClock (rysowany przez launcher)</item><item>Bitmapa (rysowana przez aplikację)</item></string-array>
+    <string-array name="clockSizes"><item>Mały</item><item>Normalny</item><item>Duży</item><item>Większy</item><item>Maksymalny</item></string-array>
+</resources>

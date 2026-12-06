@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <SwitchPreferenceCompat android:key="weatherNotifications" android:title="@string/pref_show_weather_notifications" android:summary="@string/pref_show_weather_notifications_summary" android:defaultValue="false" app:iconSpaceReserved="false"/>
+    <ListPreference android:key="weatherNotificationType" android:title="@string/pref_weather_notifications_icon_type" android:entries="@array/weather_notifications_icon_types" android:entryValues="@array/val2" android:defaultValue="0" android:dependency="weatherNotifications" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="weatherNotificationShowForecast" android:title="@string/pref_weather_notifications_forecast" android:summary="@string/pref_weather_notifications_forecast_summary" android:defaultValue="true" android:dependency="weatherNotifications" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="weatherNotificationPersistent" android:title="@string/pref_weather_notifications_persistent" android:summary="@string/pref_weather_notifications_persistent_summary" android:defaultValue="false" android:dependency="weatherNotifications" app:iconSpaceReserved="false"/>
+    <ListPreference android:key="weatherNotificationPriority" android:title="@string/pref_weather_notifications_priority" android:entries="@array/weather_notifications_priority" android:entryValues="@array/val5" android:defaultValue="2" android:dependency="weatherNotifications" app:iconSpaceReserved="false"/>
+</PreferenceScreen>

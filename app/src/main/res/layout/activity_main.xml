@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Main screen: one long settings page with section headers and a section tab bar that follows the scroll position (no widget preview). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_root" android:orientation="vertical"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="?attr/colorSurface">
+
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="?attr/actionBarSize"
+        android:background="?attr/colorSurfaceContainer" app:title="@string/app_name_long"/>
+
+    <!-- Section tabs: highlight the section under the top of the list; tap one to jump there; swipe sideways for more. -->
+    <com.google.android.material.tabs.TabLayout android:id="@+id/section_tabs"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="?attr/colorSurfaceContainer" app:tabMode="scrollable" app:tabGravity="start"
+        app:tabInlineLabel="true" app:tabIconTint="@color/section_tab" app:tabTextColor="?attr/colorOnSurfaceVariant"
+        app:tabSelectedTextColor="?attr/colorPrimary" app:tabIndicatorFullWidth="true" app:tabPaddingStart="14dp" app:tabPaddingEnd="14dp"/>
+
+    <com.google.android.material.card.MaterialCardView android:id="@+id/warning_bar" style="@style/Widget.Material3.CardView.Filled"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="12dp"
+        app:cardBackgroundColor="?attr/colorTertiaryContainer" android:visibility="gone">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="14dp">
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <ImageView android:id="@+id/warning_icon" android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_warning"
+                    app:tint="?attr/colorOnTertiaryContainer"/>
+                <TextView android:id="@+id/warning_text" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:layout_marginStart="12dp" android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnTertiaryContainer"/>
+            </LinearLayout>
+            <com.google.android.material.button.MaterialButton android:id="@+id/warning_button" style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="end" android:layout_marginTop="6dp"
+                android:text="@string/more_info"/>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <FrameLayout android:id="@+id/settings_container" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+</LinearLayout>

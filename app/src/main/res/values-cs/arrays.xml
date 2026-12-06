@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Čeština: visible lists only; value arrays are not translated. -->
+<resources>
+    <string-array name="appTheme_values"><item>Tmavý</item><item>Světlý</item><item>Podle systému</item></string-array>
+    <string-array name="timeFormats"><item>Formát systému</item><item>12hodinový</item><item>24hodinový</item></string-array>
+    <string-array name="smallMinutesAlignments"><item>Nahoře</item><item>Uprostřed</item><item>Dole</item></string-array>
+    <string-array name="systemFontAmpmPosition"><item>U času</item><item>U data</item></string-array>
+    <string-array name="horAlignOptions"><item>Vlevo</item><item>Na střed</item><item>Vpravo</item></string-array>
+    <string-array name="secondsTimeAlignments"><item>Vlevo</item><item>Na střed</item></string-array>
+    <string-array name="timeMinSecSeparatorOptions"><item>Dvojtečka</item><item>Apostrof</item><item>Mezera</item><item>Žádný</item></string-array>
+    <string-array name="weatherProviders">
+        <item>Open-Meteo (celý svět, bez klíče)</item>
+        <item>MeteoSwiss ICON-CH (Alpy, bez klíče)</item>
+        <item>MET Norway (celý svět, bez klíče)</item>
+        <item>OpenWeatherMap (klíč API)</item>
+        <item>Tomorrow.io (klíč API)</item>
+        <item>Weather.com (klíč API)</item>
+    </string-array>
+    <string-array name="weatherUpdateIntervals">
+        <item>Ručně</item><item>Každých 30 minut</item><item>Každou hodinu</item><item>Každé 2 hodiny</item><item>Každé 4 hodiny</item><item>Každých 6 hodin</item><item>Každých 12 hodin</item>
+    </string-array>
+    <string-array name="weatherLocationTypes"><item>Vybrat město</item><item>Automaticky (geolokace)</item></string-array>
+    <string-array name="weatherIconStyles"><item>Jednobarevné</item><item>Barevné</item><item>Emoji (symboly Unicode)</item></string-array>
+    <string-array name="weatherTempFormats"><item>°F</item><item>°C</item></string-array>
+    <string-array name="weatherWindSpeedFormats"><item>mph</item><item>km/h</item><item>m/s</item><item>uzly</item></string-array>
+    <string-array name="weatherAirPressureFormats"><item>inHg</item><item>mmHg</item><item>mbar</item><item>hPa</item></string-array>
+    <string-array name="weatherPrecipitationFormats"><item>Palce (in)</item><item>mm / cm</item></string-array>
+    <string-array name="weather_notifications_icon_types"><item>Aktuální teplota</item><item>Aktuální počasí</item></string-array>
+    <string-array name="weather_notifications_priority"><item>Minimální</item><item>Nízká</item><item>Normální</item><item>Vysoká</item><item>Maximální</item></string-array>
+    <string-array name="severeWeatherAlertDescrLanguages"><item>Úřední jazyk země</item><item>Angličtina (je-li k dispozici)</item></string-array>
+    <string-array name="forecastWidgetColors"><item>Barvy widgetu hodin</item><item>Barvy z „Motivu aplikace“</item></string-array>
+    <string-array name="forecastClickActions">
+        <item>Zobrazit podrobnou předpověď</item>
+        <item>Přepnout mezi denní a hodinovou předpovědí</item>
+        <item>Obnovit počasí</item>
+        <item>Otevřít vlastní aplikaci počasí</item>
+        <item>Otevřít nastavení widgetu</item>
+        <item>Nedělat nic</item>
+    </string-array>
+    <string-array name="clickActions">
+        <item>Otevřít aplikaci budíku</item><item>Otevřít aplikaci kalendáře</item><item>Otevřít nastavení widgetu</item><item>Nedělat nic</item><item>Otevřít jinou aplikaci…</item>
+    </string-array>
+    <string-array name="clickActionsBattery">
+        <item>Zobrazit spotřebu energie</item><item>Otevřít aplikaci budíku</item><item>Otevřít aplikaci kalendáře</item><item>Otevřít nastavení widgetu</item><item>Nedělat nic</item><item>Otevřít jinou aplikaci…</item>
+    </string-array>
+    <string-array name="clickActionsWeather">
+        <item>Zobrazit předpověď</item><item>Obnovit počasí</item><item>Otevřít vlastní aplikaci počasí</item><item>Otevřít nastavení widgetu</item><item>Nedělat nic</item><item>Otevřít jinou aplikaci…</item>
+    </string-array>
+    <string-array name="aqi_us_categories">
+        <item>Dobrá</item><item>Mírná</item><item>Nezdravá pro citlivé skupiny</item><item>Nezdravá</item><item>Velmi nezdravá</item><item>Nebezpečná</item>
+    </string-array>
+    <string-array name="displayMethods"><item>Automaticky</item><item>TextClock (kreslí spouštěč)</item><item>Bitmapa (kreslí aplikace)</item></string-array>
+    <string-array name="clockSizes"><item>Malé</item><item>Normální</item><item>Velké</item><item>Větší</item><item>Maximální</item></string-array>
+</resources>

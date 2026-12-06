@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">YACW Clock</string>
+    <string name="app_name_long">YACW – Yet Another Clock Widget</string>
+
+    <!-- widget names -->
+    <string name="w_name_small">YACW Clock (2x2)</string>
+    <string name="w_name_wide">YACW Clock (4x1)</string>
+    <string name="w_name_big">YACW Clock (4x3)</string>
+    <string name="w_name_tall">YACW Clock (2x3)</string>
+    <string name="w_name_forecast">YACW Forecast (4x2)</string>
+    <string name="w_desc">Customizable digital clock with date, alarm, battery and weather</string>
+
+    <!-- main screen -->
+    <string name="previewWidgetSmall">Small (2x2)</string>
+    <string name="previewWidgetWide">Wide (4x1)</string>
+    <string name="previewWidgetBig">Big (4x3)</string>
+    <string name="previewWidgetTall">Tall (2x3)</string>
+    <string name="previewWidgetForecast">Forecast</string>
+    <string name="more_info">More info</string>
+    <string name="allow">Allow</string>
+    <string name="warn_location_bg">Access to &lt;b&gt;Location&lt;/b&gt; all the time ensures more accurate weather forecasts</string>
+    <string name="warn_location_none">Weather needs access to your &lt;b&gt;Location&lt;/b&gt; (or select a city in Weather → Location)</string>
+    <string name="warn_exact_alarm">The selected time font needs the &lt;b&gt;Alarms &amp; reminders&lt;/b&gt; permission to update the time every minute</string>
+    <string name="warn_notifications">Weather notifications need the &lt;b&gt;Notifications&lt;/b&gt; permission</string>
+    <string name="add_widget_title">Add widget</string>
+    <string name="loading">Loading…</string>
+
+    <!-- sections / tabs -->
+    <string name="pref_section_general">General</string>
+    <string name="pref_section_fontSettings">Font settings</string>
+    <string name="pref_section_weather">Weather</string>
+    <string name="pref_section_taps">Tap actions</string>
+    <string name="pref_section_help">About</string>
+    <string name="pref_section_seconds">Seconds</string>
+    <string name="pref_notifications">Notifications</string>
+
+    <string name="current_s">Current: %1$s</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="use_defaults">Use defaults</string>
+    <string name="none">none</string>
+
+    <!-- General -->
+    <string name="pref_appThemeTitle">App theme</string>
+    <string name="pref_widget_elements_title">Widget elements</string>
+    <string name="pref_widget_elements_summary">Choose which items appear on the widgets</string>
+    <string name="pref_showDateTitle">Show date</string>
+    <string name="pref_showAlarmTitle">Show alarm time</string>
+    <string name="pref_showBatteryTitle">Show battery level</string>
+    <string name="pref_showWeatherTitle">Show weather information</string>
+    <string name="pref_showBackplateTitle">Show backplate</string>
+    <string name="pref_wallpaperColors">Dynamic wallpaper-based colors</string>
+    <string name="pref_wallpaperColorsNote">Depending on how bright your wallpaper is, it might be recommended to enable &lt;b&gt;Show backplate&lt;/b&gt; in order to improve text visibility</string>
+    <string name="pref_wallpaperColorsUnsupported">Requires Android 12 or newer</string>
+    <string name="pref_backplateTransparency">Backplate transparency</string>
+    <string name="pref_timeFormatTitle">Time format</string>
+    <string name="pref_showAmPm">Show AM / PM</string>
+    <string name="pref_showLeadingZero">Show leading zero</string>
+    <string name="pref_dateFormatTitle">Date format</string>
+    <string name="pref_dateFormatBoldDay">(day in bold)</string>
+    <string name="xiaomi_next_alarm_time_fix">Xiaomi: apply next alarm time fix</string>
+    <string name="pref_batterySyncServiceTitle">Battery level sync service</string>
+    <string name="pref_batterySyncServiceSummary">A foreground service that keeps the battery level indicator in the widget always correct\n\nShows an ongoing persistent notification while active</string>
+    <string name="pref_batterySyncServiceRunning">Battery level synchronization service running…</string>
+    <string name="pref_timeSyncServiceTitle">Time sync service</string>
+    <string name="pref_timeSyncServiceSummary">A foreground service that updates the time every minute when the \"Alarms &amp; reminders\" permission is not granted. Only needed for non-SYSTEM fonts.\n\nShows an ongoing persistent notification while active</string>
+    <string name="pref_timeSyncServiceRunning">Time synchronization service running…</string>
+    <string name="pref_colorBackplateTitle">Backplate color and transparency</string>
+    <string name="pref_cornersBackplateTitle">Backplate rounded corners</string>
+    <string name="pref_widget_alignment">Alignment and padding</string>
+    <string name="pref_horizontalAlignment">Horizontal alignment</string>
+    <string name="pref_wideWidgetAlignment">Wide widget: vertical alignment</string>
+    <string name="pref_itemVerticalPaddingTitle">Additional vertical padding</string>
+    <string name="pref_itemVerticalPaddingSummary">Adds padding to increase the space between items and effectively increase the height of tap action areas</string>
+
+    <!-- Fonts -->
+    <string name="pref_timeFontTitle">Time font</string>
+    <string name="pref_useTimeFontEverywhere">Apply %1$s to all elements</string>
+    <string name="pref_useTimeFontEverywhereSummary">Date, alarm, battery and weather texts use the time font</string>
+    <string name="pref_textColorsTitle">Text colors</string>
+    <string name="pref_textOpacity">Text transparency</string>
+    <string name="pref_smallWTStitle">Font size: small &amp; wide widget</string>
+    <string name="pref_bigWTStitle">Font size: big widget</string>
+    <string name="pref_tallWTStitle">Font size: tall widget</string>
+    <string name="fnt_size_time">Time</string>
+    <string name="fnt_size_date">Date and alarm</string>
+    <string name="fnt_size_summary">Time: %1$d, Date: %2$d</string>
+    <string name="pref_boldHours">Bold hours</string>
+    <string name="pref_boldMinutes">Bold minutes</string>
+    <string name="pref_showColon">Show colon</string>
+    <string name="pref_smallMinutes">Small minutes</string>
+    <string name="pref_smallMinutesSummary">Available in small, wide and big widgets</string>
+    <string name="pref_smallMinutesAlignment">Small minutes alignment</string>
+    <string name="pref_showTextShadowTitle">Show text shadow</string>
+    <string name="pref_amCapitalTitle">AM PM / am pm</string>
+    <string name="pref_amCapitalSummaryOn">AM PM</string>
+    <string name="pref_amCapitalSummaryOff">am pm</string>
+    <string name="pref_systemFontAmPmPosition">System fonts: AM/PM position</string>
+    <string name="font_badge_system">SYSTEM</string>
+    <string name="font_badge_user">MY FONT</string>
+    <string name="font_show_all">Show all</string>
+    <string name="font_show_system">Only SYSTEM</string>
+    <string name="font_install">Install fonts…</string>
+    <string name="font_showing_system">Currently showing only \"SYSTEM\" fonts. SYSTEM fonts are rendered by the launcher and never show a wrong time.</string>
+    <string name="font_showing_all">Showing all fonts. Non-SYSTEM fonts are drawn by the app and need the \"Alarms &amp; reminders\" permission (or the Time sync service) to update every minute. Long-press one of your own fonts to rename or remove it.</string>
+    <string name="font_installed">%1$d font(s) installed</string>
+    <string name="font_install_bad">Not a valid .TTF / .OTF font file: %1$s</string>
+    <string name="font_manage_title">Manage font \"%1$s\"</string>
+    <string name="font_rename">Rename</string>
+    <string name="font_remove">Remove</string>
+    <string name="font_remove_confirm">Remove the font \"%1$s\"?</string>
+
+    <!-- Colors -->
+    <string name="pref_colorHoursTitle">Hours color</string>
+    <string name="pref_colorSingleTitle">Use single color</string>
+    <string name="pref_colorSingleSummary">Apply <b>Hours color</b> to all elements</string>
+    <string name="pref_colorMinutesTitle">Minutes color</string>
+    <string name="pref_colorSecondsTitle">Seconds color</string>
+    <string name="pref_colorAmPmTitle">AM/PM color</string>
+    <string name="pref_color2_date">Date color</string>
+    <string name="pref_color2_alarm">Next alarm time color</string>
+    <string name="pref_color2_battery">Battery level color</string>
+    <string name="pref_color2_weather">Weather info color</string>
+    <string name="color_hex">Hex</string>
+    <string name="color_dynamic_active">Dynamic wallpaper-based colors are active. Turn them off to choose your own colors.</string>
+
+    <!-- Seconds -->
+    <string name="pref_timeShowSeconds">Show seconds</string>
+    <string name="pref_timeShowSeconds_summary">Experimental feature</string>
+    <string name="pref_timeSecondsTimeAlignment">Seconds: time alignment</string>
+    <string name="pref_timeMinutesSecondsSeparator">Separator between minutes and seconds</string>
+    <string name="note_seconds_font">Seconds are shown with SYSTEM time fonts only, because they are rendered by the launcher. With other fonts the seconds are hidden.</string>
+    <string name="note_seconds_size">Seconds are displayed with 50% of the time font size.</string>
+
+    <!-- Weather -->
+    <string name="pref_weather_forecast_widget_settings">Forecast widget settings</string>
+    <string name="pref_weatherSourceTitle">Weather source</string>
+    <string name="pref_weatherUpdateIntervalTitle">Update interval</string>
+    <string name="pref_weatherLocationTypeTitle">Location</string>
+    <string name="pref_weatherUnits">Units</string>
+    <string name="pref_weatherIcons">Weather icons</string>
+    <string name="pref_weather_aqi">Show air quality index</string>
+    <string name="pref_weather_aqi_details">Air quality index (AQI) is displayed within the weather forecast window</string>
+    <string name="pref_weatherInvertLowHighTemp">Invert low/high temperature</string>
+    <string name="pref_weatherShowCurrentConditionText">Show current condition text</string>
+    <string name="pref_weatherWideWidgetLocation">Wide widget: show location</string>
+    <string name="pref_weatherWideWidgetUpdateTime">Wide widget: show last update time</string>
+    <string name="pref_weatherSemitransparentForecast">Semi-transparent forecast window</string>
+    <string name="pref_weatherForecastShowChangeUnitsButton">Show unit settings button</string>
+    <string name="pref_weatherForecastShowChangeUnitsButton_summary">Weather forecast window: show a button for quick changes of measurement units such as Fahrenheit / Celsius, etc.</string>
+    <string name="pref_weatherNote">Note: Go to <b>Tap actions</b> - <b>Weather tap action</b> to configure the action to be performed when you tap the weather info in the widget</string>
+    <string name="pref_weather_notifications">Weather notifications</string>
+    <string name="pref_weather_notifications_severe_weather">Severe weather alert notifications</string>
+    <string name="weather_unit_temperature">Temperature format</string>
+    <string name="weather_unit_wind_speed">Wind speed unit</string>
+    <string name="weather_unit_air_pressure">Atmospheric pressure unit</string>
+    <string name="weather_unit_precipitation">Precipitation unit</string>
+    <string name="api_key_title">%1$s API key</string>
+    <string name="api_key_msg">%1$s requires a personal API key. Get one for free at %2$s and paste it below. The key is stored on this device only.</string>
+    <string name="api_key_msg_twc">Weather.com requires an API key. Keys are usually only issued to owners of a personal weather station that uploads data to Weather Underground. The key is stored on this device only.</string>
+    <string name="api_key_hint">API key</string>
+    <string name="api_key_missing">No API key set for %1$s</string>
+    <string name="city_search_title">Select city</string>
+    <string name="city_search_none">No cities found</string>
+    <string name="city_search_error">Search failed: %1$s</string>
+    <string name="weather_no_data">No weather data</string>
+    <string name="weather_updating">Updating…</string>
+    <string name="weather_error">Weather update failed: %1$s</string>
+    <string name="weather_no_location">Location unavailable</string>
+    <string name="weather_feels_like">Feels like</string>
+    <string name="weather_wind">Wind</string>
+    <string name="weather_humidity">Humidity</string>
+    <string name="weather_pressure">Pressure</string>
+    <string name="weather_sunrise">Sunrise</string>
+    <string name="weather_sunset">Sunset</string>
+    <string name="weather_aqi">Air quality</string>
+    <string name="weather_precip">Precipitation</string>
+    <string name="weather_hourly">Hourly</string>
+    <string name="weather_daily">Daily</string>
+    <string name="weather_today">Today</string>
+    <string name="weather_updated">Updated %1$s</string>
+    <string name="weather_data_by">Weather data: %1$s</string>
+    <string name="forecast_continue_to_website">Continue to %1$s website</string>
+    <string name="weather_alerts_title">Severe weather alerts</string>
+    <string name="weather_alert_until">Until %1$s</string>
+    <string name="refresh">Refresh</string>
+    <string name="units">Units</string>
+
+    <!-- weather conditions -->
+    <string name="cond_clear">Clear</string>
+    <string name="cond_mostly_clear">Mostly clear</string>
+    <string name="cond_partly_cloudy">Partly cloudy</string>
+    <string name="cond_cloudy">Cloudy</string>
+    <string name="cond_fog">Fog</string>
+    <string name="cond_drizzle">Drizzle</string>
+    <string name="cond_rain">Rain</string>
+    <string name="cond_heavy_rain">Heavy rain</string>
+    <string name="cond_showers">Showers</string>
+    <string name="cond_snow">Snow</string>
+    <string name="cond_sleet">Sleet</string>
+    <string name="cond_thunder">Thunderstorms</string>
+    <string name="cond_hail">Hail</string>
+    <string name="cond_wind">Windy</string>
+    <string name="cond_unknown">Unknown</string>
+
+    <!-- forecast widget -->
+    <string name="pref_weather_forecast_widget_colors">Text and backplate colors</string>
+    <string name="pref_weather_forecast_widget_show_option">Show \"Feels like\"</string>
+    <string name="pref_weather_forecast_widget_show_wind">Show wind info</string>
+    <string name="pref_weather_forecast_widget_show_humidity">Show humidity level</string>
+    <string name="pref_weather_forecast_widget_show_pressure">Show atmospheric pressure</string>
+    <string name="pref_clickActionForecastTop">Top area tap action</string>
+    <string name="pref_clickActionForecastBottom">Bottom area tap action</string>
+
+    <!-- weather notifications -->
+    <string name="pref_show_weather_notifications">Show weather notification</string>
+    <string name="pref_show_weather_notifications_summary">Display a system notification after a weather refresh</string>
+    <string name="pref_weather_notifications_icon_type">Status bar icon type</string>
+    <string name="pref_weather_notifications_forecast">Show forecast</string>
+    <string name="pref_weather_notifications_forecast_summary">Display as an expandable notification with 5-day forecast</string>
+    <string name="pref_weather_notifications_persistent">Persistent notification</string>
+    <string name="pref_weather_notifications_persistent_summary">Display as an ongoing, non-dismissible notification</string>
+    <string name="pref_weather_notifications_priority">Priority</string>
+    <string name="pref_weather_notifications_severe_weather_warning_forecast">Warning icon in the forecast window</string>
+    <string name="pref_weather_notifications_severe_weather_warning_forecast_summary">Show a touch-enabled warning icon in the weather forecast window, if one or more severe weather alerts are currently active</string>
+    <string name="pref_weather_notifications_severe_weather_description_language">Alert description language</string>
+    <string name="pref_severe_sources">Alert sources: US National Weather Service (USA) and MeteoAlarm (Europe). Other regions are not covered.</string>
+    <string name="channel_weather">Weather</string>
+    <string name="channel_alerts">Severe weather alerts</string>
+    <string name="channel_services">Background services</string>
+
+    <!-- Tap actions -->
+    <string name="pref_clickActionTitle">Time tap action</string>
+    <string name="pref_clickAction2Title">Date / alarm time tap action</string>
+    <string name="pref_clickActionBatteryTitle">Battery level tap action</string>
+    <string name="pref_clickActionWeatherTitle">Weather tap action</string>
+    <string name="pref_highlightTapTitle">Highlight tap area</string>
+    <string name="pref_setAlarmAppTitle">Set alarm app</string>
+    <string name="pref_setCalendarAppTitle">Set calendar app</string>
+    <string name="pref_setWeatherAppTitle">Set custom weather app</string>
+    <string name="tap_open_app_s">Open %1$s</string>
+    <string name="app_default_clock">System clock (default)</string>
+    <string name="app_default_calendar">System calendar (default)</string>
+    <string name="choose_app">Choose app</string>
+
+    <!-- About -->
+    <string name="pref_about">About</string>
+    <string name="pref_menu_help">Help</string>
+    <string name="pref_menu_contact">Contact technical support</string>
+    <string name="consent_privacy_settings">Privacy settings</string>
+    <string name="pref_menu_rate">Rate %1$s</string>
+    <string name="pref_menu_rate_description">Help us reach more users!</string>
+    <string name="pref_licensesTitle">Licenses</string>
+    <string name="about_text">&lt;b&gt;%1$s&lt;/b&gt;\nVersion %2$s\n\nA privacy-friendly digital clock and weather widget.\n\n• No advertisements\n• No analytics, tracking or crash reporting\n• No Google Play Services\n• All features free</string>
+    <string name="privacy_text">This app does not collect any data and contains no advertising, analytics or tracking libraries.\n\nNetwork requests are made only to:\n• the weather source you selected (coordinates rounded to approx. 1 km)\n• Open-Meteo for city search and air quality\n• OpenStreetMap Nominatim for the name of your current place (automatic location only)\n• US NWS / MeteoAlarm for severe weather alerts (if enabled)\n\nYour location is used only to fetch weather and is never stored anywhere except on this device.</string>
+    <string name="privacy_app_permissions">App permissions</string>
+
+    <!-- Tutorial / welcome -->
+    <string name="tutorial_welcome_title">Welcome to %1$s</string>
+    <string name="tutorial_welcome">Thank you for installing!\n\nNo ads. No tracking. Just a clock.</string>
+    <string name="tutorial_howtoTitle">How to use %1$s</string>
+    <string name="tutorial_howtoMsg">&lt;b&gt;%1$s&lt;/b&gt; allows you to place &lt;b&gt;customizable digital clock widgets&lt;/b&gt; on your home screen.\n\n&lt;b&gt;Widgets&lt;/b&gt; are small objects displaying information, such as the time, directly on your home screen.</string>
+    <string name="tutorial_addTitle">Adding a widget</string>
+    <string name="tutorial_addMsg">1. Touch and hold (or pinch) on an empty space on your home screen\n2. Select \"Widgets\"\n3. Scroll to \"%1$s\" and touch and hold one of the widget variants\n4. Drag it to the home screen and resize it there</string>
+    <string name="tutorial_settingsTitle">Modifying widget settings</string>
+    <string name="tutorial_settingsMsg">&lt;b&gt;%1$s&lt;/b&gt; allows you to adjust a variety of settings of the digital clock widgets placed on your home screen including: time font, time and date format, colors, weather, tap actions and much more. All changes are applied to your widgets immediately.</string>
+    <string name="next">Next</string>
+    <string name="done">Done</string>
+    <string name="location_rationale_title">Use your location</string>
+    <string name="location_rationale">To show the weather for where you are, allow <b>%1$s</b> to use your approximate location.\n\nThe location is used only to request the weather from the weather source you choose. Nothing is collected, nothing is used for advertising. You can also select a city manually instead.</string>
+    <string name="location_bg_rationale">To refresh the weather for your current place while the app is closed, Android requires the location permission <b>Allow all the time</b>. Otherwise the last known place is used.</string>
+    <string name="exact_alarm_rationale">Non-SYSTEM fonts are drawn by the app. To redraw the time exactly every minute, Android requires the <b>Alarms &amp; reminders</b> permission. Alternatively, choose a SYSTEM font or enable the <b>Time sync service</b>.</string>
+    <string name="open_settings">Open settings</string>
+
+    <string name="pref_displayMethodTitle">Widget displaying method</string>
+    <string name="pref_text_colors_summary">Hours, minutes, date, alarm, battery, weather</string>
+    <string name="m3_off">Off</string>
+    <string name="m3_on">On</string>
+    <string name="sub_seconds">Seconds</string>
+    <string name="app_picker_default">System default</string>
+    <string name="sample_time">12:34</string>
+    <string name="add_widget_how">How?</string>
+    <string name="add_widget_howto">Touch and hold an empty space on your home screen, select \"Widgets\" and look for \"%1$s\". Drag the widget you like to the home screen and resize it there.</string>
+    <string name="warn_no_widget">No &lt;b&gt;YACW Clock&lt;/b&gt; widget is on your home screen yet.</string>
+    <string name="seconds_now_shown">Seconds are shown again (SYSTEM fonts only)</string>
+    <string name="seconds_now_hidden">Seconds are hidden (SYSTEM fonts only)</string>
+    <string name="pref_clockSize">Clock size</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ListPreference android:key="clickAction" android:title="@string/pref_clickActionTitle" android:entries="@array/clickActions" android:entryValues="@array/val5" android:defaultValue="0" app:iconSpaceReserved="false"/>
+    <ListPreference android:key="clickAction2" android:title="@string/pref_clickAction2Title" android:entries="@array/clickActions" android:entryValues="@array/val5" android:defaultValue="1" app:iconSpaceReserved="false"/>
+    <ListPreference android:key="clickActionB" android:title="@string/pref_clickActionBatteryTitle" android:entries="@array/clickActionsBattery" android:entryValues="@array/val6" android:defaultValue="0" app:iconSpaceReserved="false"/>
+    <ListPreference android:key="clickActionW" android:title="@string/pref_clickActionWeatherTitle" android:entries="@array/clickActionsWeather" android:entryValues="@array/val6" android:defaultValue="0" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="highlightTap" android:title="@string/pref_highlightTapTitle" android:defaultValue="true" app:iconSpaceReserved="false"/>
+    <Preference android:key="dlg_alarmApp" android:title="@string/pref_setAlarmAppTitle" app:iconSpaceReserved="false"/>
+    <Preference android:key="dlg_calendarApp" android:title="@string/pref_setCalendarAppTitle" app:iconSpaceReserved="false"/>
+    <Preference android:key="dlg_weatherApp" android:title="@string/pref_setWeatherAppTitle" app:iconSpaceReserved="false"/>
+</PreferenceScreen>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.YACW" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/seed</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="preferenceTheme">@style/PreferenceThemeOverlay.YACW</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.YACW.MaterialAlertDialog</item>
+    </style>
+
+    <!-- Translucent theme: the home screen wallpaper shows behind the window. -->
+    <style name="Theme.YACW.Wall">
+        <item name="android:windowShowWallpaper">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+    </style>
+
+    <style name="Theme.YACW.Sub">
+        <item name="android:windowBackground">?attr/colorSurface</item>
+    </style>
+
+    <style name="Theme.YACW.Dialog" parent="Theme.Material3.DayNight.Dialog">
+        <item name="colorPrimary">@color/seed</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowMinWidthMajor">92%</item>
+        <item name="android:windowMinWidthMinor">92%</item>
+    </style>
+
+    <style name="Theme.YACW.Dialog.Translucent">
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+
+    <style name="PreferenceThemeOverlay.YACW" parent="PreferenceThemeOverlay">
+        <item name="switchPreferenceCompatStyle">@style/Pref.MaterialSwitch</item>
+    </style>
+
+    <style name="Pref.MaterialSwitch" parent="Preference.SwitchPreferenceCompat.Material">
+        <item name="android:widgetLayout">@layout/pref_material_switch</item>
+    </style>
+
+    <!-- Dialogs slightly wider than the Material default -->
+    <style name="ThemeOverlay.YACW.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="alertDialogStyle">@style/MaterialAlertDialog.YACW</item>
+        <item name="android:textColorAlertDialogListItem">?attr/colorOnSurface</item>
+    </style>
+    <style name="MaterialAlertDialog.YACW" parent="MaterialAlertDialog.Material3">
+        <item name="backgroundInsetStart">16dp</item>
+        <item name="backgroundInsetEnd">16dp</item>
+    </style>
+
+    <!-- White pill buttons over the wallpaper -->
+    <style name="MainButton" parent="Widget.Material3.Button.ElevatedButton">
+        <item name="backgroundTint">?attr/colorSurfaceContainerLowest</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:insetTop">2dp</item>
+        <item name="android:insetBottom">2dp</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">18dp</item>
+        <item name="elevation">0dp</item>
+    </style>
+    <style name="MainIconButton" parent="Widget.Material3.Button.IconButton.Filled">
+        <item name="backgroundTint">?attr/colorSurfaceContainerLowest</item>
+        <item name="iconTint">?attr/colorPrimary</item>
+        <item name="iconSize">26dp</item>
+        <item name="android:minWidth">52dp</item>
+        <item name="android:minHeight">52dp</item>
+    </style>
+
+    <style name="WidgetTextNs">
+        <item name="android:textColor">@color/text_full_white</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="WidgetText">
+        <item name="android:textColor">@color/text_full_white</item>
+        <item name="android:shadowColor">@color/shadow</item>
+        <item name="android:shadowDx">0</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">2</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+</resources>

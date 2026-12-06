@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <Preference android:key="note_colors_dynamic" android:summary="@string/color_dynamic_active" android:selectable="false" app:isPreferenceVisible="false" app:iconSpaceReserved="false"/>
+    <ch.gerhardt.yacw.ui.pref.ColorPreference android:key="color" android:title="@string/pref_colorHoursTitle" app:defaultColor="#ffffffff" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="useSingleColor" android:title="@string/pref_colorSingleTitle" android:summary="@string/pref_colorSingleSummary" android:defaultValue="false" app:iconSpaceReserved="false"/>
+    <ch.gerhardt.yacw.ui.pref.ColorPreference android:key="colorMin" android:title="@string/pref_colorMinutesTitle" app:defaultColor="#ffffffff" app:iconSpaceReserved="false"/>
+    <ch.gerhardt.yacw.ui.pref.ColorPreference android:key="colorAmPm" android:title="@string/pref_colorAmPmTitle" app:defaultColor="#ffffffff" app:iconSpaceReserved="false"/>
+    <ch.gerhardt.yacw.ui.pref.ColorPreference android:key="color2" android:title="@string/pref_color2_date" app:defaultColor="#ffffffff" app:iconSpaceReserved="false"/>
+    <ch.gerhardt.yacw.ui.pref.ColorPreference android:key="color2a" android:title="@string/pref_color2_alarm" app:defaultColor="#ffffffff" app:iconSpaceReserved="false"/>
+    <ch.gerhardt.yacw.ui.pref.ColorPreference android:key="color2b" android:title="@string/pref_color2_battery" app:defaultColor="#ffffffff" app:iconSpaceReserved="false"/>
+    <ch.gerhardt.yacw.ui.pref.ColorPreference android:key="color2w" android:title="@string/pref_color2_weather" app:defaultColor="#ffffffff" app:iconSpaceReserved="false"/>
+</PreferenceScreen>

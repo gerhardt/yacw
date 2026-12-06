@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Large section header of the single settings page. Ids are the ones PreferenceCategory binds. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:paddingTop="20dp">
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginHorizontal="16dp"
+        android:background="?attr/colorOutlineVariant"/>
+    <LinearLayout android:orientation="horizontal" android:gravity="center_vertical" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:paddingHorizontal="16dp" android:paddingTop="18dp" android:paddingBottom="6dp">
+        <ImageView android:id="@android:id/icon" android:layout_width="28dp" android:layout_height="28dp"
+            android:tint="?attr/colorPrimary" android:importantForAccessibility="no"/>
+        <TextView android:id="@android:id/title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:layout_marginStart="14dp" android:textAppearance="?attr/textAppearanceTitleLarge" android:textColor="?attr/colorPrimary"/>
+    </LinearLayout>
+    <TextView android:id="@android:id/summary" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingHorizontal="58dp" android:textAppearance="?attr/textAppearanceBodySmall" android:visibility="gone"/>
+</LinearLayout>
