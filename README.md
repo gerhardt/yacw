@@ -17,7 +17,7 @@ A privacy-friendly digital clock and weather widget for Android.
 </p>
 <p>
 <img src="docs/screenshots/47_clock_size_maximal.png" width="200" alt="Clock size: Maximal">
-<img src="docs/screenshots/21_forecast_pull_refresh.png" width="200" alt="Pull down to refresh the forecast">
+<img src="docs/screenshots/41_text_colors.png" width="200" alt="Text colors">
 <img src="docs/screenshots/45_german_settings.png" width="200" alt="German">
 <img src="docs/screenshots/48_french_settings.png" width="200" alt="French">
 </p>
