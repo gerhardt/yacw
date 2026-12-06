@@ -38,13 +38,24 @@ public final class FontDialog {
         android.util.DisplayMetrics dm = a.getResources().getDisplayMetrics();
         LinearLayout box = new LinearLayout(a);
         box.setOrientation(LinearLayout.VERTICAL);
-        RecyclerView rv = new RecyclerView(a);
+        // the list gets about half the screen at most; it is the only part that shrinks when the dialog does not
+        // fit (small screens, large font size or display zoom), so the note and the buttons below always stay visible
+        int listH = Math.max(Dialogs.dp(a, 160), Math.round(dm.heightPixels * 0.5f));
+        RecyclerView rv = new RecyclerView(a) {
+            @Override
+            protected void onMeasure(int w, int h) {
+                if (MeasureSpec.getMode(h) != MeasureSpec.EXACTLY) {
+                    int max = MeasureSpec.getMode(h) == MeasureSpec.AT_MOST ? Math.min(listH, MeasureSpec.getSize(h)) : listH;
+                    h = MeasureSpec.makeMeasureSpec(max, MeasureSpec.EXACTLY);
+                }
+                super.onMeasure(w, h);
+            }
+        };
         rv.setLayoutManager(new LinearLayoutManager(a));
         // tinted list panel
         rv.setBackgroundColor(MaterialColors.getColor(a, com.google.android.material.R.attr.colorSecondaryContainer, 0xFFD0E4E8));
-        // the list gets most of the dialog: about half the screen, but leave room for title, note, buttons
-        int listH = Math.max(Dialogs.dp(a, 160), Math.min(Math.round(dm.heightPixels * 0.5f), dm.heightPixels - Dialogs.dp(a, 340)));
-        box.addView(rv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, listH));
+        // weight 1: when the dialog gets less height than it asks for, the list absorbs the difference
+        box.addView(rv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         TextView info = new TextView(a);
         info.setPadding(Dialogs.dp(a, 10), 0, Dialogs.dp(a, 4), 0);
         info.setTextSize(13);
@@ -70,13 +81,35 @@ public final class FontDialog {
         box.addView(foot);
         // "Show all / Only SYSTEM" and "Install fonts…" side by side inside the dialog, so the dialog's own
         // button bar holds only "Cancel" and never stacks (long labels in some languages)
-        LinearLayout actions = new LinearLayout(a);
-        actions.setPadding(Dialogs.dp(a, 12), Dialogs.dp(a, 4), Dialogs.dp(a, 12), 0);
         MaterialButton toggle = new MaterialButton(a, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
         MaterialButton install = new MaterialButton(a, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
+        MaterialButton[] buttons = {toggle, install};
+        // side by side when every word of both labels fits into half the width, otherwise one below the other
+        // (large font size or long translations), so a label is never broken inside a word or cut off
+        LinearLayout actions = new LinearLayout(a) {
+            @Override
+            protected void onMeasure(int w, int h) {
+                int half = (MeasureSpec.getSize(w) - getPaddingLeft() - getPaddingRight()) / 2 - Dialogs.dp(a, 8);
+                boolean fits = true;
+                for (MaterialButton b : buttons) {
+                    float word = 0;
+                    for (String part : b.getText().toString().split("\\s+")) word = Math.max(word, b.getPaint().measureText(part));
+                    if (word > half - b.getPaddingLeft() - b.getPaddingRight()) fits = false;
+                }
+                setOrientation(fits ? HORIZONTAL : VERTICAL);
+                for (MaterialButton b : buttons) {
+                    LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) b.getLayoutParams();
+                    lp.width = fits ? 0 : ViewGroup.LayoutParams.MATCH_PARENT;
+                    lp.weight = fits ? 1 : 0;
+                }
+                super.onMeasure(w, h);
+            }
+        };
+        actions.setPadding(Dialogs.dp(a, 12), Dialogs.dp(a, 4), Dialogs.dp(a, 12), 0);
         install.setText(R.string.font_install);
-        for (MaterialButton b : new MaterialButton[]{toggle, install}) {
+        for (MaterialButton b : buttons) {
             b.setMaxLines(2);
+            b.setPadding(Dialogs.dp(a, 12), b.getPaddingTop(), Dialogs.dp(a, 12), b.getPaddingBottom());
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
             lp.setMargins(Dialogs.dp(a, 4), 0, Dialogs.dp(a, 4), 0);
             actions.addView(b, lp);
@@ -170,14 +203,15 @@ public final class FontDialog {
             sample.setGravity(Gravity.CENTER);
             sample.setTextSize(42);
             sample.setSingleLine();
-            sample.setTextColor(0xFF1C1B1F);
+            int onList = MaterialColors.getColor(a, com.google.android.material.R.attr.colorOnSecondaryContainer, 0xFF1C1B1F);
+            sample.setTextColor(onList);
             sample.setText(R.string.sample_time);
             mid.addView(sample);
             TextView label = new TextView(a);
             label.setTextSize(11);
             label.setSingleLine();
             label.setEllipsize(android.text.TextUtils.TruncateAt.END);
-            label.setTextColor(0xFF49454F);
+            label.setTextColor((onList & 0x00FFFFFF) | 0xB3000000); // 70 % of the sample colour, readable in light and dark
             label.setGravity(Gravity.CENTER);
             mid.addView(label);
             row.addView(mid, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
