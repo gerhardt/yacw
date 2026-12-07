@@ -37,6 +37,7 @@
     <string name="pref_widget_elements_summary">Vyberte, které prvky se na widgetech zobrazí</string>
     <string name="pref_showDateTitle">Zobrazit datum</string>
     <string name="pref_showAlarmTitle">Zobrazit čas budíku</string>
+    <string name="pref_showRemindersTitle">Zobrazit připomínky z kalendáře</string>
     <string name="pref_showBatteryTitle">Zobrazit stav baterie</string>
     <string name="pref_showWeatherTitle">Zobrazit počasí</string>
     <string name="pref_showBackplateTitle">Zobrazit pozadí</string>

@@ -37,6 +37,7 @@
     <string name="pref_widget_elements_summary">Scegli quali elementi compaiono nei widget</string>
     <string name="pref_showDateTitle">Mostra data</string>
     <string name="pref_showAlarmTitle">Mostra ora della sveglia</string>
+    <string name="pref_showRemindersTitle">Mostra promemoria del calendario</string>
     <string name="pref_showBatteryTitle">Mostra livello batteria</string>
     <string name="pref_showWeatherTitle">Mostra informazioni meteo</string>
     <string name="pref_showBackplateTitle">Mostra sfondo</string>

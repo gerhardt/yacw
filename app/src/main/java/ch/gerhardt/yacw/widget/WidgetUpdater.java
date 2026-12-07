@@ -171,10 +171,20 @@ public final class WidgetUpdater {
         }
     }
 
-    public static CharSequence nextAlarm(Context c, WidgetStyle s) {
+    /**
+     * The next entry of Android's "next alarm clock" if the widget elements allow it: alarms (set by an alarm app)
+     * and calendar reminders (set by any other app) are switched separately. Android reports only the very next
+     * entry, so when that is a hidden reminder nothing is shown until it has passed.
+     * {@code reminder[0]} tells which kind it is.
+     */
+    public static CharSequence nextAlarm(Context c, WidgetStyle s, boolean[] reminder) {
         AlarmManager am = c.getSystemService(AlarmManager.class);
         AlarmManager.AlarmClockInfo ai = am.getNextAlarmClock();
         if (ai == null) return null;
+        android.app.PendingIntent show = ai.getShowIntent();
+        boolean isReminder = !TapActions.isAlarmApp(c, show == null ? null : show.getCreatorPackage());
+        if (!Prefs.bool(c, isReminder ? Prefs.SHOW_REMINDERS : Prefs.SHOW_ALARM, true)) return null;
+        reminder[0] = isReminder;
         Calendar cal = Calendar.getInstance();
         cal.setTimeInMillis(ai.getTriggerTime());
         String pat = (s.is24 ? "HH:mm" : "h:mm a");
@@ -520,10 +530,13 @@ public final class WidgetUpdater {
         }
 
         // ---- next alarm
-        CharSequence alarm = Prefs.bool(c, Prefs.SHOW_ALARM, true) ? nextAlarm(c, s) : null;
+        boolean[] reminder = {false};
+        CharSequence alarm = nextAlarm(c, s, reminder);
         if (alarm != null) {
             v.setViewVisibility(R.id.alarm_row, View.VISIBLE);
             text(c, v, s, R.id.alarm_text, R.id.alarm_image, alarm, s.dateSp, s.cAlarm);
+            // alarm clock for alarms, calendar for calendar reminders
+            v.setImageViewResource(R.id.alarm_icon, reminder[0] ? R.drawable.ic_calendar_month : R.drawable.ic_alarm);
             tint(v, R.id.alarm_icon, s.cAlarm);
             int isz = dp(c, s.dateSp);
             v.setInt(R.id.alarm_icon, "setMaxHeight", isz);

@@ -37,6 +37,7 @@
     <string name="pref_widget_elements_summary">Elige qué elementos aparecen en los widgets</string>
     <string name="pref_showDateTitle">Mostrar fecha</string>
     <string name="pref_showAlarmTitle">Mostrar hora de la alarma</string>
+    <string name="pref_showRemindersTitle">Mostrar recordatorios del calendario</string>
     <string name="pref_showBatteryTitle">Mostrar nivel de batería</string>
     <string name="pref_showWeatherTitle">Mostrar el tiempo</string>
     <string name="pref_showBackplateTitle">Mostrar fondo</string>

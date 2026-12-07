@@ -37,6 +37,7 @@
     <string name="pref_widget_elements_summary">Kies welke elementen op de widgets verschijnen</string>
     <string name="pref_showDateTitle">Datum tonen</string>
     <string name="pref_showAlarmTitle">Wektijd tonen</string>
+    <string name="pref_showRemindersTitle">Agendaherinneringen tonen</string>
     <string name="pref_showBatteryTitle">Batterijniveau tonen</string>
     <string name="pref_showWeatherTitle">Weerinformatie tonen</string>
     <string name="pref_showBackplateTitle">Achtergrond tonen</string>

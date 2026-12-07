@@ -18,6 +18,7 @@ public final class Prefs {
     public static final String APP_THEME = "appTheme";                 // 0 dark, 1 light, 2 system
     public static final String SHOW_DATE = "showDate";
     public static final String SHOW_ALARM = "showAlarm";
+    public static final String SHOW_REMINDERS = "showCalendarReminders"; // calendar/reminder entries in the alarm row
     public static final String SHOW_BATTERY = "showBattery";
     public static final String SHOW_WEATHER = "showWeather";
     public static final String SHOW_BACKPLATE = "showBackplate";

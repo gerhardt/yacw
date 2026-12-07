@@ -49,6 +49,7 @@
     <string name="pref_widget_elements_summary">Wähle, was auf den Widgets angezeigt wird</string>
     <string name="pref_showDateTitle">Datum anzeigen</string>
     <string name="pref_showAlarmTitle">Weckzeit anzeigen</string>
+    <string name="pref_showRemindersTitle">Kalendererinnerungen anzeigen</string>
     <string name="pref_showBatteryTitle">Akkustand anzeigen</string>
     <string name="pref_showWeatherTitle">Wetterinformationen anzeigen</string>
     <string name="pref_showBackplateTitle">Hintergrund anzeigen</string>

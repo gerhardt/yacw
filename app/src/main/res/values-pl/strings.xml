@@ -37,6 +37,7 @@
     <string name="pref_widget_elements_summary">Wybierz, które elementy pojawiają się na widżetach</string>
     <string name="pref_showDateTitle">Pokaż datę</string>
     <string name="pref_showAlarmTitle">Pokaż godzinę alarmu</string>
+    <string name="pref_showRemindersTitle">Pokaż przypomnienia z kalendarza</string>
     <string name="pref_showBatteryTitle">Pokaż poziom baterii</string>
     <string name="pref_showWeatherTitle">Pokaż informacje o pogodzie</string>
     <string name="pref_showBackplateTitle">Pokaż tło</string>

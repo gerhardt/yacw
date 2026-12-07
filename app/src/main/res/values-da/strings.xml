@@ -37,6 +37,7 @@
     <string name="pref_widget_elements_summary">Vælg hvilke elementer der vises på widgetterne</string>
     <string name="pref_showDateTitle">Vis dato</string>
     <string name="pref_showAlarmTitle">Vis alarmtid</string>
+    <string name="pref_showRemindersTitle">Vis kalenderpåmindelser</string>
     <string name="pref_showBatteryTitle">Vis batteriniveau</string>
     <string name="pref_showWeatherTitle">Vis vejrinformation</string>
     <string name="pref_showBackplateTitle">Vis baggrund</string>

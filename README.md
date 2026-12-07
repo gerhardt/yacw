@@ -138,7 +138,8 @@ The sections follow in this order. Each has a large header with an icon.
 | Menu path | Function / values |
 |---|---|
 | General → App theme | Dark / Light / System default |
-| General → Widget elements | Show date, Show alarm time, Show battery level, Show weather information, Show backplate. Buttons: **Seconds**, **Tap actions** |
+| General → Widget elements | Show date, Show alarm time, Show calendar reminders, Show battery level, Show weather information, Show backplate. Buttons: **Seconds**, **Tap actions** |
+| General → Widget elements → Show alarm time / Show calendar reminders | Android reports one "next alarm", and calendar or reminder apps can set it too. Entries from an alarm app (clock icon) and from any other app (calendar icon) are switched separately. Android reports only the very next entry: while a hidden reminder comes first, no alarm is shown until it has passed |
 | General → Widget elements → Seconds | Show seconds, Seconds: time alignment (Left / Center), Seconds color, Separator between minutes and seconds (Colon / Apostrophe / Space / None) |
 | General → Dynamic wallpaper-based colors | Off / On (Android 12+, Material You). Also Show backplate, Show text shadow, Backplate transparency |
 | General → Time format | System time format / 12-hour / 24-hour. Show AM / PM, Show leading zero |

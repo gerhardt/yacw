@@ -116,6 +116,7 @@ public final class Dialogs {
         LinearLayout l = box(a);
         sw(a, l, R.string.pref_showDateTitle, Prefs.SHOW_DATE, true);
         sw(a, l, R.string.pref_showAlarmTitle, Prefs.SHOW_ALARM, true);
+        sw(a, l, R.string.pref_showRemindersTitle, Prefs.SHOW_REMINDERS, true);
         sw(a, l, R.string.pref_showBatteryTitle, Prefs.SHOW_BATTERY, false);
         sw(a, l, R.string.pref_showWeatherTitle, Prefs.SHOW_WEATHER, true);
         sw(a, l, R.string.pref_showBackplateTitle, Prefs.SHOW_BACKPLATE, true);

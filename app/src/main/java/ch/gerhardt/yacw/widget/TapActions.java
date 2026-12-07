@@ -102,6 +102,26 @@ public final class TapActions {
             "com.samsung.android.calendar", "com.google.android.calendar", "com.android.calendar",
             "com.huawei.calendar", "com.oneplus.calendar", "com.coloros.calendar", "com.xiaomi.calendar"};
 
+    /**
+     * Whether an entry in Android's "next alarm clock" was set by an alarm app (true) or by a calendar or reminder
+     * app (false): a known clock app, the app chosen as alarm app, an app handling the alarm intents, or a package
+     * whose name says "clock". Unknown creators count as alarms.
+     */
+    public static boolean isAlarmApp(Context c, String pkg) {
+        if (pkg == null || pkg.isEmpty()) return true;
+        for (String p : CLOCK_PACKAGES) if (p.equals(pkg)) return true;
+        String chosen = Prefs.str(c, Prefs.ALARM_APP, "");
+        if (!chosen.isEmpty()) {
+            android.content.ComponentName cn = android.content.ComponentName.unflattenFromString(chosen);
+            if (pkg.equals(cn != null ? cn.getPackageName() : chosen)) return true;
+        }
+        PackageManager pm = c.getPackageManager();
+        for (String action : new String[]{AlarmClock.ACTION_SHOW_ALARMS, AlarmClock.ACTION_SET_ALARM}) {
+            if (!pm.queryIntentActivities(new Intent(action).setPackage(pkg), 0).isEmpty()) return true;
+        }
+        return pkg.toLowerCase(java.util.Locale.ROOT).contains("clock");
+    }
+
     public static Intent defaultAlarm(Context c) {
         // Launch the clock app itself: OEM handlers of SHOW_ALARMS can be invisible stubs
         // (Samsung: AlarmCTSHandleActivity), so the action is only the fallback.
