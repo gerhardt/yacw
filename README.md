@@ -10,16 +10,19 @@ A privacy-friendly digital clock and weather widget for Android.
 * **Licensed under the GNU GPL v3.**
 
 <p>
-<img src="docs/screenshots/04_home_widgets.png" width="200" alt="Big, Tall, Small and Wide clock widgets">
-<img src="docs/screenshots/20_forecast_popup.png" width="200" alt="Forecast window">
-<img src="docs/screenshots/30_main_top.png" width="200" alt="Settings page with section tabs">
-<img src="docs/screenshots/37_time_font.png" width="200" alt="Time font chooser with all fonts">
+<img src="docs/screenshots/04_home_widgets.png" width="260" alt="Big, Tall, Small and Wide clock widgets">
+<img src="docs/screenshots/20_forecast_popup.png" width="260" alt="Forecast window">
+<img src="docs/screenshots/30_main_top.png" width="260" alt="Settings page with section tabs">
 </p>
 <p>
-<img src="docs/screenshots/47_clock_size_maximal.png" width="200" alt="Clock size: Maximal">
-<img src="docs/screenshots/41_text_colors.png" width="200" alt="Text colors">
-<img src="docs/screenshots/45_german_settings.png" width="200" alt="German">
-<img src="docs/screenshots/48_french_settings.png" width="200" alt="French">
+<img src="docs/screenshots/37_time_font.png" width="260" alt="Time font chooser with all fonts">
+<img src="docs/screenshots/38_widget_elements.png" width="260" alt="Widget elements, with separate switches for alarms and calendar reminders">
+<img src="docs/screenshots/41_text_colors.png" width="260" alt="Text colors">
+</p>
+<p>
+<img src="docs/screenshots/47_clock_size_maximal.png" width="260" alt="Clock size: Maximal">
+<img src="docs/screenshots/45_german_settings.png" width="260" alt="German">
+<img src="docs/screenshots/48_french_settings.png" width="260" alt="French">
 </p>
 
 ---
