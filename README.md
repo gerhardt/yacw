@@ -43,7 +43,11 @@ A privacy-friendly digital clock and weather widget for Android.
 
 ## Installation
 
-Requirements: Android 8.0 (API 26) or newer on the phone. Building needs JDK 17 or newer and the Android SDK (platform 37).
+Requirements: Android 8.0 (API 26) or newer on the phone.
+
+**Ready-made APK:** download `yacw-<version>.apk` from the [Releases](https://github.com/gerhardt/yacw/releases) page and open it on the phone (allow "Install unknown apps" for your browser or file manager when asked). Later releases install over it and keep your settings. A version from F-Droid is signed with F-Droid's key; to switch between the two, uninstall first.
+
+**Building it yourself** needs JDK 17 or newer and the Android SDK (platform 37).
 
 ### Option A: command line (`gradlew`)
 
@@ -73,8 +77,12 @@ ANDROID_SERIAL=<serial from adb devices> ./gradlew installDebug
 ### Release build
 
 ```bash
-./gradlew assembleRelease          # minified and unsigned: app/build/outputs/apk/release/app-release-unsigned.apk
-# sign it with your own key:
+./gradlew assembleRelease          # minified: app/build/outputs/apk/release/
+```
+
+The release APK is signed when `~/.gradle/gradle.properties` names a keystore (`YACW_STORE_FILE`, `YACW_STORE_PASSWORD`, `YACW_KEY_ALIAS`, `YACW_KEY_PASSWORD`); otherwise it stays unsigned (`app-release-unsigned.apk`) and can be signed by hand:
+
+```bash
 apksigner sign --ks my.keystore --out yacw-release.apk app/build/outputs/apk/release/app-release-unsigned.apk
 ```
 
@@ -289,7 +297,7 @@ Toolchain: Gradle 9.9 wrapper, Android Gradle Plugin 9.5, compileSdk/targetSdk 3
 
 ## Fastlane / F-Droid metadata
 
-`fastlane/metadata/android/en-US/` contains the listing texts in the layout that F-Droid and `fastlane supply` expect: title, short and full description, a changelog per `versionCode`, the icon, the feature graphic and phone screenshots.
+`fastlane/metadata/android/en-US/` and `de-DE/` contain the listing texts in the layout that F-Droid and `fastlane supply` expect: title, short and full description, a changelog per `versionCode`; `en-US/images/` holds the icon, the feature graphic and the phone screenshots. The F-Droid build recipe and the steps for submitting the app are in [`fdroid/`](fdroid/README.md).
 
 ```bash
 gem install bundler && bundle install      # once
@@ -300,8 +308,8 @@ bundle exec fastlane android metadata      # upload texts/images to Google Play 
 For a new version:
 
 1. Raise `versionCode` / `versionName` in `app/build.gradle.kts`.
-2. Add `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
-3. Tag the commit, e.g. `git tag v1.0.0`. F-Droid picks up new tags.
+2. Add `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (and `de-DE`).
+3. Tag the commit, e.g. `git tag v1.0.0`, push the tag and create the GitHub release with the signed APK. F-Droid picks up new tags.
 
 ---
 

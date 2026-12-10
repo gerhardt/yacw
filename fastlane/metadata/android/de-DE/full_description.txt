@@ -1,0 +1,30 @@
+<p><b>YACW – Yet Another Clock Widget</b> ist ein datensparsames Digitaluhr- und Wetter-Widget für den Startbildschirm.</p>
+
+<p><b>Keine Werbung. Kein Tracking. Alle Funktionen kostenlos.</b> Die App enthält keine Werbe-, Analyse- oder Absturzbericht-Bibliotheken und verwendet keine Google-Play-Dienste.</p>
+
+<p><b>Widgets</b></p>
+<ul>
+<li>Uhr-Widgets Klein (2×2), Breit (4×1), Groß (4×3) und Hoch (2×3) mit Datum, nächstem Wecker, Akkustand und Wetter</li>
+<li>Wecker und Kalendererinnerungen werden unterschieden (Wecker- oder Kalendersymbol) und lassen sich getrennt anzeigen</li>
+<li>Vorhersage-Widget mit aktuellem Wetter und Tages- oder Stundenvorhersage</li>
+<li>Die Uhr wächst bis zur Widgetgröße (Uhrgröße: Klein … Maximal), und beim Verkleinern passen alle Texte</li>
+</ul>
+
+<p><b>Ganz nach Ihrem Geschmack</b></p>
+<ul>
+<li>Beliebig viele eigene Schriftarten (.ttf / .otf) installieren; 20 frei lizenzierte Schriften sind enthalten</li>
+<li>Farben für jedes Element, dynamische Material-You-Farben, Transparenz, Hintergrundplatte, Textschatten</li>
+<li>32 Datumsformate, 12/24 Stunden, Sekunden, fette Stunden, Minuten und Doppelpunkt, kleine Minuten, Ausrichtung und Schriftgrößen</li>
+<li>Festlegen, was beim Tippen auf Uhrzeit, Datum, Akku oder Wetter passiert – auch das Öffnen einer beliebigen App</li>
+</ul>
+
+<p><b>Wetter</b></p>
+<ul>
+<li>Ohne Schlüssel: Open-Meteo, MeteoSwiss ICON-CH (über Open-Meteo) und MET Norway</li>
+<li>Mit eigenem API-Schlüssel: OpenWeatherMap, Tomorrow.io, Weather.com</li>
+<li>Ausführliches Vorhersagefenster, Luftqualitätsindex, Wetterbenachrichtigungen und Unwetterwarnungen (US NWS, MeteoAlarm)</li>
+<li>Einfarbige, farbige oder Emoji-Wettersymbole</li>
+<li>Automatischer Standort (auf etwa 1 km gerundet) oder eine gewählte Stadt</li>
+</ul>
+
+<p>Verfügbar auf Deutsch, Englisch, Französisch, Italienisch, Spanisch, Portugiesisch, Niederländisch, Polnisch, Schwedisch, Dänisch und Tschechisch. Freie Software unter der GNU GPL v3.</p>

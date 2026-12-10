@@ -1,0 +1,8 @@
+Erste Version.
+• Widgets Klein, Breit, Groß, Hoch und Vorhersage; die Uhr kann das Widget ausfüllen (Uhrgröße)
+• Beliebig viele eigene Schriftarten (.ttf/.otf); 20 Schriften enthalten
+• Fette Stunden, Minuten und Doppelpunkt
+• Wecker und Kalendererinnerungen getrennt anzeigbar
+• Wetter: Open-Meteo, MeteoSwiss, MET Norway (ohne Schlüssel); OpenWeatherMap, Tomorrow.io, Weather.com (eigener Schlüssel)
+• 11 Sprachen
+• Keine Werbung, kein Tracking

@@ -1,7 +1,8 @@
 First release.
-• Small, Wide, Big, Tall and Forecast widgets
-• Install your own fonts (any number of .ttf/.otf files)
-• Open-Meteo, MeteoSwiss, MET Norway, OpenWeatherMap, Tomorrow.io, Weather.com
-• Configurable tap actions incl. "Open another app…"
-• Emoji weather icons
+• Small, Wide, Big, Tall and Forecast widgets; the clock can fill the widget (Clock size)
+• Install any number of your own fonts (.ttf/.otf); 20 fonts included
+• Bold hours, minutes and colon
+• Alarms and calendar reminders shown separately
+• Weather: Open-Meteo, MeteoSwiss, MET Norway (no key); OpenWeatherMap, Tomorrow.io, Weather.com (own key)
+• 11 languages
 • No ads, no tracking

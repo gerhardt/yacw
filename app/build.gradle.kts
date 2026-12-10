@@ -14,8 +14,24 @@ android {
         versionName = "1.0.0"
     }
 
+    // Release signing only where the credentials exist (~/.gradle/gradle.properties: YACW_STORE_FILE,
+    // YACW_STORE_PASSWORD, YACW_KEY_ALIAS, YACW_KEY_PASSWORD). Without them the release APK stays unsigned,
+    // e.g. on the F-Droid build server, which signs with its own key.
+    val storeFilePath = providers.gradleProperty("YACW_STORE_FILE").orNull
+    signingConfigs {
+        if (storeFilePath != null) {
+            create("release") {
+                storeFile = file(storeFilePath)
+                storePassword = providers.gradleProperty("YACW_STORE_PASSWORD").get()
+                keyAlias = providers.gradleProperty("YACW_KEY_ALIAS").get()
+                keyPassword = providers.gradleProperty("YACW_KEY_PASSWORD").get()
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (storeFilePath != null) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

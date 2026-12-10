@@ -1,0 +1,34 @@
+# F-Droid build metadata for YACW Clock.
+# Submit this file as metadata/ch.gerhardt.yacw.yml in a merge request to https://gitlab.com/fdroid/fdroiddata
+# (see fdroid/README.md). Description, screenshots and changelogs come from fastlane/metadata/android in this repository.
+Categories:
+  - Time
+  - Weather
+License: GPL-3.0-only
+SourceCode: https://github.com/gerhardt/yacw
+IssueTracker: https://github.com/gerhardt/yacw/issues
+Changelog: https://github.com/gerhardt/yacw/releases
+
+AutoName: YACW Clock
+
+RepoType: git
+Repo: https://github.com/gerhardt/yacw.git
+
+# Optional weather sources need the user's own key and are non-free network services; the default sources
+# (Open-Meteo, MeteoSwiss via Open-Meteo, MET Norway) are free and keyless.
+AntiFeatures:
+  NonFreeNet:
+    en-US: Optional weather sources OpenWeatherMap, Tomorrow.io and Weather.com (off by default, need your own API key).
+
+Builds:
+  - versionName: 1.0.0
+    versionCode: 1
+    commit: v1.0.0
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 1.0.0
+CurrentVersionCode: 1
