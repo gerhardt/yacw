@@ -79,6 +79,7 @@
     <string name="pref_boldHours">Timmar i fetstil</string>
     <string name="pref_boldMinutes">Minuter i fetstil</string>
     <string name="pref_showColon">Visa kolon</string>
+    <string name="pref_boldColon">Kolon i fetstil</string>
     <string name="pref_smallMinutes">Små minuter</string>
     <string name="pref_smallMinutesSummary">Finns i liten, bred och stor widget</string>
     <string name="pref_smallMinutesAlignment">Justering av små minuter</string>

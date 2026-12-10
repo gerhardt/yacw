@@ -79,6 +79,7 @@
     <string name="pref_boldHours">Pogrubione godziny</string>
     <string name="pref_boldMinutes">Pogrubione minuty</string>
     <string name="pref_showColon">Pokaż dwukropek</string>
+    <string name="pref_boldColon">Pogrubiony dwukropek</string>
     <string name="pref_smallMinutes">Małe minuty</string>
     <string name="pref_smallMinutesSummary">Dostępne w małym, szerokim i dużym widżecie</string>
     <string name="pref_smallMinutesAlignment">Wyrównanie małych minut</string>

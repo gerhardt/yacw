@@ -79,6 +79,7 @@
     <string name="pref_boldHours">Horas en negrita</string>
     <string name="pref_boldMinutes">Minutos en negrita</string>
     <string name="pref_showColon">Mostrar dos puntos</string>
+    <string name="pref_boldColon">Dos puntos en negrita</string>
     <string name="pref_smallMinutes">Minutos pequeños</string>
     <string name="pref_smallMinutesSummary">Disponible en los widgets pequeño, ancho y grande</string>
     <string name="pref_smallMinutesAlignment">Alineación de los minutos pequeños</string>

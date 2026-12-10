@@ -79,6 +79,7 @@
     <string name="pref_boldHours">Tučné hodiny</string>
     <string name="pref_boldMinutes">Tučné minuty</string>
     <string name="pref_showColon">Zobrazit dvojtečku</string>
+    <string name="pref_boldColon">Tučná dvojtečka</string>
     <string name="pref_smallMinutes">Malé minuty</string>
     <string name="pref_smallMinutesSummary">K dispozici v malém, širokém a velkém widgetu</string>
     <string name="pref_smallMinutesAlignment">Zarovnání malých minut</string>

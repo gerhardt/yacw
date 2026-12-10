@@ -668,14 +668,16 @@ public final class WidgetUpdater {
             t.setViewPadding(minId, 0, 0, 0, Math.round(lift));
         }
         // colon
+        int colonId = s.boldColon ? R.id.t_colonb : R.id.t_colon;
+        t.setViewVisibility(R.id.t_colon, View.GONE);
+        t.setViewVisibility(R.id.t_colonb, View.GONE);
         if (tall) {
-            t.setViewVisibility(R.id.t_colon, View.GONE);
             t.setViewVisibility(R.id.t_row2, View.VISIBLE);
         } else {
-            t.setViewVisibility(R.id.t_colon, View.VISIBLE);
-            t.setTextViewText(R.id.t_colon, s.showColon ? ":" : " ");
-            t.setTextViewTextSize(R.id.t_colon, TypedValue.COMPLEX_UNIT_SP, size);
-            t.setTextColor(R.id.t_colon, s.cHours);
+            t.setViewVisibility(colonId, View.VISIBLE);
+            t.setTextViewText(colonId, s.showColon ? ":" : " ");
+            t.setTextViewTextSize(colonId, TypedValue.COMPLEX_UNIT_SP, size);
+            t.setTextColor(colonId, s.cHours);
         }
         // seconds
         float secSize = size * 0.42f;

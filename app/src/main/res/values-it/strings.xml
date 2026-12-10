@@ -79,6 +79,7 @@
     <string name="pref_boldHours">Ore in grassetto</string>
     <string name="pref_boldMinutes">Minuti in grassetto</string>
     <string name="pref_showColon">Mostra i due punti</string>
+    <string name="pref_boldColon">Due punti in grassetto</string>
     <string name="pref_smallMinutes">Minuti piccoli</string>
     <string name="pref_smallMinutesSummary">Disponibile nei widget piccolo, largo e grande</string>
     <string name="pref_smallMinutesAlignment">Allineamento dei minuti piccoli</string>

@@ -79,6 +79,7 @@
     <string name="pref_boldHours">Uren vetgedrukt</string>
     <string name="pref_boldMinutes">Minuten vetgedrukt</string>
     <string name="pref_showColon">Dubbele punt tonen</string>
+    <string name="pref_boldColon">Dubbele punt vetgedrukt</string>
     <string name="pref_smallMinutes">Kleine minuten</string>
     <string name="pref_smallMinutesSummary">Beschikbaar in kleine, brede en grote widgets</string>
     <string name="pref_smallMinutesAlignment">Uitlijning van de kleine minuten</string>

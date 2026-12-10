@@ -29,17 +29,17 @@ def tc(id_, fmt, fam, shadow, bold=False, gone=False, size="50sp"):
             + (' android:textStyle="bold"' if bold else '') + (' android:visibility="gone"' if gone else '') + '/>')
 
 
-def tv(id_, text, fam, shadow, gone=False, size="50sp"):
+def tv(id_, text, fam, shadow, bold=False, gone=False, size="50sp"):
     return (f'<TextView android:id="@+id/{id_}" style="{style(shadow)}" android:layout_width="wrap_content" '
             f'android:layout_height="wrap_content" android:fontFamily="{fam}" android:textSize="{size}" android:text="{text}"'
-            + (' android:visibility="gone"' if gone else '') + '/>')
+            + (' android:textStyle="bold"' if bold else '') + (' android:visibility="gone"' if gone else '') + '/>')
 
 
 def time_layout(fam, shadow):
     # t_ps/t_psep: invisible phantom copy of the seconds on the left, keeps HH:MM centred ("Left (fixed)" alignment)
     row1 = [tc("t_ps", "ss", fam, shadow, gone=True), tv("t_psep", ":", fam, shadow, gone=True),
             tc("t_h", "HH", fam, shadow), tc("t_hb", "HH", fam, shadow, bold=True, gone=True),
-            tv("t_colon", ":", fam, shadow),
+            tv("t_colon", ":", fam, shadow), tv("t_colonb", ":", fam, shadow, bold=True, gone=True),
             tc("t_m", "mm", fam, shadow), tc("t_mb", "mm", fam, shadow, bold=True, gone=True),
             tv("t_sep", ":", fam, shadow, gone=True),
             tc("t_s", "ss", fam, shadow, gone=True),

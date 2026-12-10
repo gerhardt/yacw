@@ -92,6 +92,7 @@
     <string name="pref_boldHours">Stunden fett</string>
     <string name="pref_boldMinutes">Minuten fett</string>
     <string name="pref_showColon">Doppelpunkt anzeigen</string>
+    <string name="pref_boldColon">Doppelpunkt fett</string>
     <string name="pref_smallMinutes">Kleine Minuten</string>
     <string name="pref_smallMinutesSummary">Verfügbar im kleinen, breiten und großen Widget</string>
     <string name="pref_smallMinutesAlignment">Ausrichtung der kleinen Minuten</string>

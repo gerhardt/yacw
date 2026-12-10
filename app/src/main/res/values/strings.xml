@@ -90,6 +90,7 @@
     <string name="pref_boldHours">Bold hours</string>
     <string name="pref_boldMinutes">Bold minutes</string>
     <string name="pref_showColon">Show colon</string>
+    <string name="pref_boldColon">Bold colon</string>
     <string name="pref_smallMinutes">Small minutes</string>
     <string name="pref_smallMinutesSummary">Available in small, wide and big widgets</string>
     <string name="pref_smallMinutesAlignment">Small minutes alignment</string>

@@ -49,6 +49,7 @@ public final class Prefs {
     public static final String BOLD_HOURS = "boldHours";
     public static final String BOLD_MINUTES = "boldMinutes";
     public static final String SHOW_COLON = "showColon";
+    public static final String BOLD_COLON = "boldColon";
     public static final String SMALL_MINUTES = "smallMinutes";
     public static final String SMALL_MINUTES_ALIGN = "smallMinutesAlign";   // 2 top, 0 center, 1 bottom
     public static final String TEXT_SHADOW = "showTextShadow";

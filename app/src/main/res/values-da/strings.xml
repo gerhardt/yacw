@@ -79,6 +79,7 @@
     <string name="pref_boldHours">Timer med fed</string>
     <string name="pref_boldMinutes">Minutter med fed</string>
     <string name="pref_showColon">Vis kolon</string>
+    <string name="pref_boldColon">Kolon med fed</string>
     <string name="pref_smallMinutes">Små minutter</string>
     <string name="pref_smallMinutesSummary">Fås i lille, bred og stor widget</string>
     <string name="pref_smallMinutesAlignment">Justering af små minutter</string>

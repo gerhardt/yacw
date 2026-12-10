@@ -165,7 +165,7 @@ The sections follow in this order. Each has a large header with an icon.
 | Font settings → Text transparency | 0–100 % |
 | Font settings → Font size: small & wide widget / big widget / tall widget | Sliders for time and date/alarm size, with *Use defaults* |
 | Font settings → **Clock size** | Small (80 %) / Normal / Big (125 %) / Bigger (150 %) of the configured time size, or **Maximal**: the time grows until it fills the widget's width or height. The other texts keep their size. New in this app |
-| Font settings → Bold hours, Bold minutes, Show colon | on / off |
+| Font settings → Bold hours, Bold minutes, Show colon, Bold colon | on / off (Bold colon draws the colon in the bold weight of the font, to match bold hours and minutes) |
 | Font settings → Small minutes, Small minutes alignment | Minutes at half size, aligned Top / Center / Bottom |
 | Font settings → Show text shadow | on / off (always off while dynamic colours are on) |
 | Font settings → AM PM / am pm | Capitalisation of the AM/PM marker |

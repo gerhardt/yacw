@@ -11,6 +11,7 @@
     <SwitchPreferenceCompat android:key="boldHours" android:title="@string/pref_boldHours" android:defaultValue="false" app:iconSpaceReserved="false"/>
     <SwitchPreferenceCompat android:key="boldMinutes" android:title="@string/pref_boldMinutes" android:defaultValue="false" app:iconSpaceReserved="false"/>
     <SwitchPreferenceCompat android:key="showColon" android:title="@string/pref_showColon" android:defaultValue="true" app:iconSpaceReserved="false"/>
+    <SwitchPreferenceCompat android:key="boldColon" android:title="@string/pref_boldColon" android:defaultValue="false" android:dependency="showColon" app:iconSpaceReserved="false"/>
     <SwitchPreferenceCompat android:key="smallMinutes" android:title="@string/pref_smallMinutes" android:summary="@string/pref_smallMinutesSummary" android:defaultValue="false" app:iconSpaceReserved="false"/>
     <ListPreference android:key="smallMinutesAlign" android:title="@string/pref_smallMinutesAlignment" android:entries="@array/smallMinutesAlignments" android:entryValues="@array/val3x" android:defaultValue="0" android:dependency="smallMinutes" app:iconSpaceReserved="false"/>
     <SwitchPreferenceCompat android:key="showTextShadow" android:title="@string/pref_showTextShadowTitle" android:defaultValue="true" app:iconSpaceReserved="false"/>

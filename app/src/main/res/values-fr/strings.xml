@@ -79,6 +79,7 @@
     <string name="pref_boldHours">Heures en gras</string>
     <string name="pref_boldMinutes">Minutes en gras</string>
     <string name="pref_showColon">Afficher les deux-points</string>
+    <string name="pref_boldColon">Deux-points en gras</string>
     <string name="pref_smallMinutes">Petites minutes</string>
     <string name="pref_smallMinutesSummary">Disponible pour les petits, larges et grands widgets</string>
     <string name="pref_smallMinutesAlignment">Alignement des petites minutes</string>

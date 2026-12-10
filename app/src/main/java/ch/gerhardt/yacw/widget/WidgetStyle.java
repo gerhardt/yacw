@@ -15,7 +15,7 @@ public final class WidgetStyle {
     public final FontManager.FontInfo font;
     public final boolean systemFont, fontEverywhere, bitmapTime, bitmapTexts;
     public final boolean is24, showAmPm, leadingZero, ampmInDate, amCapital;
-    public final boolean boldHours, boldMinutes, showColon, smallMinutes, shadow;
+    public final boolean boldHours, boldMinutes, showColon, boldColon, smallMinutes, shadow;
     public final int smallMinutesAlign;          // 2 top, 0 center, 1 bottom
     public final boolean showSeconds, secondsCentered;
     public final int minSecSep;                  // 0 colon, 3 apostrophe, 1 space, 2 none
@@ -48,6 +48,7 @@ public final class WidgetStyle {
         boldHours = Prefs.bool(c, Prefs.BOLD_HOURS, false);
         boldMinutes = Prefs.bool(c, Prefs.BOLD_MINUTES, false);
         showColon = Prefs.bool(c, Prefs.SHOW_COLON, true);
+        boldColon = Prefs.bool(c, Prefs.BOLD_COLON, false);
         smallMinutes = Prefs.bool(c, Prefs.SMALL_MINUTES, false) && type != WidgetType.TALL;
         smallMinutesAlign = Prefs.intStr(c, Prefs.SMALL_MINUTES_ALIGN, 0);
         // dynamic (wallpaper) colors are dark-on-light, so they are drawn without shadow

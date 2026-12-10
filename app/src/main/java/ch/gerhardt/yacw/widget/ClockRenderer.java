@@ -68,7 +68,7 @@ public final class ClockRenderer {
         }
 
         Paint ph = paint(c, s.boldHours ? bold : reg, size, s.cHours, s.shadow);
-        Paint pc = paint(c, reg, size, s.cHours, s.shadow);
+        Paint pc = paint(c, s.boldColon ? bold : reg, size, s.cHours, s.shadow);
         float minSize = s.smallMinutes ? size * 0.5f : size;
         Paint pm = paint(c, s.boldMinutes ? bold : reg, minSize, s.cMin, s.shadow);
         Paint pa = paint(c, reg, size * 0.3f, s.cAmPm, s.shadow);
