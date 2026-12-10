@@ -119,7 +119,7 @@
     <string name="pref_timeSecondsTimeAlignment">Sekundy: wyrównanie czasu</string>
     <string name="pref_timeMinutesSecondsSeparator">Separator między minutami a sekundami</string>
     <string name="note_seconds_font">Sekundy są pokazywane tylko z czcionkami SYSTEMOWYMI, ponieważ rysuje je launcher. Przy innych czcionkach są ukryte.</string>
-    <string name="note_seconds_size">Sekundy mają 50% rozmiaru czcionki czasu.</string>
+    <string name="note_seconds_size" formatted="false">Sekundy mają 50% rozmiaru czcionki czasu.</string>
 
     <string name="pref_weather_forecast_widget_settings">Ustawienia widżetu prognozy</string>
     <string name="pref_weatherSourceTitle">Źródło pogody</string>
@@ -259,7 +259,6 @@
     <string name="m3_off">Wyłączone</string>
     <string name="m3_on">Włączone</string>
     <string name="sub_seconds">Sekundy</string>
-    <string name="app_picker_default">Domyślna systemowa</string>
     <string name="add_widget_how">Jak?</string>
     <string name="add_widget_howto">Przytrzymaj puste miejsce na ekranie głównym, wybierz „Widżety” i znajdź „%1$s”. Przeciągnij wybrany widżet na ekran główny i tam dopasuj jego rozmiar.</string>
     <string name="warn_no_widget">Na ekranie głównym nie ma jeszcze widżetu &lt;b&gt;YACW Clock&lt;/b&gt;.</string>

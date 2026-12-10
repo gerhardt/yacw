@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">YACW Clock</string>
+    <string name="app_name" translatable="false">YACW Clock</string>
     <string name="app_name_long">YACW – Yet Another Clock Widget</string>
 
     <!-- widget names -->
-    <string name="w_name_small">YACW Clock (2x2)</string>
-    <string name="w_name_wide">YACW Clock (4x1)</string>
-    <string name="w_name_big">YACW Clock (4x3)</string>
-    <string name="w_name_tall">YACW Clock (2x3)</string>
-    <string name="w_name_forecast">YACW Forecast (4x2)</string>
+    <string name="w_name_small" translatable="false">YACW Clock (2x2)</string>
+    <string name="w_name_wide" translatable="false">YACW Clock (4x1)</string>
+    <string name="w_name_big" translatable="false">YACW Clock (4x3)</string>
+    <string name="w_name_tall" translatable="false">YACW Clock (2x3)</string>
+    <string name="w_name_forecast" translatable="false">YACW Forecast (4x2)</string>
     <string name="w_desc">Customizable digital clock with date, alarm, battery and weather</string>
 
     <!-- main screen -->
@@ -124,7 +124,7 @@
     <string name="pref_color2_alarm">Next alarm time color</string>
     <string name="pref_color2_battery">Battery level color</string>
     <string name="pref_color2_weather">Weather info color</string>
-    <string name="color_hex">Hex</string>
+    <string name="color_hex" translatable="false">Hex</string>
     <string name="color_dynamic_active">Dynamic wallpaper-based colors are active. Turn them off to choose your own colors.</string>
 
     <!-- Seconds -->
@@ -133,7 +133,7 @@
     <string name="pref_timeSecondsTimeAlignment">Seconds: time alignment</string>
     <string name="pref_timeMinutesSecondsSeparator">Separator between minutes and seconds</string>
     <string name="note_seconds_font">Seconds are shown with SYSTEM time fonts only, because they are rendered by the launcher. With other fonts the seconds are hidden.</string>
-    <string name="note_seconds_size">Seconds are displayed with 50% of the time font size.</string>
+    <string name="note_seconds_size" formatted="false">Seconds are displayed with 50% of the time font size.</string>
 
     <!-- Weather -->
     <string name="pref_weather_forecast_widget_settings">Forecast widget settings</string>
@@ -280,8 +280,7 @@
     <string name="m3_off">Off</string>
     <string name="m3_on">On</string>
     <string name="sub_seconds">Seconds</string>
-    <string name="app_picker_default">System default</string>
-    <string name="sample_time">12:34</string>
+    <string name="sample_time" translatable="false">12:34</string>
     <string name="add_widget_how">How?</string>
     <string name="add_widget_howto">Touch and hold an empty space on your home screen, select \"Widgets\" and look for \"%1$s\". Drag the widget you like to the home screen and resize it there.</string>
     <string name="warn_no_widget">No &lt;b&gt;YACW Clock&lt;/b&gt; widget is on your home screen yet.</string>

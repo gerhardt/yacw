@@ -119,7 +119,7 @@
     <string name="pref_timeSecondsTimeAlignment">Seconden: uitlijning van de tijd</string>
     <string name="pref_timeMinutesSecondsSeparator">Scheidingsteken tussen minuten en seconden</string>
     <string name="note_seconds_font">Seconden worden alleen getoond met SYSTEEM-lettertypen, omdat de launcher ze tekent. Met andere lettertypen zijn ze verborgen.</string>
-    <string name="note_seconds_size">Seconden worden getoond op 50% van de grootte van het tijdlettertype.</string>
+    <string name="note_seconds_size" formatted="false">Seconden worden getoond op 50% van de grootte van het tijdlettertype.</string>
 
     <string name="pref_weather_forecast_widget_settings">Instellingen van de verwachtingswidget</string>
     <string name="pref_weatherSourceTitle">Weerbron</string>
@@ -259,7 +259,6 @@
     <string name="m3_off">Uit</string>
     <string name="m3_on">Aan</string>
     <string name="sub_seconds">Seconden</string>
-    <string name="app_picker_default">Systeemstandaard</string>
     <string name="add_widget_how">Hoe?</string>
     <string name="add_widget_howto">Houd een lege plek op je startscherm ingedrukt, kies ‘Widgets’ en zoek naar ‘%1$s’. Sleep de gewenste widget naar het startscherm en pas daar de grootte aan.</string>
     <string name="warn_no_widget">Er staat nog geen &lt;b&gt;YACW Clock&lt;/b&gt;-widget op je startscherm.</string>

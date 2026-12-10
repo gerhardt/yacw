@@ -34,6 +34,9 @@ public class TutorialActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        // counts as seen once shown: leaving it with the back gesture (which no longer calls onBackPressed on
+        // Android 16+) must not bring it back on the next start
+        Prefs.get(this).edit().putBoolean(Prefs.FIRST_RUN_DONE, true).apply();
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         LinearLayout l = new LinearLayout(this);
         l.setOrientation(LinearLayout.VERTICAL);
@@ -79,11 +82,5 @@ public class TutorialActivity extends AppCompatActivity {
             img.setColorFilter(com.google.android.material.color.MaterialColors.getColor(img, androidx.appcompat.R.attr.colorPrimary));
         }
         next.setText(page < PAGES.length - 1 ? R.string.next : R.string.done);
-    }
-
-    @Override
-    public void onBackPressed() {
-        Prefs.get(this).edit().putBoolean(Prefs.FIRST_RUN_DONE, true).apply();
-        super.onBackPressed();
     }
 }

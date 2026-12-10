@@ -3,12 +3,6 @@
 <resources>
     <string name="app_name_long">YACW – Yet Another Clock Widget</string>
 
-    <!-- widget names -->
-    <string name="w_name_small">YACW Clock (2x2)</string>
-    <string name="w_name_wide">YACW Clock (4x1)</string>
-    <string name="w_name_big">YACW Clock (4x3)</string>
-    <string name="w_name_tall">YACW Clock (2x3)</string>
-    <string name="w_name_forecast">YACW Forecast (4x2)</string>
     <string name="w_desc">Anpassbare Digitaluhr mit Datum, Wecker, Akkustand und Wetter</string>
 
     <!-- main screen -->
@@ -126,7 +120,6 @@
     <string name="pref_color2_alarm">Farbe der nächsten Weckzeit</string>
     <string name="pref_color2_battery">Farbe des Akkustands</string>
     <string name="pref_color2_weather">Farbe der Wetterinfo</string>
-    <string name="color_hex">Hex</string>
     <string name="color_dynamic_active">Dynamische Farben aus dem Hintergrundbild sind aktiv. Schalte sie aus, um eigene Farben zu wählen.</string>
 
     <!-- Seconds -->
@@ -135,7 +128,7 @@
     <string name="pref_timeSecondsTimeAlignment">Sekunden: Ausrichtung der Uhrzeit</string>
     <string name="pref_timeMinutesSecondsSeparator">Trennzeichen zwischen Minuten und Sekunden</string>
     <string name="note_seconds_font">Sekunden werden nur mit SYSTEM-Schriftarten angezeigt, weil diese vom Launcher gezeichnet werden. Bei anderen Schriftarten sind die Sekunden ausgeblendet.</string>
-    <string name="note_seconds_size">Sekunden werden mit 50 % der Uhrzeit-Schriftgröße angezeigt.</string>
+    <string name="note_seconds_size" formatted="false">Sekunden werden mit 50 % der Uhrzeit-Schriftgröße angezeigt.</string>
 
     <!-- Weather -->
     <string name="pref_weather_forecast_widget_settings">Einstellungen des Vorhersage-Widgets</string>
@@ -284,7 +277,6 @@
     <string name="m3_off">Aus</string>
     <string name="m3_on">An</string>
     <string name="sub_seconds">Sekunden</string>
-    <string name="app_picker_default">Systemstandard</string>
     <string name="warn_no_widget">Es ist noch kein &lt;b&gt;YACW Clock&lt;/b&gt;-Widget auf deinem Startbildschirm.</string>
     <string name="seconds_now_shown">Sekunden wieder sichtbar (nur mit SYSTEM-Schriftarten)</string>
     <string name="seconds_now_hidden">Sekunden ausgeblendet (nur mit SYSTEM-Schriftarten)</string>

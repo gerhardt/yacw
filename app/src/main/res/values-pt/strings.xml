@@ -119,7 +119,7 @@
     <string name="pref_timeSecondsTimeAlignment">Segundos: alinhamento da hora</string>
     <string name="pref_timeMinutesSecondsSeparator">Separador entre minutos e segundos</string>
     <string name="note_seconds_font">Os segundos só são mostrados com fontes de SISTEMA, porque são desenhados pelo launcher. Com outras fontes ficam ocultos.</string>
-    <string name="note_seconds_size">Os segundos são mostrados a 50% do tamanho da fonte da hora.</string>
+    <string name="note_seconds_size" formatted="false">Os segundos são mostrados a 50% do tamanho da fonte da hora.</string>
 
     <string name="pref_weather_forecast_widget_settings">Definições do widget de previsão</string>
     <string name="pref_weatherSourceTitle">Fonte meteorológica</string>
@@ -259,7 +259,6 @@
     <string name="m3_off">Desativado</string>
     <string name="m3_on">Ativado</string>
     <string name="sub_seconds">Segundos</string>
-    <string name="app_picker_default">Predefinição do sistema</string>
     <string name="add_widget_how">Como?</string>
     <string name="add_widget_howto">Toque sem soltar num espaço livre do ecrã principal, escolha «Widgets» e procure «%1$s». Arraste o widget que quiser para o ecrã principal e ajuste aí o tamanho.</string>
     <string name="warn_no_widget">Ainda não há nenhum widget &lt;b&gt;YACW Clock&lt;/b&gt; no ecrã principal.</string>

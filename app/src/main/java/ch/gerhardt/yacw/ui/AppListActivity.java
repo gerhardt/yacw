@@ -86,7 +86,7 @@ public class AppListActivity extends BaseActivity {
         if (getIntent().getStringExtra(EXTRA_DEFAULT) != null) {
             Row d = new Row();
             d.id = "";
-            d.label = getString(R.string.app_picker_default) + " (" + getIntent().getStringExtra(EXTRA_DEFAULT) + ")";
+            d.label = getIntent().getStringExtra(EXTRA_DEFAULT);   // e.g. "System clock (default)"
             rows.add(d);
         }
         List<Row> l = new ArrayList<>();

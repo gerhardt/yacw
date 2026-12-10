@@ -212,7 +212,7 @@ public final class FontManager {
         return null;
     }
 
-    private static String displayName(ContentResolver cr, Uri uri) {
+    public static String displayName(ContentResolver cr, Uri uri) {
         try (Cursor cur = cr.query(uri, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
             if (cur != null && cur.moveToFirst()) return cur.getString(0);
         } catch (Exception ignored) {

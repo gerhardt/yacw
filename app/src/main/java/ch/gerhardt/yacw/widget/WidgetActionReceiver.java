@@ -14,6 +14,7 @@ public class WidgetActionReceiver extends BroadcastReceiver {
     public static final String ACTION_REFRESH = "ch.gerhardt.yacw.REFRESH_WEATHER";
     public static final String ACTION_SWITCH_MODE = "ch.gerhardt.yacw.CHANGE_FORECAST_MODE";
     public static final String ACTION_TICK = "ch.gerhardt.yacw.TICK";
+    public static final String ACTION_HOUR = "ch.gerhardt.yacw.HOUR";
 
     @Override
     public void onReceive(Context c, Intent i) {
@@ -38,6 +39,12 @@ public class WidgetActionReceiver extends BroadcastReceiver {
                 Prefs.get(c).edit().putString(Prefs.FW_MODE, m == 0 ? "1" : "0").apply();
                 android.appwidget.AppWidgetManager am = android.appwidget.AppWidgetManager.getInstance(c);
                 for (int id : WidgetUpdater.ids(c, WidgetType.FORECAST)) WidgetUpdater.update(c, am, WidgetType.FORECAST, id);
+                break;
+            }
+            case ACTION_HOUR: {
+                android.appwidget.AppWidgetManager am = android.appwidget.AppWidgetManager.getInstance(c);
+                for (int id : WidgetUpdater.ids(c, WidgetType.FORECAST)) WidgetUpdater.update(c, am, WidgetType.FORECAST, id);
+                TickScheduler.scheduleHourly(c);
                 break;
             }
             case ACTION_TICK:

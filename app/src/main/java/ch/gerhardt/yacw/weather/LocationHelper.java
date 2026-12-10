@@ -12,7 +12,6 @@ import androidx.core.content.ContextCompat;
 import androidx.core.location.LocationManagerCompat;
 
 import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -46,7 +45,7 @@ public final class LocationHelper {
             CountDownLatch latch = new CountDownLatch(1);
             CancellationSignal cs = new CancellationSignal();
             try {
-                LocationManagerCompat.getCurrentLocation(lm, provider, cs, Executors.newSingleThreadExecutor(), l -> {
+                LocationManagerCompat.getCurrentLocation(lm, provider, cs, Runnable::run, l -> {   // no thread per request
                     ref.set(l);
                     latch.countDown();
                 });

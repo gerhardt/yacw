@@ -119,7 +119,7 @@
     <string name="pref_timeSecondsTimeAlignment">Sekunder: tidens justering</string>
     <string name="pref_timeMinutesSecondsSeparator">Avgränsare mellan minuter och sekunder</string>
     <string name="note_seconds_font">Sekunder visas bara med SYSTEM-typsnitt, eftersom startprogrammet ritar dem. Med andra typsnitt döljs de.</string>
-    <string name="note_seconds_size">Sekunderna visas i 50 % av tidens typsnittsstorlek.</string>
+    <string name="note_seconds_size" formatted="false">Sekunderna visas i 50 % av tidens typsnittsstorlek.</string>
 
     <string name="pref_weather_forecast_widget_settings">Inställningar för prognoswidgeten</string>
     <string name="pref_weatherSourceTitle">Väderkälla</string>
@@ -259,7 +259,6 @@
     <string name="m3_off">Av</string>
     <string name="m3_on">På</string>
     <string name="sub_seconds">Sekunder</string>
-    <string name="app_picker_default">Systemstandard</string>
     <string name="add_widget_how">Hur?</string>
     <string name="add_widget_howto">Tryck länge på en tom yta på startskärmen, välj ”Widgetar” och leta upp ”%1$s”. Dra widgeten du vill ha till startskärmen och ändra storleken där.</string>
     <string name="warn_no_widget">Det finns ännu ingen &lt;b&gt;YACW Clock&lt;/b&gt;-widget på startskärmen.</string>

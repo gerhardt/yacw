@@ -98,6 +98,27 @@ public class WeatherForecastActivity extends AppCompatActivity implements Shared
         return v;
     }
 
+    /**
+     * Precipitation probability with a blue drop in front. The drop is an icon, not the 💧 emoji: emoji are measured
+     * narrower than they are drawn, which cut off the "%" in the hourly columns at large font sizes.
+     */
+    private TextView pop(ViewGroup parent, double pop, float sp, int color) {
+        TextView v = text(parent, Units.percent(pop), sp, color, false);
+        android.graphics.drawable.Drawable d = androidx.core.content.ContextCompat.getDrawable(this, R.drawable.ic_water_drop).mutate();
+        d.setTint(0xFF4FA8E8);
+        int sz = Math.round(v.getTextSize());
+        d.setBounds(0, 0, sz, sz);
+        v.setCompoundDrawablesRelative(d, null, null, null);
+        v.setCompoundDrawablePadding(Dialogs.dp(this, 1));
+        v.setGravity(Gravity.CENTER_VERTICAL);
+        return v;
+    }
+
+    private static void natural(TextView v) {
+        v.setSingleLine();
+        v.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
     private ImageView icon(ViewGroup parent, android.graphics.Bitmap b, int sizeDp) {
         ImageView iv = new ImageView(this);
         iv.setImageBitmap(b);
@@ -229,9 +250,12 @@ public class WeatherForecastActivity extends AppCompatActivity implements Shared
                 hl.setSingleLine();
                 col.setMinimumWidth(Math.round(hl.getPaint().measureText(hl.getText().toString())) + Dialogs.dp(this, 20));
                 icon(col, WeatherIcons.bitmap(this, h.cond, h.isDay, style, fg, Dialogs.dp(this, 30)), 30);
-                text(col, Units.temp(this, h.temp), 15, fg, false);
-                if (!Double.isNaN(h.pop)) text(col, "💧" + Units.percent(h.pop), 11, fg2, false);
-                if (!Double.isNaN(h.wind)) text(col, Units.wind(this, h.wind), 11, fg2, false);
+                // single lines in their natural width: the column grows to its widest text instead of cutting it
+                // off (large font sizes); children of a vertical LinearLayout would otherwise be MATCH_PARENT, which
+                // does not count for the column's width
+                natural(text(col, Units.temp(this, h.temp), 15, fg, false));
+                if (!Double.isNaN(h.pop)) natural(pop(col, h.pop, 11, fg2));
+                if (!Double.isNaN(h.wind)) natural(text(col, Units.wind(this, h.wind), 11, fg2, false));
                 row.addView(col);
             }
             hs.addView(row);
@@ -256,7 +280,7 @@ public class WeatherForecastActivity extends AppCompatActivity implements Shared
                 TextView cn = text(row, "  " + getString(d.cond.text), 14, fg2, false);
                 cn.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
                 cn.setSingleLine();
-                if (!Double.isNaN(d.pop)) text(row, "💧" + Units.percent(d.pop) + "  ", 12, fg2, false);
+                if (!Double.isNaN(d.pop)) pop(row, d.pop, 12, fg2).setPadding(0, 0, Dialogs.dp(this, 8), 0);
                 String hi = Units.temp(this, d.max), lo = Units.temp(this, d.min);
                 text(row, inv ? lo + " / " + hi : hi + " / " + lo, 15, fg, false);
                 content.addView(row);

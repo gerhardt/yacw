@@ -31,7 +31,31 @@ public final class TickScheduler {
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
     }
 
+    private static PendingIntent hourTick(Context c) {
+        return PendingIntent.getBroadcast(c, 4713, new Intent(c, WidgetActionReceiver.class).setAction(WidgetActionReceiver.ACTION_HOUR),
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+    }
+
+    /**
+     * Forecast widgets list the coming hours and days from the downloaded forecast; they are re-drawn shortly after
+     * every full hour (not waking the device), so past hours and yesterday disappear also between downloads.
+     */
+    public static void scheduleHourly(Context c) {
+        AlarmManager am = c.getSystemService(AlarmManager.class);
+        if (WidgetUpdater.ids(c, WidgetType.FORECAST).length == 0) {
+            am.cancel(hourTick(c));
+            return;
+        }
+        java.util.Calendar cal = java.util.Calendar.getInstance();
+        cal.set(java.util.Calendar.MINUTE, 0);
+        cal.set(java.util.Calendar.SECOND, 30);
+        cal.set(java.util.Calendar.MILLISECOND, 0);
+        cal.add(java.util.Calendar.HOUR_OF_DAY, 1);
+        am.setWindow(AlarmManager.RTC, cal.getTimeInMillis(), 5 * 60_000L, hourTick(c));
+    }
+
     public static void ensure(Context c) {
+        scheduleHourly(c);
         boolean ticks = needsTicks(c);
         boolean service = ticks && Prefs.bool(c, Prefs.TIME_SYNC, false);
         if (service) TimeSyncService.start(c);

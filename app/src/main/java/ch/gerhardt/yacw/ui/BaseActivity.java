@@ -95,11 +95,18 @@ public abstract class BaseActivity extends AppCompatActivity {
             String last = null;
             for (Uri u : uris) {
                 try {
-                    last = FontManager.install(this, u);
+                    String id = FontManager.install(this, u);
+                    if (id == null) throw new java.io.IOException("not a font");
+                    last = id;
                     ok++;
                 } catch (Exception e) {
                     if (bad.length() > 0) bad.append(", ");
-                    bad.append(u.getLastPathSegment());
+                    String n = null;
+                    try {
+                        n = FontManager.displayName(getContentResolver(), u);
+                    } catch (Exception ignored) {
+                    }
+                    bad.append(n != null ? n : u.getLastPathSegment());
                 }
             }
             final int n = ok;

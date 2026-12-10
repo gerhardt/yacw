@@ -119,7 +119,7 @@
     <string name="pref_timeSecondsTimeAlignment">Sekundy: zarovnání času</string>
     <string name="pref_timeMinutesSecondsSeparator">Oddělovač minut a sekund</string>
     <string name="note_seconds_font">Sekundy se zobrazují jen se SYSTÉMOVÝMI písmy, protože je kreslí spouštěč. S jinými písmy jsou skryté.</string>
-    <string name="note_seconds_size">Sekundy mají 50 % velikosti písma času.</string>
+    <string name="note_seconds_size" formatted="false">Sekundy mají 50 % velikosti písma času.</string>
 
     <string name="pref_weather_forecast_widget_settings">Nastavení widgetu předpovědi</string>
     <string name="pref_weatherSourceTitle">Zdroj počasí</string>
@@ -259,7 +259,6 @@
     <string name="m3_off">Vypnuto</string>
     <string name="m3_on">Zapnuto</string>
     <string name="sub_seconds">Sekundy</string>
-    <string name="app_picker_default">Výchozí systémová</string>
     <string name="add_widget_how">Jak?</string>
     <string name="add_widget_howto">Podržte prázdné místo na ploše, vyberte „Widgety“ a najděte „%1$s“. Přetáhněte vybraný widget na plochu a tam upravte jeho velikost.</string>
     <string name="warn_no_widget">Na ploše zatím není žádný widget &lt;b&gt;YACW Clock&lt;/b&gt;.</string>

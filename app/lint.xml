@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- Widget views are built and measured off-screen on the weather worker thread; they are never attached to a
+         window (launchers inflate RemoteViews on background threads, too). -->
+    <issue id="ThreadConstraint" severity="warning" />
+    <!-- widget_preview_* layouts are drawn by the launcher (RemoteViews), where only android:tint exists;
+         the settings header works with android:tint as well. -->
+    <issue id="UseAppTint" severity="warning" />
+    <!-- PreferenceManager.inflateFromResource builds the one-page settings screen from several XML files. -->
+    <issue id="RestrictedApi" severity="warning" />
+</lint>

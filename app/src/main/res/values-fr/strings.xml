@@ -119,7 +119,7 @@
     <string name="pref_timeSecondsTimeAlignment">Secondes : alignement de l’heure</string>
     <string name="pref_timeMinutesSecondsSeparator">Séparateur entre minutes et secondes</string>
     <string name="note_seconds_font">Les secondes ne s’affichent qu’avec les polices SYSTÈME, car elles sont dessinées par le lanceur. Avec les autres polices, elles sont masquées.</string>
-    <string name="note_seconds_size">Les secondes sont affichées à 50 % de la taille de la police de l’heure.</string>
+    <string name="note_seconds_size" formatted="false">Les secondes sont affichées à 50 % de la taille de la police de l’heure.</string>
 
     <string name="pref_weather_forecast_widget_settings">Réglages du widget de prévisions</string>
     <string name="pref_weatherSourceTitle">Source météo</string>
@@ -259,7 +259,6 @@
     <string name="m3_off">Désactivé</string>
     <string name="m3_on">Activé</string>
     <string name="sub_seconds">Secondes</string>
-    <string name="app_picker_default">Par défaut du système</string>
     <string name="add_widget_how">Comment ?</string>
     <string name="add_widget_howto">Appuyez longuement sur un espace libre de l’écran d’accueil, choisissez « Widgets » et cherchez « %1$s ». Faites glisser le widget voulu sur l’écran d’accueil et ajustez-y sa taille.</string>
     <string name="warn_no_widget">Aucun widget &lt;b&gt;YACW Clock&lt;/b&gt; n’est encore sur votre écran d’accueil.</string>
