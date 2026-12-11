@@ -13,6 +13,8 @@
 <p><b>Make it yours</b></p>
 <ul>
 <li>Install as many of your own fonts (.ttf / .otf) as you like; 20 open-licensed fonts are bundled</li>
+<li>Font effects: 38 ready-made looks (gold, chrome, neon, pop art, rainbow outlines, 3D, fog …), gradients, patterns, metals, outlines, glow, shadows and distortions, for the elements you choose</li>
+<li>Back up and restore all settings and your fonts</li>
 <li>Colours for every element, dynamic Material You colours, transparency, backplate, text shadow</li>
 <li>32 date formats, 12/24-hour, seconds, bold hours, minutes and colon, small minutes, alignment and font sizes</li>
 <li>Choose what happens when you tap the time, date, battery or weather, including opening any other app</li>

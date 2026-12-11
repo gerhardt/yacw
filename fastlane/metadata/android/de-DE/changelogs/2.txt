@@ -1,0 +1,4 @@
+• Schrifteffekte: 38 fertige Stile (Gold, Chrom, Neon, Pop-Art, Regenbogen-Umrisse, 3D, Nebel …) und jeder Teil einstellbar – Füllung, Umrisse, Licht und Tiefe, Leuchten, Nebel, Unschärfe, Verzerrungen; wählbar, welche Elemente sie bekommen
+• Effekte ändern nie die Schriftgröße; nichts überlappt die nächste Zeile
+• Sichern und Wiederherstellen aller Einstellungen, eigener Schriften und des Effektbilds
+• Weniger Leerraum über der Uhrzeit

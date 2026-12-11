@@ -192,7 +192,7 @@ public final class ClockRenderer {
     /**
      * The room around the text of a bitmap drawn with the font effects, in px of the shown bitmap, or null. The
      * widget lets the bitmap reach this far beyond its place, so the text keeps its size and position (above and
-     * below without the solid parts, which keep their room).
+     * below only with its faint parts: what is clearly visible keeps its room).
      */
     public static RectF overflow(Bitmap b) {
         return b == null ? null : OVERFLOW.get(b);
@@ -237,9 +237,7 @@ public final class ClockRenderer {
         float scale = b.getWidth() / W;
         // a bitmap reduced to the size limit is shown at full size all the same: the text keeps its size
         if (scale < 0.999f) b.setDensity(Math.max(1, Math.round(b.getDensity() * scale)));
-        // solid parts above and below keep their room in the layout (the next line moves away); the rest overlaps
-        float[] solid = fx.solidRoom();
-        OVERFLOW.put(b, new RectF(ml, Math.max(0f, mt - Math.min(mt, solid[0] * em)), mr, Math.max(0f, mb - Math.min(mb, solid[1] * em))));
+
         Canvas cv = new Canvas(b);
         cv.scale(scale, scale);
         cv.translate(ml, mt);
@@ -259,10 +257,39 @@ public final class ClockRenderer {
             plain.concat(toPx);
             for (TextFx.Run r : fxRuns) plain.drawText(r.text, r.x, r.y, r.paint);
         }
+        // what is clearly visible above and below the text (plate, outline, shadows, strong glow) keeps its room in
+        // the layout, so the next line moves away; only faint parts (outer glow, fog) may overlap it
+        int[] rows = solidRows(b);
+        float top = mt, bottom = mb;
+        if (rows != null) {
+            float gap = 0.04f * em;
+            float solidTop = Math.max(0f, mt - rows[0] / scale), solidBottom = Math.max(0f, (rows[1] + 1) / scale - (mt + h));
+            if (solidTop > 0.5f) top = Math.max(0f, mt - Math.min(mt, solidTop + gap));
+            if (solidBottom > 0.5f) bottom = Math.max(0f, mb - Math.min(mb, solidBottom + gap));
+        }
+        OVERFLOW.put(b, new RectF(ml, top, mr, bottom));
         synchronized (CACHE) {
             CACHE.put(key, b);
         }
         return b;
+    }
+
+    /** First and last row of the bitmap with a pixel at least half opaque, or null. */
+    private static int[] solidRows(Bitmap b) {
+        int w = b.getWidth(), h = b.getHeight();
+        int[] row = new int[w];
+        int first = -1, last = -1;
+        for (int y = 0; y < h; y++) {
+            b.getPixels(row, 0, w, 0, y, w, 1);
+            for (int x = 0; x < w; x++) {
+                if ((row[x] >>> 24) >= 128) {
+                    if (first < 0) first = y;
+                    last = y;
+                    break;
+                }
+            }
+        }
+        return first < 0 ? null : new int[]{first, last};
     }
 
     private static Bitmap create(float w, float h) {

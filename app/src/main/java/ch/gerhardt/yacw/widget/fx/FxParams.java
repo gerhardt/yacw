@@ -237,25 +237,6 @@ public final class FxParams {
         return 0.03f + plate / 100f * plate / 100f * 2.47f;
     }
 
-    /**
-     * The solid parts beyond the letters above and below (outlines, hard and 3D shadows, drips), in em: the widget
-     * keeps room for them so they do not run into the next line. Soft parts (glow, fog, blur) and the cut-out plate
-     * may cover the neighbours. Returns {top, bottom}.
-     */
-    public float[] solidRoom() {
-        float o = outline == OUTLINE_AROUND ? outlineEm() : outline == OUTLINE_ONLY ? outlineEm() / 2 : outline == OUTLINE_RINGS ? outlineEm() * rings : 0f;
-        float top = o, bottom = o;
-        if (depth == DEPTH_3D || depth == DEPTH_LONG || depth == DEPTH_HARD) {
-            float d = depthEm() * 0.71f;
-            if (dir()[1] > 0) bottom += d;
-            else top += d;
-        }
-        if (distort == DIST_MELT) bottom += 0.1f + distortAmount / 100f * 0.5f;
-        if (top > 0) top += 0.02f;
-        if (bottom > 0) bottom += 0.03f;
-        return new float[]{top, bottom};
-    }
-
     /** How far the effects reach beyond the letters, per side, in em. */
     public RectF margins() {
         float o = outline == OUTLINE_AROUND ? outlineEm() : outline == OUTLINE_ONLY ? outlineEm() / 2 : outline == OUTLINE_RINGS ? outlineEm() * rings : 0f;

@@ -1,0 +1,4 @@
+• Font effects: 38 ready-made looks (gold, chrome, neon, pop art, rainbow outlines, 3D, fog …) and every part adjustable – fill, outlines, light and depth, glow, fog, blur, distortions; choose which elements get them
+• Effects never change the text size; nothing collides with the next line
+• Back up and restore all settings, your fonts and the effect image
+• Less empty space above the time

@@ -13,6 +13,8 @@
 <p><b>Ganz nach Ihrem Geschmack</b></p>
 <ul>
 <li>Beliebig viele eigene Schriftarten (.ttf / .otf) installieren; 20 frei lizenzierte Schriften sind enthalten</li>
+<li>Schrifteffekte: 38 fertige Stile (Gold, Chrom, Neon, Pop-Art, Regenbogen-Umrisse, 3D, Nebel …), Farbverläufe, Muster, Metalle, Umrisse, Leuchten, Schatten und Verzerrungen für die gewählten Elemente</li>
+<li>Sichern und Wiederherstellen aller Einstellungen und eigener Schriften</li>
 <li>Farben für jedes Element, dynamische Material-You-Farben, Transparenz, Hintergrundplatte, Textschatten</li>
 <li>32 Datumsformate, 12/24 Stunden, Sekunden, fette Stunden, Minuten und Doppelpunkt, kleine Minuten, Ausrichtung und Schriftgrößen</li>
 <li>Festlegen, was beim Tippen auf Uhrzeit, Datum, Akku oder Wetter passiert – auch das Öffnen einer beliebigen App</li>

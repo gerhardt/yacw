@@ -210,7 +210,7 @@ The section shows only the switch while the effects are off. With effects off th
 | Font effects → Glow, fog and blur | Glow strength and color, Fog strength and color, Blur, Motion blur |
 | Font effects → Distortion | None / Pixelated / Dizzy / Melting / Brush / Flicker (whole letters dim like a broken neon sign, changes every minute) / Glitch; Strength |
 
-Effects never change the size or position of the text. Glow, fog, blur and the cut-out plate may spread over the rest of the widget and are cut at its border. Solid parts above and below the letters (outlines, 3D and hard shadows, drips) keep their room, so the next line moves down by that much.
+Effects never change the size or position of the text. Glow, fog, blur and the cut-out plate may spread over the rest of the widget and are cut at its border. Whatever is clearly visible above or below the letters (the plate, outlines, shadows, strong glow) is measured in the finished picture and keeps its room, so the next line moves down by that much and nothing collides; only faint parts such as the outer glow or fog may overlap it.
 
 ### Weather
 
