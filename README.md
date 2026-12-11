@@ -5,6 +5,8 @@ A privacy-friendly digital clock and weather widget for Android.
 * **No ads, no analytics, no crash reporting, no tracking.** Google Play Services, Firebase, AdMob and billing libraries are not used.
 * **Free and complete.** No paid tier, no in-app purchases.
 * **Install as many fonts as you like.** Load your own `.ttf` / `.otf` files, 20 open-licensed fonts are bundled, and the Android system fonts are also available.
+* **Font effects:** 38 ready-made looks (gold, chrome, neon, pop art, rainbow outlines, 3D, fog, …) and every part adjustable: fill (36 gradients, 11 patterns, metals, contour lines, spiral, your own image, or none), outlines, light and depth, glow, fog, blur, distortions. You choose which elements get them.
+* **Back up and restore** all settings, your fonts and the effect image in one file.
 * **12 languages:** English, German, French, Italian, Spanish, Portuguese, Dutch, Polish, Swedish, Danish and Czech.
 * **Several weather sources**, three of them keyless: Open-Meteo, MeteoSwiss ICON-CH (through Open-Meteo) and MET Norway. OpenWeatherMap, Tomorrow.io and Weather.com work with your own API key.
 * **Licensed under the GNU GPL v3.**
@@ -23,6 +25,10 @@ A privacy-friendly digital clock and weather widget for Android.
 <img src="docs/screenshots/47_clock_size_maximal.png" width="260" alt="Clock size: Maximal">
 <img src="docs/screenshots/45_german_settings.png" width="260" alt="German">
 <img src="docs/screenshots/48_french_settings.png" width="260" alt="French">
+</p>
+<p>
+<img src="docs/screenshots/50_font_effects_looks.png" width="260" alt="Font effects: choose a look">
+<img src="docs/screenshots/51_font_effects_widgets.png" width="260" alt="Widgets with the Pop art look">
 </p>
 
 ---
@@ -121,7 +127,7 @@ With *Font settings → Clock size → Maximal* the time first grows to fill the
 
 The widget checks this separately for portrait and landscape (and for both screens of a foldable).
 
-**Spacing below the time.** The gap between the time and the date is as large as the gap between the date and the weather line, and it shrinks together with the time when the widget is resized. Seconds and AM/PM sit on the same baseline as the hours and minutes.
+**Spacing around the time.** The gap between the time and the date is as large as the gap between the date and the weather line, and it shrinks together with the time when the widget is resized. Above the digits only a small gap is kept (the font's own space above the digits is cut off), so the widget frame can be made just as high as its content without the clock shrinking. Seconds and AM/PM sit on the same baseline as the hours and minutes.
 
 ### Installing your own fonts
 
@@ -140,7 +146,7 @@ The main screen is a single scrolling settings page. At the top is the title **Y
 
 Below the tabs, a **hint card** appears when no widget is placed yet, or when location, *Alarms & reminders* or notification permission is missing; its button explains and requests it.
 
-**Section tabs:** General, Font settings, Weather, Tap actions, About. Swipe the bar sideways to reach the ones on the right.
+**Section tabs:** General, Font settings, Font effects, Weather, Tap actions, About. Swipe the bar sideways to reach the ones on the right.
 
 The sections follow in this order. Each has a large header with an icon.
 
@@ -162,6 +168,8 @@ The sections follow in this order. Each has a large header with an icon.
 | General → Backplate color and transparency | Colour picker with alpha |
 | General → Backplate rounded corners | on / off |
 | General → Alignment and padding | Horizontal alignment (Left / Center / Right), Wide widget: vertical alignment (Top / Center / Bottom), Additional vertical padding |
+| General → Back up and restore → Back up settings | Saves all settings, the installed fonts and the picture of the image fill as one ZIP file (`yacw-settings-<date>.zip`) wherever you choose with the system file picker |
+| General → Back up and restore → Restore settings | Choose a backup file; after a confirmation all settings are replaced by those of the backup and its fonts are added |
 
 ### Font settings
 
@@ -169,7 +177,7 @@ The sections follow in this order. Each has a large header with an icon.
 |---|---|
 | Font settings → Time font | Font chooser: SYSTEM fonts (Roboto Thin … Noto Serif), installed fonts (MY FONT) and bundled fonts. *Show all* / *Only SYSTEM*, **Install fonts…** |
 | Font settings → Apply *font* to all elements | Use the time font for the date, alarm and weather lines too |
-| Font settings → Text colors | Dynamic wallpaper-based colors, Hours color, Use single color, Minutes, Seconds, AM/PM, Date, Next alarm time, Battery level, Weather info |
+| Font settings → Text colors | Dynamic wallpaper-based colors, Hours color, Use single color, Minutes, Seconds, AM/PM, Date, Next alarm time, Battery level, Weather info. While font effects are on, each element has an **Effect** checkbox |
 | Font settings → Text transparency | 0–100 % |
 | Font settings → Font size: small & wide widget / big widget / tall widget | Sliders for time and date/alarm size, with *Use defaults* |
 | Font settings → **Clock size** | Small (80 %) / Normal / Big (125 %) / Bigger (150 %) of the configured time size, or **Maximal**: the time grows until it fills the widget's width or height. The other texts keep their size. New in this app |
@@ -178,6 +186,31 @@ The sections follow in this order. Each has a large header with an icon.
 | Font settings → Show text shadow | on / off (always off while dynamic colours are on) |
 | Font settings → AM PM / am pm | Capitalisation of the AM/PM marker |
 | Font settings → System fonts: AM/PM position | Time area / Date area ("PM - Sat, December 5") |
+
+### Font effects
+
+The section shows only the switch while the effects are off. With effects off the widgets look exactly as without this feature.
+
+| Menu path | Function / values |
+|---|---|
+| Font effects → Use font effects | on / off. Elements with effects are drawn by the app as a picture and redrawn every minute; seconds are hidden while the time has effects |
+| Font effects → (sample) | "12:34" in the time font with the current effects |
+| Font effects → Choose a look | 38 ready-made combinations with pictures: Plain, Gold, Chrome, Metallic, Brushed metal, Copper, Neon, Neon flicker, Comic, Pop art, Retro, Rainbow, Rainbow outline, Rainbow rings, Rainbow lines inward, Lines inward, Contour lines, Zebra, Spiral, Fire, Ice, Candy stripes, Rainbow waves, Checkerboard, Mosaic, Melting, Brush, Pixel, Glitch, Dizzy, Fog, Cut-out, 3D, Long shadow, Embossed, Shiny, Motion, Soft focus. Every part can then be changed below |
+| Font effects → Elements with effects | Opens *Text colors* with an **Effect** checkbox per element: hours (with the colon), minutes, AM/PM, date, next alarm, battery, weather. Default: hours, minutes, AM/PM |
+| Font effects → Fill → Fill | None (only outline, shadows, glow) / Own text color / Gradient / Pattern / Metal / Contour lines / Spiral / Image |
+| Font effects → Fill → Gradient | 35 gradients (rainbow, pastel, sunset, fire, ice, ocean, aurora, neon, …, gold, silver, black & white) or your own 2–4 colors; Direction (left to right, top to bottom, both diagonals, circular, around the center); Repetitions 1–8 |
+| Font effects → Fill → Pattern | Checkerboard, Bayer filter, Tiles, Bricks, Stripes, Wavy lines, Zigzag, Triangles, Dots, Diamonds, Grid; Direction (horizontal, vertical, both diagonals); Colors (color 1 and 2 / rainbow / color 1 and transparent); Line and pattern size |
+| Font effects → Fill → Metal | Gold, Rose gold, Silver, Chrome, Steel, Brushed metal, Copper, Bronze, Retro chrome |
+| Font effects → Fill → Contour lines / Spiral | Bands that follow the outline of the letters inwards (a spiral gets smaller towards the middle); colors and line size as for patterns |
+| Font effects → Fill → Image | Any picture from the device, shown through the letters |
+| Font effects → Fill → Cut-out, Plate size | A plate with the fill, the letters punched out so the wallpaper shows through; the plate size goes up to covering the whole widget |
+| Font effects → Outline → Outline | None / Around the letters / Outline only / Several outlines (rings from the letters outwards) / Lines inward (an outline, the next line directly inside it, and so on until the letter is full) |
+| Font effects → Outline → Line thickness, Outline colors, Outline color, Length of one rainbow color, Number of outlines | Thickness 1–40; colors: one color / rainbow (changing along the outline) / rainbow in steps / like the fill |
+| Font effects → Light and depth | None / Shine (gloss and sparkles) / Emboss / 3D / 3D shadow / Soft shadow / Hard shadow; Strength, Direction, Shadow and 3D color |
+| Font effects → Glow, fog and blur | Glow strength and color, Fog strength and color, Blur, Motion blur |
+| Font effects → Distortion | None / Pixelated / Dizzy / Melting / Brush / Flicker (whole letters dim like a broken neon sign, changes every minute) / Glitch; Strength |
+
+Effects never change the size or position of the text. Glow, fog, blur and the cut-out plate may spread over the rest of the widget and are cut at its border. Solid parts above and below the letters (outlines, 3D and hard shadows, drips) keep their room, so the next line moves down by that much.
 
 ### Weather
 
@@ -278,8 +311,11 @@ yacw/
 │   │                                 forecast window, tutorial, app picker
 │   ├── weather/                      providers, repository/cache, JobService, icons, notifications, geocoding
 │   └── widget/                       AppWidgetProviders, RemoteViews builder, bitmap renderer, tap actions
+│       └── fx/                       font effects: parameters, gradients/metals, patterns, looks, renderer
 ├── app/src/main/res/                 layouts (wt_*/wd_* are generated), preference XMLs, strings, fonts
 ├── tools/gen_widget_layouts.py       generates the per-font TextClock layouts and WidgetLayouts.java
+├── tools/gen_fx_strings.py           generates strings_fx.xml (font effects) in all languages
+├── tools/gen_backup_strings.py       generates strings_backup.xml (back up and restore) in all languages
 ├── fastlane/                         store / F-Droid metadata
 ├── docs/                             screenshots
 └── LICENSE, LICENSES/                GPL-3.0; SIL OFL 1.1 for the bundled fonts
@@ -331,6 +367,8 @@ For a new version:
 * The bundled fonts are open-licensed (SIL OFL) Google Fonts, not proprietary fonts.
 * *Contact technical support* opens the GitHub issue tracker, and *Rate* opens the repository, instead of e-mail or a store page.
 * *Seconds: time alignment → Left* places the seconds after the minutes, on the baseline.
+* **Font effects** are pictures drawn by the app once per minute (about 10–100 ms per picture). They are not animated, seconds are hidden while the time has effects, and the forecast widget has none. Letting effects reach beyond their text without making the text smaller needs Android 12 or newer; on older versions the text is a little smaller while effects are on.
+* **Backups** contain all settings, including the weather location and any weather API keys you entered, so keep the file private. Restoring adds the backup's fonts and keeps fonts you installed since.
 * Bitmap-drawn fonts need *Alarms & reminders*, or the *Time sync service*, to update every minute. Without either, Android may delay the minute change by up to about a minute.
 
 ---

@@ -113,9 +113,12 @@ def main_layout(wide, shadow):
     <LinearLayout android:orientation="horizontal" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
         {img("wide_weather_icon", "26dp", "26dp", 'android:layout_marginEnd="6dp"')}
         {text("wide_temp", "26sp")}
+        {img("wide_temp_image", extra='android:visibility="gone"')}
     </LinearLayout>
     {text("wide_cond", extra='android:singleLine="true"')}
+    {img("wide_cond_image", extra='android:visibility="gone"')}
     {text("wide_loc", extra='android:singleLine="true" android:ellipsize="end" android:maxWidth="170dp"')}
+    {img("wide_loc_image", extra='android:visibility="gone" android:maxWidth="170dp" android:adjustViewBounds="true" android:scaleType="fitStart"')}
 </LinearLayout>'''
         body = f'''<LinearLayout android:id="@+id/main" android:orientation="horizontal" android:gravity="center" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingHorizontal="8dp" android:paddingVertical="4dp">
     <LinearLayout android:id="@+id/left" android:orientation="vertical" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content">
@@ -127,6 +130,12 @@ def main_layout(wide, shadow):
 </LinearLayout>'''
     return (HDR + f'<FrameLayout {NS} android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent">\n'
             + ind(bp, 4) + "\n" + ind(body, 4) + "\n</FrameLayout>\n")
+
+
+def unclipped(xml):
+    for tag in ("<LinearLayout ", "<FrameLayout "):
+        xml = xml.replace(tag, tag + 'android:clipChildren="false" android:clipToPadding="false" ')
+    return xml
 
 
 def name(fam):
@@ -149,6 +158,10 @@ if __name__ == "__main__":
         sfx = "" if shadow else "_ns"
         write(f"widget_clock{sfx}.xml", main_layout(False, shadow))
         write(f"widget_clock_wide{sfx}.xml", main_layout(True, shadow))
+        # with font effects: glow, shadows, plates etc. may reach beyond their text (the font keeps its size);
+        # nothing is clipped inside the widget, only at its border
+        write(f"widget_clock_fx{sfx}.xml", unclipped(main_layout(False, shadow)))
+        write(f"widget_clock_wide_fx{sfx}.xml", unclipped(main_layout(True, shadow)))
     java = os.path.join(os.path.dirname(__file__), "..", "app", "src", "main", "java", "ch", "gerhardt", "yacw", "widget", "WidgetLayouts.java")
     rows_t = ",\n            ".join(f'{{R.layout.wt_{name(f)}, R.layout.wt_{name(f)}_ns, R.layout.wd_{name(f)}, R.layout.wd_{name(f)}_ns, R.layout.wdc_{name(f)}, R.layout.wdc_{name(f)}_ns}}' for f in FAMILIES)
     fams = ", ".join(f'"{f}"' for f in FAMILIES)
@@ -181,4 +194,4 @@ final class WidgetLayouts {{
     }}
 }}
 """)
-    print("generated", len(FAMILIES) * 6 + 4, "layouts and WidgetLayouts.java")
+    print("generated", len(FAMILIES) * 6 + 8, "layouts and WidgetLayouts.java")

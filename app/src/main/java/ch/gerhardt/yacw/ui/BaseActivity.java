@@ -26,6 +26,10 @@ public abstract class BaseActivity extends AppCompatActivity {
     private ActivityResultLauncher<String[]> fontLauncher;
     private Runnable afterPermission;
     private Runnable afterFonts;
+    private ActivityResultLauncher<String[]> imageLauncher;
+    private java.util.function.Consumer<Uri> afterImage;
+    private ActivityResultLauncher<String> backupLauncher;
+    private ActivityResultLauncher<String[]> restoreLauncher;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -37,6 +41,76 @@ public abstract class BaseActivity extends AppCompatActivity {
         bgLocationLauncher = registerForActivityResult(new ActivityResultContracts.RequestPermission(), r -> done());
         notificationLauncher = registerForActivityResult(new ActivityResultContracts.RequestPermission(), r -> done());
         fontLauncher = registerForActivityResult(new ActivityResultContracts.OpenMultipleDocuments(), this::installFonts);
+        imageLauncher = registerForActivityResult(new ActivityResultContracts.OpenDocument(), u -> {
+            java.util.function.Consumer<Uri> r = afterImage;
+            afterImage = null;
+            if (r != null && u != null) r.accept(u);
+        });
+        backupLauncher = registerForActivityResult(new ActivityResultContracts.CreateDocument("application/zip"), this::saveBackup);
+        restoreLauncher = registerForActivityResult(new ActivityResultContracts.OpenDocument(), this::restoreBackup);
+    }
+
+    // ------------------------------------------------------------------ back up and restore
+    /** General → Back up settings: the user chooses where the file goes. */
+    public void backup() {
+        backupLauncher.launch(Backup.fileName());
+    }
+
+    /** General → Restore settings: the user chooses a backup file. */
+    public void restore() {
+        restoreLauncher.launch(new String[]{"application/zip", "application/octet-stream", "application/x-zip-compressed"});
+    }
+
+    private void saveBackup(Uri u) {
+        if (u == null) return;
+        new Thread(() -> {
+            boolean ok;
+            try {
+                Backup.save(this, u);
+                ok = true;
+            } catch (Exception e) {
+                android.util.Log.w("YACW", "backup failed", e);
+                ok = false;
+            }
+            final boolean done = ok;
+            runOnUiThread(() -> Toast.makeText(this, done ? R.string.backup_saved : R.string.backup_save_failed, Toast.LENGTH_SHORT).show());
+        }).start();
+    }
+
+    private void restoreBackup(Uri u) {
+        if (u == null) return;
+        new Thread(() -> {
+            Backup.Content b;
+            try {
+                b = Backup.read(this, u);
+            } catch (Exception e) {
+                android.util.Log.w("YACW", "not a backup", e);
+                runOnUiThread(() -> Toast.makeText(this, R.string.backup_bad_file, Toast.LENGTH_LONG).show());
+                return;
+            }
+            runOnUiThread(() -> new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                    .setTitle(R.string.backup_restore)
+                    .setMessage(R.string.backup_restore_confirm)
+                    .setNegativeButton(R.string.cancel, null)
+                    .setPositiveButton(R.string.backup_restore_button, (d, w) -> new Thread(() -> {
+                        boolean ok;
+                        try {
+                            Backup.apply(this, b);
+                            ok = true;
+                        } catch (Exception e) {
+                            android.util.Log.w("YACW", "restore failed", e);
+                            ok = false;
+                        }
+                        final boolean done = ok;
+                        runOnUiThread(() -> {
+                            Toast.makeText(this, done ? R.string.backup_restored : R.string.backup_bad_file, Toast.LENGTH_SHORT).show();
+                            WidgetUpdater.updateAll(this);
+                            ch.gerhardt.yacw.App.applyTheme(this);
+                            recreate();
+                        });
+                    }).start())
+                    .show());
+        }).start();
     }
 
     private void done() {
@@ -85,6 +159,12 @@ public abstract class BaseActivity extends AppCompatActivity {
         afterFonts = after;
         fontLauncher.launch(new String[]{"font/ttf", "font/otf", "font/sfnt", "application/x-font-ttf", "application/x-font-otf",
                 "application/font-sfnt", "application/vnd.ms-opentype", "application/octet-stream"});
+    }
+
+    /** Lets the user choose a picture (image fill of the font effects). */
+    public void pickImage(java.util.function.Consumer<Uri> after) {
+        afterImage = after;
+        imageLauncher.launch(new String[]{"image/*"});
     }
 
     private void installFonts(List<Uri> uris) {

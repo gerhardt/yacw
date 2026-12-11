@@ -3,19 +3,29 @@ package ch.gerhardt.yacw.widget;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Matrix;
 import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.text.format.DateFormat;
 
+import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.TimeZone;
 
 import ch.gerhardt.yacw.fonts.FontManager;
+import ch.gerhardt.yacw.widget.fx.FxParams;
+import ch.gerhardt.yacw.widget.fx.TextFx;
 
 /**
  * Draws the time (and optionally other texts) into bitmaps for non-SYSTEM fonts, i.e. bundled fonts and the user's
- * installed fonts. SYSTEM fonts are rendered by the launcher through TextClock instead.
+ * installed fonts, and for every element drawn with the font effects. SYSTEM fonts without effects are rendered by
+ * the launcher through TextClock instead.
  */
 public final class ClockRenderer {
     private static final int SHADOW = 0xB0000000;
@@ -55,16 +65,18 @@ public final class ClockRenderer {
             float lineH = (fm.descent - fm.ascent) * 0.86f;
             float w = Math.max(ph.measureText(hours), pm.measureText(minutes)) + 2 * pad;
             float h = lineH * 2 + 2 * pad;
-            Bitmap b = create(w, h);
-            Canvas cv = new Canvas(b);
-            float scale = b.getWidth() / w;
-            cv.scale(scale, scale);
             ph.setTextAlign(Paint.Align.CENTER);
             pm.setTextAlign(Paint.Align.CENTER);
-            float base1 = pad - fm.ascent * 0.93f;
-            cv.drawText(hours, w / 2, base1, ph);
-            cv.drawText(minutes, w / 2, base1 + lineH, pm);
-            return b;
+            Rect dr = new Rect();
+            ph.getTextBounds("0123456789", 0, 10, dr);
+            // above the digits only a small gap, like the one-row widgets
+            float top = Math.min(pad - fm.ascent * 0.93f, -dr.top + WidgetUpdater.TOP_GAP * size);
+            h -= pad - fm.ascent * 0.93f - top;
+            float base1 = top;
+            List<Piece> runs = new ArrayList<>();
+            runs.add(new Piece(hours, ph, w / 2, base1, s.fxHours));
+            runs.add(new Piece(minutes, pm, w / 2, base1 + lineH, s.fxMinutes));
+            return render(s, w, h, runs, size);
         }
 
         Paint ph = paint(c, s.boldHours ? bold : reg, size, s.cHours, s.shadow);
@@ -79,7 +91,7 @@ public final class ClockRenderer {
         float w = wH + wC + wM + wA + 2 * pad;
         // Below the baseline only what is drawn there (digits rarely go below it; "pm" does) plus the date's own
         // descent, so the gap to the date is as large as the gap between the small text rows.
-        android.graphics.Rect r = new android.graphics.Rect();
+        Rect r = new Rect();
         ph.getTextBounds("0123456789", 0, 10, r);
         float below = Math.max(0, r.bottom);
         if (!ampm.isEmpty()) {
@@ -89,16 +101,20 @@ public final class ClockRenderer {
         Paint pd = paint(c, s.bitmapTexts ? reg : Typeface.DEFAULT, px(c, s.dateSp), 0, false);
         float shadowRoom = s.shadow ? Math.max(1f, size / 40f) + Math.max(1f, size / 60f) : 0f;
         below = Math.min(fm.descent + pad, below + Math.max(shadowRoom, pd.getFontMetrics().descent));
-        float h = pad - fm.ascent + below;
-        Bitmap b = create(w, h);
-        Canvas cv = new Canvas(b);
-        float scale = b.getWidth() / w;
-        cv.scale(scale, scale);
-        float base = pad - fm.ascent;
+        // above the digits only a small gap (the font's ascent reaches well above them), like the system fonts
+        ph.getTextBounds("0123456789", 0, 10, r);
+        float above = Math.min(-fm.ascent, -r.top + WidgetUpdater.TOP_GAP * size);
+        if (!ampm.isEmpty()) {
+            pa.getTextBounds(ampm, 0, ampm.length(), r);
+            above = Math.max(above, -r.top + pad);
+        }
+        float h = above + below;
+        float base = above;
         float x = pad;
-        cv.drawText(hours, x, base, ph);
+        List<Piece> runs = new ArrayList<>();
+        runs.add(new Piece(hours, ph, x, base, s.fxHours));
         x += wH;
-        cv.drawText(colon, x, base, pc);
+        if (s.showColon) runs.add(new Piece(colon, pc, x, base, s.fxHours));
         x += wC;
         float mBase = base;
         if (s.smallMinutes) {
@@ -107,25 +123,145 @@ public final class ClockRenderer {
             if (s.smallMinutesAlign == 2) mBase = base - capBig + capSmall;            // top
             else if (s.smallMinutesAlign == 0) mBase = base - (capBig - capSmall) / 2;  // center
         }
-        cv.drawText(minutes, x, mBase, pm);
+        runs.add(new Piece(minutes, pm, x, mBase, s.fxMinutes));
         x += wM;
-        if (!ampm.isEmpty()) cv.drawText(" " + ampm, x, base, pa);
-        return b;
+        if (!ampm.isEmpty()) runs.add(new Piece(" " + ampm, pa, x, base, s.fxAmPm));
+        return render(s, w, h, runs, size);
     }
 
-    /** Renders a single line of text with the time font (for "Apply time font to all elements"). */
-    public static Bitmap text(Context c, WidgetStyle s, String text, float sp, int color) {
-        Typeface reg = FontManager.typeface(c, s.font, false);
-        Paint p = paint(c, reg, px(c, sp), color, s.shadow);
+    /**
+     * Renders a single line of text: with the time font for "Apply time font to all elements", otherwise with the
+     * font a TextView would use; with the font effects if {@code fx}.
+     */
+    public static Bitmap text(Context c, WidgetStyle s, String text, float sp, int color, boolean fx) {
+        Typeface tf = s.fontEverywhere ? FontManager.typeface(c, s.font, false) : Typeface.DEFAULT;
+        Paint p = paint(c, tf, px(c, sp), color, s.shadow);
         Paint.FontMetrics fm = p.getFontMetrics();
         float pad = px(c, 2);
         float w = Math.max(1, p.measureText(text)) + 2 * pad;
         float h = fm.descent - fm.ascent + 2 * pad;
-        Bitmap b = create(w, h);
+        List<Piece> runs = new ArrayList<>();
+        runs.add(new Piece(text, p, pad, pad - fm.ascent, fx && s.fx != null));
+        return render(s, w, h, runs, p.getTextSize());
+    }
+
+    /** Sample of the font effects ("12:34" in the time font) for the settings. */
+    public static Bitmap sample(Context c, FxParams fx, String text, float sp, int color) {
+        // like the hours of the widget: bold if "Bold hours" is on
+        boolean bold = ch.gerhardt.yacw.Prefs.bool(c, ch.gerhardt.yacw.Prefs.BOLD_HOURS, false);
+        Typeface tf = FontManager.typeface(c, FontManager.current(c), bold);
+        Paint p = paint(c, tf, px(c, sp), color, false);
+        Paint.FontMetrics fm = p.getFontMetrics();
+        Rect r = new Rect();
+        p.getTextBounds(text, 0, text.length(), r);
+        float pad = px(c, 2);
+        float w = p.measureText(text) + 2 * pad;
+        float h = Math.max(1, r.bottom) - fm.ascent + 2 * pad;
+        List<Piece> runs = new ArrayList<>();
+        runs.add(new Piece(text, p, pad, pad - fm.ascent, fx != null));
+        return render(fx, false, w, h, runs, p.getTextSize());
+    }
+
+    /** One piece of text at its baseline; {@code fx}: drawn with the font effects. */
+    private static final class Piece {
+        final String text;
+        final Paint paint;
+        final float x, y;
+        final boolean fx;
+
+        Piece(String text, Paint paint, float x, float y, boolean fx) {
+            this.text = text;
+            this.paint = paint;
+            this.x = x;
+            this.y = y;
+            this.fx = fx;
+        }
+    }
+
+    /** Last results: the fit measures the same widget several times, several widgets show the same time. */
+    private static final Map<String, Bitmap> CACHE = new LinkedHashMap<String, Bitmap>(16, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, Bitmap> e) {
+            return size() > 8;
+        }
+    };
+
+    /** How far the effects of a bitmap reach beyond its text (px, per side); set for bitmaps with effects. */
+    private static final Map<Bitmap, RectF> OVERFLOW = java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
+
+    /**
+     * The room around the text of a bitmap drawn with the font effects, in px of the shown bitmap, or null. The
+     * widget lets the bitmap reach this far beyond its place, so the text keeps its size and position (above and
+     * below without the solid parts, which keep their room).
+     */
+    public static RectF overflow(Bitmap b) {
+        return b == null ? null : OVERFLOW.get(b);
+    }
+
+    private static Bitmap render(WidgetStyle s, float w, float h, List<Piece> runs, float em) {
+        return render(s.fx, s.shadow, w, h, runs, em);
+    }
+
+    /** Draws the pieces into a bitmap of w × h (plus the room the effects need around the letters). */
+    private static Bitmap render(FxParams fx, boolean shadow, float w, float h, List<Piece> runs, float em) {
+        boolean any = false;
+        for (Piece r : runs) any |= r.fx;
+        if (fx == null || !any) {
+            Bitmap b = create(w, h);
+            Canvas cv = new Canvas(b);
+            float scale = b.getWidth() / w;
+            cv.scale(scale, scale);
+            for (Piece r : runs) cv.drawText(r.text, r.x, r.y, r.paint);
+            return b;
+        }
+        long minute = System.currentTimeMillis() / 60_000L;
+        StringBuilder k = new StringBuilder(fx.key).append(shadow).append(w).append('x').append(h).append('|').append(em);
+        if (fx.distort == FxParams.DIST_FLICKER || fx.distort == FxParams.DIST_GLITCH) k.append('|').append(minute);
+        if (fx.image != null) k.append('|').append(fx.image.lastModified());
+        for (Piece r : runs) {
+            k.append('|').append(r.text).append(r.fx).append(r.x).append(',').append(r.y).append(',')
+                    .append(r.paint.getTextSize()).append(',').append(r.paint.getColor()).append(',')
+                    .append(System.identityHashCode(r.paint.getTypeface())).append(r.paint.getTextAlign());
+        }
+        String key = k.toString();
+        synchronized (CACHE) {
+            Bitmap hit = CACHE.get(key);
+            if (hit != null) return hit;
+        }
+        RectF m = fx.margins();
+        float cap = 2.5f;                                   // more is cut off at the widget border anyway
+        float ml = Math.min(cap, m.left) * em, mt = Math.min(cap, m.top) * em;
+        float mr = Math.min(cap, m.right) * em, mb = Math.min(cap, m.bottom) * em;
+        float W = w + ml + mr, H = h + mt + mb;
+        Bitmap b = create(W, H);
+        float scale = b.getWidth() / W;
+        // a bitmap reduced to the size limit is shown at full size all the same: the text keeps its size
+        if (scale < 0.999f) b.setDensity(Math.max(1, Math.round(b.getDensity() * scale)));
+        // solid parts above and below keep their room in the layout (the next line moves away); the rest overlaps
+        float[] solid = fx.solidRoom();
+        OVERFLOW.put(b, new RectF(ml, Math.max(0f, mt - Math.min(mt, solid[0] * em)), mr, Math.max(0f, mb - Math.min(mb, solid[1] * em))));
         Canvas cv = new Canvas(b);
-        float scale = b.getWidth() / w;
         cv.scale(scale, scale);
-        cv.drawText(text, pad, pad - fm.ascent, p);
+        cv.translate(ml, mt);
+        List<TextFx.Run> fxRuns = new ArrayList<>();
+        for (Piece r : runs) {
+            if (r.fx) fxRuns.add(new TextFx.Run(r.text, r.paint, r.x, r.y));
+            else cv.drawText(r.text, r.x, r.y, r.paint);
+        }
+        Matrix toPx = new Matrix();
+        toPx.setTranslate(ml, mt);
+        toPx.postScale(scale, scale);
+        try {
+            TextFx.draw(b, toPx, fxRuns, em * scale, fx, shadow, minute);
+        } catch (OutOfMemoryError e) {
+            // a huge widget with heavy effects: plain text rather than nothing
+            Canvas plain = new Canvas(b);
+            plain.concat(toPx);
+            for (TextFx.Run r : fxRuns) plain.drawText(r.text, r.x, r.y, r.paint);
+        }
+        synchronized (CACHE) {
+            CACHE.put(key, b);
+        }
         return b;
     }
 

@@ -80,6 +80,22 @@ public final class WidgetUpdater {
         TickScheduler.ensure(c);
     }
 
+    private static final java.util.concurrent.ExecutorService BG = java.util.concurrent.Executors.newSingleThreadExecutor();
+    private static final java.util.concurrent.atomic.AtomicBoolean PENDING = new java.util.concurrent.atomic.AtomicBoolean();
+
+    /**
+     * {@link #updateAll} on a background thread (font effects can take a moment to draw), for changes in the
+     * settings. Requests while one is waiting are merged.
+     */
+    public static void updateAllAsync(Context c) {
+        Context ac = c.getApplicationContext();
+        if (!PENDING.compareAndSet(false, true)) return;
+        BG.execute(() -> {
+            PENDING.set(false);
+            updateAll(ac);
+        });
+    }
+
     /** Only widgets whose content changes every minute (bitmap time/texts). */
     public static void updateTicking(Context c) {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
@@ -110,8 +126,8 @@ public final class WidgetUpdater {
 
     /** Vertical metrics of a SYSTEM font family, as fractions of the text size. */
     static final class Geom {
-        /** Below the baseline (TextView box with includeFontPadding=false). */
-        float descent;
+        /** Above and below the baseline (TextView box with includeFontPadding=false). */
+        float ascent, descent;
         /** Top and bottom of the digits, measured from the baseline (bottom is usually 0). */
         float digitTop, digitBottom;
     }
@@ -127,6 +143,7 @@ public final class WidgetUpdater {
             Rect r = new Rect();
             p.getTextBounds("0123456789", 0, 10, r);
             Geom g = new Geom();
+            g.ascent = -fm.ascent / 1000f;
             g.descent = fm.descent / 1000f;
             g.digitTop = -r.top / 1000f;
             g.digitBottom = Math.max(0, r.bottom) / 1000f;
@@ -156,12 +173,17 @@ public final class WidgetUpdater {
         tint(v, R.id.backplate, s.backplateColor);
     }
 
-    /** Sets either a TextView (normal) or an ImageView bitmap ("Apply time font to all elements" with a non-system font). */
-    private static void text(Context c, RemoteViews v, WidgetStyle s, int textId, int imageId, CharSequence txt, float sp, int color) {
-        if (s.bitmapTexts && imageId != 0) {
+    /**
+     * Sets either a TextView (normal) or an ImageView bitmap ("Apply time font to all elements" with a non-system
+     * font, or the element is drawn with the font effects).
+     */
+    private static void text(Context c, RemoteViews v, WidgetStyle s, int textId, int imageId, CharSequence txt, float sp, int color, boolean fx) {
+        if ((s.bitmapTexts || fx) && imageId != 0) {
             v.setViewVisibility(textId, View.GONE);
             v.setViewVisibility(imageId, View.VISIBLE);
-            v.setImageViewBitmap(imageId, ClockRenderer.text(c, s, txt.toString(), sp, color));
+            Bitmap b = ClockRenderer.text(c, s, txt.toString(), sp, color, fx);
+            v.setImageViewBitmap(imageId, b);
+            overflow(v, s, imageId, b);
         } else {
             v.setViewVisibility(textId, View.VISIBLE);
             if (imageId != 0) v.setViewVisibility(imageId, View.GONE);
@@ -169,6 +191,21 @@ public final class WidgetUpdater {
             v.setTextColor(textId, color);
             v.setTextViewTextSize(textId, TypedValue.COMPLEX_UNIT_SP, sp);
         }
+    }
+
+    /**
+     * Lets a bitmap with font effects reach beyond its place by the room its effects need (negative margins, in
+     * the unclipped layouts), so the text has the same size and position as without effects. Before Android 12
+     * margins cannot be set: the room is then part of the layout and the fit makes the text a little smaller.
+     */
+    private static void overflow(RemoteViews v, WidgetStyle s, int imageId, Bitmap b) {
+        if (s.fx == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return;
+        android.graphics.RectF m = ClockRenderer.overflow(b);
+        float l = m == null ? 0 : -m.left, t = m == null ? 0 : -m.top, r = m == null ? 0 : -m.right, bo = m == null ? 0 : -m.bottom;
+        v.setViewLayoutMargin(imageId, RemoteViews.MARGIN_LEFT, l, TypedValue.COMPLEX_UNIT_PX);
+        v.setViewLayoutMargin(imageId, RemoteViews.MARGIN_TOP, t, TypedValue.COMPLEX_UNIT_PX);
+        v.setViewLayoutMargin(imageId, RemoteViews.MARGIN_RIGHT, r, TypedValue.COMPLEX_UNIT_PX);
+        v.setViewLayoutMargin(imageId, RemoteViews.MARGIN_BOTTOM, bo, TypedValue.COMPLEX_UNIT_PX);
     }
 
     /**
@@ -207,7 +244,7 @@ public final class WidgetUpdater {
     private static final float MIN_TEXT = 0.6f;
     /** Views whose visibility changes the height of a clock widget. */
     private static final int[] ROWS = {R.id.date_holder, R.id.date_image, R.id.alarm_row, R.id.battery_row,
-            R.id.weather_row, R.id.weather_col, R.id.wide_cond, R.id.wide_loc};
+            R.id.weather_row, R.id.weather_col, R.id.wide_cond, R.id.wide_loc, R.id.wide_cond_image, R.id.wide_loc_image};
     /** Last fit per widget, size and settings: a minute tick then costs one off-screen layout pass. */
     private static final java.util.Map<String, Fit> FITS = new java.util.concurrent.ConcurrentHashMap<>();
 
@@ -242,6 +279,9 @@ public final class WidgetUpdater {
         WidgetStyle s = new WidgetStyle(c, type);
         return new Fit(null, s.clockMax ? 1.5f : s.clockScale, 1f, 1f, null, 0);
     }
+
+    /** Room kept above the digits of the time, in em (the rest of the font's ascent is cut off). */
+    public static final float TOP_GAP = 0.06f;
 
     /** Largest start factor for "Clock size: Maximal"; the fit then shrinks it to the widget. */
     private static final float MAX_GROW = 5f;
@@ -448,8 +488,11 @@ public final class WidgetUpdater {
         s.timeSp *= fit.tf;
         s.dateSp *= fit.df;
         boolean wide = type == WidgetType.WIDE;
-        int layout = wide ? (s.shadow ? R.layout.widget_clock_wide : R.layout.widget_clock_wide_ns)
-                : (s.shadow ? R.layout.widget_clock : R.layout.widget_clock_ns);
+        int layout = s.fx != null
+                ? (wide ? (s.shadow ? R.layout.widget_clock_wide_fx : R.layout.widget_clock_wide_fx_ns)
+                        : (s.shadow ? R.layout.widget_clock_fx : R.layout.widget_clock_fx_ns))
+                : (wide ? (s.shadow ? R.layout.widget_clock_wide : R.layout.widget_clock_wide_ns)
+                        : (s.shadow ? R.layout.widget_clock : R.layout.widget_clock_ns));
         RemoteViews v = new RemoteViews(c.getPackageName(), layout);
         backplate(v, s, s.backplate);
 
@@ -472,7 +515,9 @@ public final class WidgetUpdater {
             v.removeAllViews(R.id.time_holder);
             v.setViewVisibility(R.id.time_holder, View.GONE);
             v.setViewVisibility(R.id.time_image, View.VISIBLE);
-            v.setImageViewBitmap(R.id.time_image, ClockRenderer.time(c, s, tz));
+            Bitmap tb = ClockRenderer.time(c, s, tz);
+            v.setImageViewBitmap(R.id.time_image, tb);
+            overflow(v, s, R.id.time_image, tb);
         } else {
             v.setViewVisibility(R.id.time_image, View.GONE);
             v.setViewVisibility(R.id.time_holder, View.VISIBLE);
@@ -485,13 +530,18 @@ public final class WidgetUpdater {
             // grew with the time size. Pull the next row up so this gap is as large as the one between the date and
             // the weather line (the small text's own descent); it then scales with the fitted sizes. (Bitmap times
             // are cropped in ClockRenderer instead.) Always set: launchers reuse the views of the previous update.
-            float trim = 0;
+            float trim = 0, top = 0;
             if (!s.bitmapTime) {
                 Geom g = geom(s.font.family, s.type == WidgetType.TALL ? s.boldMinutes : s.boldHours);
                 String dateFam = s.fontEverywhere && s.systemFont ? s.font.family : "sans-serif";
                 trim = (g.descent - g.digitBottom) * spPx(c, s.timeSp) - geom(dateFam, false).descent * spPx(c, s.dateSp);
+                // likewise above: the box starts at the font's ascent, well above the digits, which left an empty
+                // band at the top of the widget; keep only a small gap above the digits
+                Geom gh = geom(s.font.family, s.boldHours);
+                top = (gh.ascent - gh.digitTop - TOP_GAP) * spPx(c, s.timeSp);
             }
             v.setViewLayoutMargin(R.id.time_area, RemoteViews.MARGIN_BOTTOM, -Math.max(0, trim), TypedValue.COMPLEX_UNIT_PX);
+            v.setViewLayoutMargin(R.id.time_area, RemoteViews.MARGIN_TOP, -Math.max(0, top), TypedValue.COMPLEX_UNIT_PX);
         }
 
         // ---- date
@@ -500,12 +550,14 @@ public final class WidgetUpdater {
         int dateCode = Prefs.intStr(c, Prefs.DATE_FORMAT, 29);
         v.removeAllViews(R.id.date_holder);
         if (showDate || ampmToDate) {
-            if (s.bitmapTexts) {
+            if (s.bitmapTexts || s.fxDate) {
                 v.setViewVisibility(R.id.date_holder, View.GONE);
                 v.setViewVisibility(R.id.date_image, View.VISIBLE);
                 CharSequence d = showDate ? DateFormats.format(c, dateCode, tz, false, s.amCapital) : "";
                 if (ampmToDate) d = ampmText(s, tz) + (showDate ? " - " + d : "");
-                v.setImageViewBitmap(R.id.date_image, ClockRenderer.text(c, s, d.toString(), s.dateSp, s.cDate));
+                Bitmap db = ClockRenderer.text(c, s, d.toString(), s.dateSp, s.cDate, s.fxDate);
+                v.setImageViewBitmap(R.id.date_image, db);
+                overflow(v, s, R.id.date_image, db);
             } else {
                 v.setViewVisibility(R.id.date_image, View.GONE);
                 v.setViewVisibility(R.id.date_holder, View.VISIBLE);
@@ -534,7 +586,7 @@ public final class WidgetUpdater {
         CharSequence alarm = nextAlarm(c, s, reminder);
         if (alarm != null) {
             v.setViewVisibility(R.id.alarm_row, View.VISIBLE);
-            text(c, v, s, R.id.alarm_text, R.id.alarm_image, alarm, s.dateSp, s.cAlarm);
+            text(c, v, s, R.id.alarm_text, R.id.alarm_image, alarm, s.dateSp, s.cAlarm, s.fxAlarm);
             // alarm clock for alarms, calendar for calendar reminders
             v.setImageViewResource(R.id.alarm_icon, reminder[0] ? R.drawable.ic_calendar_month : R.drawable.ic_alarm);
             tint(v, R.id.alarm_icon, s.cAlarm);
@@ -549,7 +601,7 @@ public final class WidgetUpdater {
         int bat = Prefs.bool(c, Prefs.SHOW_BATTERY, false) ? battery(c) : -1;
         if (bat >= 0) {
             v.setViewVisibility(R.id.battery_row, View.VISIBLE);
-            text(c, v, s, R.id.battery_text, R.id.battery_image, String.format(Locale.getDefault(), "%d%%", bat), s.dateSp, s.cBattery);
+            text(c, v, s, R.id.battery_text, R.id.battery_image, String.format(Locale.getDefault(), "%d%%", bat), s.dateSp, s.cBattery, s.fxBattery);
             tint(v, R.id.battery_icon, s.cBattery);
             click(c, v, R.id.battery_row, Prefs.TAP_BATTERY, id, preview, s.highlight);
         } else {
@@ -566,10 +618,10 @@ public final class WidgetUpdater {
             int isz = dp(c, s.dateSp * 1.15f);
             if (w == null) {
                 v.setImageViewBitmap(R.id.weather_icon, WeatherIcons.tinted(c, R.drawable.ic_block, s.cWeather, isz));
-                text(c, v, s, R.id.weather_text, R.id.weather_image, c.getString(R.string.weather_no_data), s.dateSp, s.cWeather);
+                text(c, v, s, R.id.weather_text, R.id.weather_image, c.getString(R.string.weather_no_data), s.dateSp, s.cWeather, s.fxWeather);
             } else {
                 v.setImageViewBitmap(R.id.weather_icon, WeatherIcons.bitmap(c, w.cond, w.isDay, s.weatherIcons, s.cWeather, isz));
-                text(c, v, s, R.id.weather_text, R.id.weather_image, weatherLine(c, w), s.dateSp, s.cWeather);
+                text(c, v, s, R.id.weather_text, R.id.weather_image, weatherLine(c, w), s.dateSp, s.cWeather, s.fxWeather);
             }
             click(c, v, R.id.weather_row, Prefs.TAP_WEATHER, id, preview, s.highlight);
         } else {
@@ -607,18 +659,18 @@ public final class WidgetUpdater {
         int isz = dp(c, big);
         if (w == null) {
             v.setImageViewBitmap(R.id.wide_weather_icon, WeatherIcons.tinted(c, R.drawable.ic_block, s.cWeather, isz));
-            setText(v, R.id.wide_temp, "--", big, s.cWeather);
-            setText(v, R.id.wide_cond, c.getString(R.string.weather_no_data), s.dateSp, s.cWeather);
-            v.setViewVisibility(R.id.wide_loc, View.GONE);
+            wideText(c, v, s, R.id.wide_temp, R.id.wide_temp_image, "--", big, s.cWeather);
+            wideText(c, v, s, R.id.wide_cond, R.id.wide_cond_image, c.getString(R.string.weather_no_data), s.dateSp, s.cWeather);
+            wideText(c, v, s, R.id.wide_loc, R.id.wide_loc_image, null, 0, 0);
         } else {
             v.setImageViewBitmap(R.id.wide_weather_icon, WeatherIcons.bitmap(c, w.cond, w.isDay, s.weatherIcons, s.cWeather, isz));
-            setText(v, R.id.wide_temp, Units.temp(c, w.temp), big, s.cWeather);
+            wideText(c, v, s, R.id.wide_temp, R.id.wide_temp_image, Units.temp(c, w.temp), big, s.cWeather);
             if (Prefs.bool(c, Prefs.SHOW_COND_TEXT, true)) {
                 String cond = condText(c, w);
                 if (!w.alerts.isEmpty() && Prefs.bool(c, Prefs.SWA_ICON, true)) cond += "  ⚠";
-                setText(v, R.id.wide_cond, cond, s.dateSp, s.cWeather);
+                wideText(c, v, s, R.id.wide_cond, R.id.wide_cond_image, cond, s.dateSp, s.cWeather);
             } else {
-                v.setViewVisibility(R.id.wide_cond, View.GONE);
+                wideText(c, v, s, R.id.wide_cond, R.id.wide_cond_image, null, 0, 0);
             }
             StringBuilder loc = new StringBuilder();
             if (Prefs.bool(c, Prefs.WIDE_SHOW_LOCATION, true)) loc.append(w.place);
@@ -626,10 +678,26 @@ public final class WidgetUpdater {
                 if (loc.length() > 0) loc.append(", ");
                 loc.append(DateFormat.getTimeFormat(c).format(new java.util.Date(w.fetchedAt)));
             }
-            if (loc.length() > 0) setText(v, R.id.wide_loc, loc, s.dateSp * 0.9f, s.cWeather);
-            else v.setViewVisibility(R.id.wide_loc, View.GONE);
+            wideText(c, v, s, R.id.wide_loc, R.id.wide_loc_image, loc.length() > 0 ? loc : null, s.dateSp * 0.9f, s.cWeather);
         }
         click(c, v, R.id.weather_col, Prefs.TAP_WEATHER, id, preview, s.highlight);
+    }
+
+    /** A text of the wide widget's weather column: hidden (null), a TextView, or a bitmap with the font effects. */
+    private static void wideText(Context c, RemoteViews v, WidgetStyle s, int textId, int imageId, CharSequence t, float sp, int color) {
+        if (t == null) {
+            v.setViewVisibility(textId, View.GONE);
+            v.setViewVisibility(imageId, View.GONE);
+        } else if (s.fxWeather) {
+            v.setViewVisibility(textId, View.GONE);
+            v.setViewVisibility(imageId, View.VISIBLE);
+            Bitmap b = ClockRenderer.text(c, s, t.toString(), sp, color, true);
+            v.setImageViewBitmap(imageId, b);
+            overflow(v, s, imageId, b);
+        } else {
+            v.setViewVisibility(imageId, View.GONE);
+            setText(v, textId, t, sp, color);
+        }
     }
 
     private static void setText(RemoteViews v, int id, CharSequence t, float sp, int color) {

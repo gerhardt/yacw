@@ -30,20 +30,36 @@ public final class WidgetStyle {
     /** "Clock size": factor on the configured time size; maximal = grow until the widget is full. */
     public final float clockScale;
     public final boolean clockMax;
+    /** Font effects (null = off) and the elements drawn with them; those are drawn by the app as bitmaps. */
+    public final ch.gerhardt.yacw.widget.fx.FxParams fx;
+    public final boolean fxHours, fxMinutes, fxAmPm, fxDate, fxAlarm, fxBattery, fxWeather;
+    /** True if some content must be redrawn by the app every minute. */
+    public final boolean ticks;
 
     public WidgetStyle(Context c, WidgetType type) {
         this.type = type;
         font = FontManager.current(c);
         systemFont = font.isSystem();
         fontEverywhere = Prefs.bool(c, Prefs.FONT_EVERYWHERE, false);
-        bitmapTime = !systemFont || Prefs.intStr(c, Prefs.DISPLAY_METHOD, 0) == 2;
-        bitmapTexts = bitmapTime && fontEverywhere && !systemFont;
-
         int tf = Prefs.intStr(c, Prefs.TIME_FORMAT, 0);
         is24 = tf == 0 ? DateFormat.is24HourFormat(c) : tf == 2;
         showAmPm = !is24 && Prefs.bool(c, Prefs.SHOW_AMPM, true);
         leadingZero = Prefs.bool(c, Prefs.LEADING_ZERO, false);
         ampmInDate = Prefs.intStr(c, Prefs.AMPM_POS, 1) == 1;
+
+        fx = ch.gerhardt.yacw.widget.fx.FxParams.load(c);
+        boolean on = fx != null;
+        fxHours = on && el(c, ch.gerhardt.yacw.widget.fx.FxParams.EL_HOURS);
+        fxMinutes = on && el(c, ch.gerhardt.yacw.widget.fx.FxParams.EL_MIN);
+        fxAmPm = on && el(c, ch.gerhardt.yacw.widget.fx.FxParams.EL_AMPM);
+        fxDate = on && el(c, ch.gerhardt.yacw.widget.fx.FxParams.EL_DATE);
+        fxAlarm = on && el(c, ch.gerhardt.yacw.widget.fx.FxParams.EL_ALARM);
+        fxBattery = on && el(c, ch.gerhardt.yacw.widget.fx.FxParams.EL_BATTERY);
+        fxWeather = on && el(c, ch.gerhardt.yacw.widget.fx.FxParams.EL_WEATHER);
+        boolean fxTime = fxHours || fxMinutes || (fxAmPm && showAmPm && !ampmInDate);
+        bitmapTime = !systemFont || Prefs.intStr(c, Prefs.DISPLAY_METHOD, 0) == 2 || fxTime;
+        bitmapTexts = bitmapTime && fontEverywhere && !systemFont;
+        ticks = bitmapTime || fxDate;
         amCapital = Prefs.bool(c, Prefs.AM_CAPITAL, false);
         boldHours = Prefs.bool(c, Prefs.BOLD_HOURS, false);
         boldMinutes = Prefs.bool(c, Prefs.BOLD_MINUTES, false);
@@ -99,6 +115,10 @@ public final class WidgetStyle {
         int cs = Prefs.intStr(c, Prefs.CLOCK_SIZE, 1);
         clockMax = cs >= 4;
         clockScale = cs <= 0 ? 0.8f : cs == 2 ? 1.25f : cs == 3 ? 1.5f : 1f;
+    }
+
+    private static boolean el(Context c, String key) {
+        return Prefs.bool(c, key, (Boolean) ch.gerhardt.yacw.widget.fx.FxParams.DEF.get(key));
     }
 
     static int withAlpha(int color, int alpha) {

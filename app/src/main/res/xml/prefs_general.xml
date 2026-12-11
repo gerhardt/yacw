@@ -12,4 +12,8 @@
     <ch.gerhardt.yacw.ui.pref.ColorPreference android:key="backplateColor" android:title="@string/pref_colorBackplateTitle" app:defaultColor="#99000000" app:alphaSlider="true" app:iconSpaceReserved="false"/>
     <SwitchPreferenceCompat android:key="backplateRounded" android:title="@string/pref_cornersBackplateTitle" android:defaultValue="true" app:iconSpaceReserved="false"/>
     <Preference android:key="dlg_alignment" android:title="@string/pref_widget_alignment" app:iconSpaceReserved="false"/>
+    <PreferenceCategory android:title="@string/backup_title" app:iconSpaceReserved="false">
+        <Preference android:key="dlg_backup" android:title="@string/backup_save" android:summary="@string/backup_save_summary" app:iconSpaceReserved="false"/>
+        <Preference android:key="dlg_restore" android:title="@string/backup_restore" android:summary="@string/backup_restore_summary" app:iconSpaceReserved="false"/>
+    </PreferenceCategory>
 </PreferenceScreen>

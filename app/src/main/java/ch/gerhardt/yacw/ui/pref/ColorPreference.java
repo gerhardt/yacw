@@ -30,6 +30,18 @@ public class ColorPreference extends Preference {
         setSummaryProvider(p -> alpha ? String.format(Locale.US, "#%08X", value()) : String.format(Locale.US, "#%06X", value() & 0xFFFFFF));
     }
 
+    /** For screens built in code. */
+    public ColorPreference(Context c, String key, int title, int def, boolean alpha) {
+        super(c);
+        this.def = def;
+        this.alpha = alpha;
+        setKey(key);
+        setTitle(title);
+        setIconSpaceReserved(false);
+        setWidgetLayoutResource(R.layout.pref_color_swatch);
+        setSummaryProvider(p -> alpha ? String.format(Locale.US, "#%08X", value()) : String.format(Locale.US, "#%06X", value() & 0xFFFFFF));
+    }
+
     public int value() {
         return getPersistedInt(def);
     }

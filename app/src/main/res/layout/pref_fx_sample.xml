@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="8dp" android:paddingBottom="8dp">
+    <ImageView android:id="@+id/fx_sample_img" android:layout_width="match_parent" android:layout_height="120dp"
+        android:background="@drawable/fx_sample_bg" android:scaleType="centerInside" android:padding="8dp"
+        android:contentDescription="@string/fx_sample"/>
+</FrameLayout>

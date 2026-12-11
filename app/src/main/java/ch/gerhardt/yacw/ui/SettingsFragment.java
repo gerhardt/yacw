@@ -32,6 +32,8 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Shared
     private static final String ARG_XML = "xml";
     /** Pseudo resource id: all sections of the main screen on one long page. */
     public static final int ALL = 0;
+    /** Pseudo resource id: the "Font effects" section, built in code ({@link FxScreen}). */
+    public static final int FX = -1;
     private int xml;
     /** After a jump to a section its tab stays selected until the user scrolls by hand (the last sections cannot reach the top). */
     private boolean pinned;
@@ -93,8 +95,12 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Shared
         androidx.preference.PreferenceScreen root = pm.createPreferenceScreen(c);
         setPreferenceScreen(root);
         for (int i = 0; i < MainActivity.TABS.length; i++) {
-            androidx.preference.PreferenceScreen tmp = pm.inflateFromResource(c, MainActivity.TABS[i], null);
             PreferenceCategory sec = section(root, "sec_" + i, getString(MainActivity.TAB_TITLES[i]), MainActivity.TAB_ICONS[i]);
+            if (MainActivity.TABS[i] == FX) {
+                FxScreen.build(this, sec);
+                continue;
+            }
+            androidx.preference.PreferenceScreen tmp = pm.inflateFromResource(c, MainActivity.TABS[i], null);
             while (tmp.getPreferenceCount() > 0) {
                 Preference p = tmp.getPreference(0);
                 tmp.removePreference(p);
@@ -373,6 +379,7 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Shared
         sum("dlg_weatherApp", appSummary(Prefs.WEATHER_APP, R.string.none));
         Preference d = findPreference("dlg_textColors");
         if (d != null) d.setSummary(R.string.pref_text_colors_summary);
+        FxScreen.refresh(this);
         Preference about = findPreference("dlg_about");
         if (about != null) about.setSummary(getString(R.string.app_name_long) + " " + ch.gerhardt.yacw.BuildConfig.VERSION_NAME);
         Preference lt = findPreference(Prefs.LOCATION_TYPE);

@@ -76,6 +76,10 @@ public final class Dialogs {
     public static void open(SettingsFragment f, String key) {
         Context c = f.requireContext();
         BaseActivity a = f.base();
+        if (key.startsWith("dlg_fx")) {
+            FxScreen.click(f, key);
+            return;
+        }
         switch (key) {
             case "dlg_widgetElements": widgetElements(a); break;
             case "dlg_m3colors": m3(c); break;
@@ -94,6 +98,8 @@ public final class Dialogs {
             case "dlg_alarmApp": AppListActivity.pickApp(f, Prefs.ALARM_APP, c.getString(R.string.app_default_clock)); break;
             case "dlg_calendarApp": AppListActivity.pickApp(f, Prefs.CALENDAR_APP, c.getString(R.string.app_default_calendar)); break;
             case "dlg_weatherApp": AppListActivity.pickApp(f, Prefs.WEATHER_APP, c.getString(R.string.none)); break;
+            case "dlg_backup": f.base().backup(); break;
+            case "dlg_restore": f.base().restore(); break;
             case "dlg_about": about(c); break;
             case "dlg_help": c.startActivity(new Intent(c, TutorialActivity.class)); break;
             case "dlg_email": browse(c, REPO + "/issues"); break;
@@ -329,6 +335,14 @@ public final class Dialogs {
                 });
             }
             boolean single = Prefs.bool(c, Prefs.SINGLE_COLOR, false);
+            boolean fxOn = Prefs.bool(c, ch.gerhardt.yacw.widget.fx.FxParams.ON, false);
+            if (fxOn) {
+                TextView hint = new TextView(c);
+                hint.setText(R.string.fx_textcolors_hint);
+                hint.setTextSize(13);
+                hint.setPadding(0, dp(c, 4), 0, dp(c, 4));
+                l.addView(hint);
+            }
             for (Object[] o : rows) {
                 String key = (String) o[1];
                 if (key.equals(Prefs.SINGLE_COLOR)) {
@@ -351,11 +365,29 @@ public final class Dialogs {
                 int def = 0xFFFFFFFF;
                 int col = dyn ? dynColor : Prefs.integer(c, key, def);
                 LinearLayout r = row(c, l, c.getString((Integer) o[0]), null);
+                String fxKey = fxElement(key);
+                if (fxOn && fxKey != null) {
+                    // "Effect": draw this element with the font effects
+                    com.google.android.material.checkbox.MaterialCheckBox cb = new com.google.android.material.checkbox.MaterialCheckBox(c);
+                    cb.setText(R.string.fx_short);
+                    cb.setTextSize(13);
+                    cb.setChecked(Prefs.bool(c, fxKey, (Boolean) ch.gerhardt.yacw.widget.fx.FxParams.DEF.get(fxKey)));
+                    cb.setOnCheckedChangeListener((b, v) -> Prefs.get(c).edit().putBoolean(fxKey, v).apply());
+                    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                    lp.setMarginEnd(dp(c, 8));
+                    r.addView(cb, lp);
+                }
                 ImageView sw = new ImageView(c);
                 sw.setImageDrawable(ch.gerhardt.yacw.ui.pref.ColorPreference.swatch(c, col));
                 r.addView(sw, new LinearLayout.LayoutParams(dp(c, 30), dp(c, 30)));
                 boolean enabled = key.equals(Prefs.COLOR_HOURS) || !single;
-                r.setAlpha(enabled ? 1f : 0.4f);
+                // dim the title and the swatch only: the effect box stays usable with "one colour for everything"
+                if (fxOn && fxKey != null) {
+                    r.getChildAt(0).setAlpha(enabled ? 1f : 0.4f);
+                    sw.setAlpha(enabled ? 1f : 0.4f);
+                } else {
+                    r.setAlpha(enabled ? 1f : 0.4f);    // as before the font effects
+                }
                 r.setEnabled(enabled);
                 r.setOnClickListener(v -> {
                     if (!enabled) return;
@@ -379,6 +411,20 @@ public final class Dialogs {
         };
         build[0].run();
         new MaterialAlertDialogBuilder(c).setTitle(R.string.pref_textColorsTitle).setView(sv).setPositiveButton(R.string.ok, null).show();
+    }
+
+    /** The font-effect element switched in the Text colours dialog next to a colour (null: seconds, no effects). */
+    private static String fxElement(String colorKey) {
+        switch (colorKey) {
+            case Prefs.COLOR_HOURS: return ch.gerhardt.yacw.widget.fx.FxParams.EL_HOURS;
+            case Prefs.COLOR_MIN: return ch.gerhardt.yacw.widget.fx.FxParams.EL_MIN;
+            case Prefs.COLOR_AMPM: return ch.gerhardt.yacw.widget.fx.FxParams.EL_AMPM;
+            case Prefs.COLOR_DATE: return ch.gerhardt.yacw.widget.fx.FxParams.EL_DATE;
+            case Prefs.COLOR_ALARM: return ch.gerhardt.yacw.widget.fx.FxParams.EL_ALARM;
+            case Prefs.COLOR_BATTERY: return ch.gerhardt.yacw.widget.fx.FxParams.EL_BATTERY;
+            case Prefs.COLOR_WEATHER: return ch.gerhardt.yacw.widget.fx.FxParams.EL_WEATHER;
+            default: return null;
+        }
     }
 
     private static LinearLayout row(Context c, LinearLayout parent, String title, String summary) {

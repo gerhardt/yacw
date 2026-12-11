@@ -32,6 +32,20 @@ public class SliderPreference extends Preference {
         setSummaryProvider(p -> getContext().getString(R.string.current_s, format(value())));
     }
 
+    /** For screens built in code. */
+    public SliderPreference(Context c, String key, int title, int min, int max, int def, String unit) {
+        super(c);
+        this.min = min;
+        this.max = max;
+        this.def = def;
+        this.unit = unit == null ? "" : unit;
+        setKey(key);
+        setTitle(title);
+        setIconSpaceReserved(false);
+        setDefaultValue(def);
+        setSummaryProvider(p -> getContext().getString(R.string.current_s, format(value())));
+    }
+
     @Override
     protected Object onGetDefaultValue(TypedArray a, int index) {
         return a.getInt(index, def);

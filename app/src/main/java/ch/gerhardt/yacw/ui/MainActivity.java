@@ -36,12 +36,12 @@ public class MainActivity extends BaseActivity implements SharedPreferences.OnSh
     public static final String EXTRA_TAB = "tab";
 
     /** Sections of the settings page, in order (index = "tab" number used by older call sites). */
-    static final int[] TABS = {R.xml.prefs_general, R.xml.prefs_font, R.xml.prefs_weather, R.xml.prefs_tap, R.xml.prefs_help};
-    static final int[] TAB_TITLES = {R.string.pref_section_general, R.string.pref_section_fontSettings, R.string.pref_section_weather,
+    static final int[] TABS = {R.xml.prefs_general, R.xml.prefs_font, SettingsFragment.FX, R.xml.prefs_weather, R.xml.prefs_tap, R.xml.prefs_help};
+    static final int[] TAB_TITLES = {R.string.pref_section_general, R.string.pref_section_fontSettings, R.string.fx_title, R.string.pref_section_weather,
             R.string.pref_section_taps, R.string.pref_section_help};
-    static final int[] TAB_ICONS = {R.drawable.ic_settings, R.drawable.ic_font_download, R.drawable.ic_partly_cloudy_day,
+    static final int[] TAB_ICONS = {R.drawable.ic_settings, R.drawable.ic_font_download, R.drawable.ic_auto_awesome, R.drawable.ic_partly_cloudy_day,
             R.drawable.ic_touch_app, R.drawable.ic_info};
-    public static final int TAB_TAPS = 3;
+    public static final int TAB_TAPS = 4;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private boolean widgetsDirty;
@@ -52,7 +52,7 @@ public class MainActivity extends BaseActivity implements SharedPreferences.OnSh
     private final Runnable applyChanges = () -> {
         if (widgetsDirty) {
             widgetsDirty = false;
-            WidgetUpdater.updateAll(this);
+            WidgetUpdater.updateAllAsync(this);
         }
         refreshWarning();
     };
@@ -151,7 +151,7 @@ public class MainActivity extends BaseActivity implements SharedPreferences.OnSh
         Prefs.get(this).unregisterOnSharedPreferenceChangeListener(this);
         if (widgetsDirty) {
             widgetsDirty = false;
-            WidgetUpdater.updateAll(this);
+            WidgetUpdater.updateAllAsync(this);
         }
     }
 

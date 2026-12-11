@@ -19,7 +19,7 @@ public final class TickScheduler {
 
     public static boolean needsTicks(Context c) {
         if (WidgetUpdater.allClockWidgetIds(c).length == 0) return false;
-        return new WidgetStyle(c, WidgetType.SMALL).bitmapTime;
+        return new WidgetStyle(c, WidgetType.SMALL).ticks;
     }
 
     public static boolean canExact(Context c) {

@@ -72,7 +72,7 @@ public class SubSettingsActivity extends BaseActivity implements SharedPreferenc
     protected void onPause() {
         super.onPause();
         Prefs.get(this).unregisterOnSharedPreferenceChangeListener(this);
-        WidgetUpdater.updateAll(this);
+        WidgetUpdater.updateAllAsync(this);
     }
 
     @Override
