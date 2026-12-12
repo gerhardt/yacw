@@ -2,7 +2,7 @@
 # Submit this file as metadata/ch.gerhardt.yacw.yml in a merge request to https://gitlab.com/fdroid/fdroiddata
 # (see fdroid/README.md). Description, screenshots and changelogs come from fastlane/metadata/android in this repository.
 Categories:
-  - Time
+  - Clock
   - Weather
 License: GPL-3.0-only
 SourceCode: https://github.com/gerhardt/yacw
