@@ -1,0 +1,4 @@
+• Leuchten, Nebel und andere Effekte laufen vor dem Widget-Rand sanft aus statt mit einer harten Kante zu enden
+• Wiederherstellen einer Sicherung: Eine Schrift, die durch eine gleichnamige ersetzt wird, erscheint sofort; große Sicherungen brauchen keinen großen Speicher mehr
+• Ein für die Bildfüllung gewähltes Bild bleibt erhalten, auch wenn sich der Bildschirm währenddessen dreht
+• Stabilitätskorrekturen

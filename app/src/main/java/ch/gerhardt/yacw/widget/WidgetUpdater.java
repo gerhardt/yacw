@@ -10,6 +10,7 @@ import android.content.IntentFilter;
 import android.content.res.Configuration;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
+import android.graphics.RectF;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
@@ -181,7 +182,7 @@ public final class WidgetUpdater {
         if ((s.bitmapTexts || fx) && imageId != 0) {
             v.setViewVisibility(textId, View.GONE);
             v.setViewVisibility(imageId, View.VISIBLE);
-            Bitmap b = ClockRenderer.text(c, s, txt.toString(), sp, color, fx);
+            Bitmap b = edge(imageId, ClockRenderer.text(c, s, txt.toString(), sp, color, fx));
             v.setImageViewBitmap(imageId, b);
             overflow(v, s, imageId, b);
         } else {
@@ -354,7 +355,9 @@ public final class WidgetUpdater {
         if (last != null) {
             RemoteViews v = clock(c, type, id, false, last);
             Measured m = measure(c, v, wPx);
-            if (m == null || (m.rows.equals(last.rows) && (m.fits(hPx) || m.mainH <= last.height))) return last.with(v);
+            if (m == null || (m.rows.equals(last.rows) && (m.fits(hPx) || m.mainH <= last.height))) {
+                return last.with(faded(c, type, id, last, v, wPx, hPx));
+            }
         }
         WidgetStyle s = new WidgetStyle(c, type);
         float minTime = Math.min(1f, Math.max(MIN_TIME, 2f * s.dateSp / s.timeSp));
@@ -411,7 +414,83 @@ public final class WidgetUpdater {
         if (FITS.size() > 64) FITS.clear();
         FITS.keySet().removeIf(k -> k.startsWith(slot));
         FITS.put(key, r);
-        return r.with(v);
+        return r.with(faded(c, type, id, f, v, wPx, hPx));
+    }
+
+    /** Visible part (bitmap px) of each effect bitmap, by view id, while a widget is built a second time. */
+    private static final ThreadLocal<java.util.Map<Integer, RectF>> EDGES = new ThreadLocal<>();
+    /** Room kept between a fade and the widget border: the size a launcher reports may be a little off. */
+    private static final float EDGE_DP = 2f;
+
+    /** The bitmap for an effect image view: faded towards the widget border during the second build. */
+    private static Bitmap edge(int viewId, Bitmap b) {
+        java.util.Map<Integer, RectF> m = EDGES.get();
+        return m == null ? b : ClockRenderer.fadeTo(b, m.get(viewId));
+    }
+
+    /**
+     * The widget's border cuts off glow, fog and other effects that reach that far, which left a hard line. This
+     * lays the built widget out at its size, finds where each effect bitmap meets the border and, where any is cut,
+     * builds the widget once more with those bitmaps fading out just before the border. Sizes and positions stay.
+     */
+    private static RemoteViews faded(Context c, WidgetType type, int id, Fit f, RemoteViews v, int wPx, int hPx) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || new WidgetStyle(c, type).fx == null) return v;
+        java.util.Map<Integer, RectF> vis = new java.util.HashMap<>();
+        try {
+            Context ac = c.getApplicationContext();
+            View root = v.apply(ac, new FrameLayout(ac));
+            fillClocks(root);
+            root.measure(View.MeasureSpec.makeMeasureSpec(wPx, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(hPx, View.MeasureSpec.EXACTLY));
+            root.layout(0, 0, wPx, hPx);
+            float e = dp(c, EDGE_DP);
+            collect(root, root, new RectF(e, e, wPx - e, hPx - e), vis);
+        } catch (Exception ex) {
+            android.util.Log.w("YACW", "cannot lay out widget", ex);
+            return v;
+        }
+        if (vis.isEmpty()) return v;
+        EDGES.set(vis);
+        try {
+            return clock(c, type, id, false, f);
+        } finally {
+            EDGES.remove();
+        }
+    }
+
+    /** For every shown effect bitmap below g: the part of it inside {@code inside} (root px), in bitmap px. */
+    private static void collect(View root, View g, RectF inside, java.util.Map<Integer, RectF> out) {
+        if (g.getVisibility() != View.VISIBLE) return;
+        if (g instanceof android.widget.ImageView && g.getId() != View.NO_ID) {
+            android.widget.ImageView iv = (android.widget.ImageView) g;
+            android.graphics.drawable.Drawable d = iv.getDrawable();
+            if (d instanceof android.graphics.drawable.BitmapDrawable) {
+                Bitmap b = ((android.graphics.drawable.BitmapDrawable) d).getBitmap();
+                if (b != null && ClockRenderer.overflow(b) != null && d.getIntrinsicWidth() > 0 && d.getIntrinsicHeight() > 0) {
+                    // bitmap px -> drawable -> view content -> root
+                    android.graphics.Matrix m = new android.graphics.Matrix();
+                    m.setScale(d.getIntrinsicWidth() / (float) b.getWidth(), d.getIntrinsicHeight() / (float) b.getHeight());
+                    m.postConcat(iv.getImageMatrix());
+                    float x = iv.getPaddingLeft(), y = iv.getPaddingTop();
+                    for (View p = iv; p != root && p != null; p = (View) p.getParent()) {
+                        x += p.getLeft() - p.getScrollX();
+                        y += p.getTop() - p.getScrollY();
+                        if (!(p.getParent() instanceof View)) break;
+                    }
+                    m.postTranslate(x, y);
+                    android.graphics.Matrix inv = new android.graphics.Matrix();
+                    if (m.invert(inv)) {
+                        RectF r = new RectF(inside);
+                        inv.mapRect(r);
+                        out.put(g.getId(), r);
+                    }
+                }
+            }
+        }
+        if (g instanceof ViewGroup) {
+            ViewGroup vg = (ViewGroup) g;
+            for (int i = 0; i < vg.getChildCount(); i++) collect(root, vg.getChildAt(i), inside, out);
+        }
     }
 
     /** Lays the widget out off-screen at the given width; null if the views cannot be inflated here. */
@@ -515,7 +594,7 @@ public final class WidgetUpdater {
             v.removeAllViews(R.id.time_holder);
             v.setViewVisibility(R.id.time_holder, View.GONE);
             v.setViewVisibility(R.id.time_image, View.VISIBLE);
-            Bitmap tb = ClockRenderer.time(c, s, tz);
+            Bitmap tb = edge(R.id.time_image, ClockRenderer.time(c, s, tz));
             v.setImageViewBitmap(R.id.time_image, tb);
             overflow(v, s, R.id.time_image, tb);
         } else {
@@ -555,7 +634,7 @@ public final class WidgetUpdater {
                 v.setViewVisibility(R.id.date_image, View.VISIBLE);
                 CharSequence d = showDate ? DateFormats.format(c, dateCode, tz, false, s.amCapital) : "";
                 if (ampmToDate) d = ampmText(s, tz) + (showDate ? " - " + d : "");
-                Bitmap db = ClockRenderer.text(c, s, d.toString(), s.dateSp, s.cDate, s.fxDate);
+                Bitmap db = edge(R.id.date_image, ClockRenderer.text(c, s, d.toString(), s.dateSp, s.cDate, s.fxDate));
                 v.setImageViewBitmap(R.id.date_image, db);
                 overflow(v, s, R.id.date_image, db);
             } else {
@@ -691,7 +770,7 @@ public final class WidgetUpdater {
         } else if (s.fxWeather) {
             v.setViewVisibility(textId, View.GONE);
             v.setViewVisibility(imageId, View.VISIBLE);
-            Bitmap b = ClockRenderer.text(c, s, t.toString(), sp, color, true);
+            Bitmap b = edge(imageId, ClockRenderer.text(c, s, t.toString(), sp, color, true));
             v.setImageViewBitmap(imageId, b);
             overflow(v, s, imageId, b);
         } else {

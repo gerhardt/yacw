@@ -186,8 +186,22 @@ public final class ClockRenderer {
         }
     };
 
-    /** How far the effects of a bitmap reach beyond its text (px, per side); set for bitmaps with effects. */
-    private static final Map<Bitmap, RectF> OVERFLOW = java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
+    /** What is known of a bitmap drawn with the font effects. */
+    private static final class Info {
+        /** How far the effects reach beyond the text (px of the shown bitmap, per side). */
+        final RectF overflow;
+        /** The text's own box and the font size, in bitmap px. */
+        final RectF box;
+        final float em;
+
+        Info(RectF overflow, RectF box, float em) {
+            this.overflow = overflow;
+            this.box = box;
+            this.em = em;
+        }
+    }
+
+    private static final Map<Bitmap, Info> INFO = java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
 
     /**
      * The room around the text of a bitmap drawn with the font effects, in px of the shown bitmap, or null. The
@@ -195,7 +209,80 @@ public final class ClockRenderer {
      * below only with its faint parts: what is clearly visible keeps its room).
      */
     public static RectF overflow(Bitmap b) {
-        return b == null ? null : OVERFLOW.get(b);
+        Info i = b == null ? null : INFO.get(b);
+        return i == null ? null : i.overflow;
+    }
+
+    /** Width of the fade towards the widget border, in em. */
+    private static final float FADE_EM = 0.7f;
+    /** Alpha (of 255) at the border from which on a fade is drawn. */
+    private static final int FADE_MIN_ALPHA = 3;
+
+    /**
+     * Where the effects of an effect bitmap would be cut off by the edges of {@code visible} (bitmap px: the part
+     * of the bitmap inside the widget), a copy in which they fade out before those edges; otherwise b itself.
+     * Inside the text's own box only the faint parts fade (glow, fog, soft shadows), never the letters.
+     */
+    public static Bitmap fadeTo(Bitmap b, RectF visible) {
+        Info in = b == null || visible == null ? null : INFO.get(b);
+        if (in == null) return b;
+        int bw = b.getWidth(), bh = b.getHeight();
+        float l = Math.max(0f, visible.left), t = Math.max(0f, visible.top);
+        float r = Math.min(bw, visible.right), bo = Math.min(bh, visible.bottom);
+        if (r - l < 4 || bo - t < 4) return b;
+        float bx = Math.min(FADE_EM * in.em, (r - l) / 3f), by = Math.min(FADE_EM * in.em, (bo - t) / 3f);
+        float[] w = {
+                cut(b, true, (int) Math.floor(l), t, bo) ? bx : 0,
+                cut(b, false, (int) Math.floor(t), l, r) ? by : 0,
+                cut(b, true, (int) Math.ceil(r) - 1, t, bo) ? bx : 0,
+                cut(b, false, (int) Math.ceil(bo) - 1, l, r) ? by : 0};
+        if (w[0] < 1 && w[1] < 1 && w[2] < 1 && w[3] < 1) return b;
+        int[] px = new int[bw * bh];
+        b.getPixels(px, 0, bw, 0, 0, bw, bh);
+        RectF box = in.box;
+        for (int y = 0; y < bh; y++) {
+            float fy = 1f;
+            if (w[1] >= 1) fy *= ramp((y + 0.5f - t) / w[1]);
+            if (w[3] >= 1) fy *= ramp((bo - y - 0.5f) / w[3]);
+            boolean rowInBox = y >= box.top && y < box.bottom;
+            int o = y * bw;
+            for (int x = 0; x < bw; x++) {
+                float f = fy;
+                if (w[0] >= 1) f *= ramp((x + 0.5f - l) / w[0]);
+                if (w[2] >= 1) f *= ramp((r - x - 0.5f) / w[2]);
+                if (f >= 1f) continue;
+                int c = px[o + x], a = c >>> 24;
+                if (a == 0) continue;
+                // the letters themselves (nearly opaque, inside the text's box) keep their alpha
+                if (rowInBox && x >= box.left && x < box.right) f += (1f - f) * ramp((a - 150) / 90f);
+                px[o + x] = (Math.round(a * f) << 24) | (c & 0xFFFFFF);
+            }
+        }
+        Bitmap out = Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888);
+        out.setPixels(px, 0, bw, 0, 0, bw, bh);
+        out.setDensity(b.getDensity());
+        INFO.put(out, in);
+        return out;
+    }
+
+    /** 0 at or below 0, 1 at or above 1, smooth in between. */
+    private static float ramp(float x) {
+        if (x <= 0f) return 0f;
+        if (x >= 1f) return 1f;
+        return x * x * (3 - 2 * x);
+    }
+
+    /** Whether the effects are visible on the given column (or row) of the bitmap, between from and to. */
+    private static boolean cut(Bitmap b, boolean column, int at, float from, float to) {
+        int lim = column ? b.getWidth() : b.getHeight();
+        if (at < 0 || at >= lim) return false;
+        int a = Math.max(0, (int) from), e = Math.min(column ? b.getHeight() : b.getWidth(), (int) Math.ceil(to));
+        if (e <= a) return false;
+        int[] px = new int[e - a];
+        if (column) b.getPixels(px, 0, 1, at, a, 1, e - a);
+        else b.getPixels(px, 0, e - a, a, at, e - a, 1);
+        for (int v : px) if ((v >>> 24) >= FADE_MIN_ALPHA) return true;
+        return false;
     }
 
     private static Bitmap render(WidgetStyle s, float w, float h, List<Piece> runs, float em) {
@@ -267,7 +354,8 @@ public final class ClockRenderer {
             if (solidTop > 0.5f) top = Math.max(0f, mt - Math.min(mt, solidTop + gap));
             if (solidBottom > 0.5f) bottom = Math.max(0f, mb - Math.min(mb, solidBottom + gap));
         }
-        OVERFLOW.put(b, new RectF(ml, top, mr, bottom));
+        INFO.put(b, new Info(new RectF(ml, top, mr, bottom),
+                new RectF(ml * scale, mt * scale, (ml + w) * scale, (mt + h) * scale), em * scale));
         synchronized (CACHE) {
             CACHE.put(key, b);
         }

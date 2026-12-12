@@ -1,0 +1,4 @@
+• Glow, fog and other effects fade out softly before the widget border instead of ending in a hard line
+• Restoring a backup: a font replaced by one with the same name is shown right away; large backups no longer use much memory
+• A picture chosen for the image fill is kept when the screen rotates meanwhile
+• Stability fixes

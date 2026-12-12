@@ -169,7 +169,7 @@ The sections follow in this order. Each has a large header with an icon.
 | General → Backplate rounded corners | on / off |
 | General → Alignment and padding | Horizontal alignment (Left / Center / Right), Wide widget: vertical alignment (Top / Center / Bottom), Additional vertical padding |
 | General → Back up and restore → Back up settings | Saves all settings, the installed fonts and the picture of the image fill as one ZIP file (`yacw-settings-<date>.zip`) wherever you choose with the system file picker |
-| General → Back up and restore → Restore settings | Choose a backup file; after a confirmation all settings are replaced by those of the backup and its fonts are added |
+| General → Back up and restore → Restore settings | Choose a backup file; after a confirmation all settings are replaced by those of the backup and its fonts are added. A font with the same file name is replaced; installed fonts that are not in the backup stay. The chosen fonts therefore work on a new phone too. |
 
 ### Font settings
 
@@ -210,7 +210,7 @@ The section shows only the switch while the effects are off. With effects off th
 | Font effects → Glow, fog and blur | Glow strength and color, Fog strength and color, Blur, Motion blur |
 | Font effects → Distortion | None / Pixelated / Dizzy / Melting / Brush / Flicker (whole letters dim like a broken neon sign, changes every minute) / Glitch; Strength |
 
-Effects never change the size or position of the text. Glow, fog, blur and the cut-out plate may spread over the rest of the widget and are cut at its border. Whatever is clearly visible above or below the letters (the plate, outlines, shadows, strong glow) is measured in the finished picture and keeps its room, so the next line moves down by that much and nothing collides; only faint parts such as the outer glow or fog may overlap it.
+Effects never change the size or position of the text. Glow, fog, blur and the cut-out plate may spread over the rest of the widget. Where they would reach its border they fade out softly just before it, so no hard edge appears (Android 12 or newer); the letters themselves never fade. Whatever is clearly visible above or below the letters (the plate, outlines, shadows, strong glow) is measured in the finished picture and keeps its room, so the next line moves down by that much and nothing collides; only faint parts such as the outer glow or fog may overlap it.
 
 ### Weather
 
