@@ -89,22 +89,37 @@ final class Backup {
     }
 
     // ------------------------------------------------------------------ restore
-    /** A read backup, checked before anything is changed. */
+    /** Most bytes taken from one backup; fonts and picture are unpacked to the cache first. */
+    private static final long MAX_TOTAL = 512L << 20;
+
+    /** A read backup, checked before anything is changed. Its files wait in the cache until applied or discarded. */
     static final class Content {
         final JSONObject settings;
-        final Map<String, byte[]> fonts = new HashMap<>();
-        byte[] image;
+        final File dir;
+        final Map<String, File> fonts = new HashMap<>();
+        File image;
 
-        Content(JSONObject settings) {
+        Content(JSONObject settings, File dir) {
             this.settings = settings;
+            this.dir = dir;
+        }
+
+        /** Deletes the unpacked files. */
+        void discard() {
+            deleteTree(dir);
         }
     }
 
     /** Reads and checks a backup file; throws if it is not one. */
     static Content read(Context c, Uri uri) throws IOException, JSONException {
+        File dir = new File(c.getCacheDir(), "restore");
+        deleteTree(dir);
+        if (!dir.mkdirs()) throw new IOException("no cache");
         JSONObject settings = null;
-        Map<String, byte[]> fonts = new HashMap<>();
-        byte[] image = null;
+        Map<String, File> fonts = new HashMap<>();
+        File image = null;
+        long total = 0;
+        int count = 0;
         try (InputStream is = c.getContentResolver().openInputStream(uri)) {
             if (is == null) throw new IOException("no input");
             ZipInputStream z = new ZipInputStream(is);
@@ -116,19 +131,28 @@ final class Backup {
                     if (!"yacw".equals(root.optString("app"))) throw new IOException("not a backup");
                     settings = root.getJSONObject("settings");
                 } else if (IMAGE.equals(n)) {
-                    image = bytes(z, MAX_FILE);
+                    image = new File(dir, "image");
+                    total += unpack(z, image, Math.min(MAX_FILE, MAX_TOTAL - total));
                 } else if (n.startsWith(FONTS)) {
                     // only plain names: nothing is ever written outside the font folder
                     String f = n.substring(FONTS.length());
                     String low = f.toLowerCase(java.util.Locale.ROOT);
                     if (f.isEmpty() || f.contains("/") || f.contains("\\") || f.startsWith(".")
                             || !(low.endsWith(".ttf") || low.endsWith(".otf"))) continue;
-                    fonts.put(f, bytes(z, MAX_FILE));
+                    File tmp = new File(dir, "font" + (count++));
+                    total += unpack(z, tmp, Math.min(MAX_FILE, MAX_TOTAL - total));
+                    fonts.put(f, tmp);
                 }
             }
+        } catch (IOException | JSONException | RuntimeException e) {
+            deleteTree(dir);
+            throw e;
         }
-        if (settings == null) throw new IOException("not a backup");
-        Content r = new Content(settings);
+        if (settings == null) {
+            deleteTree(dir);
+            throw new IOException("not a backup");
+        }
+        Content r = new Content(settings, dir);
         r.fonts.putAll(fonts);
         r.image = image;
         return r;
@@ -136,46 +160,66 @@ final class Backup {
 
     /** Replaces all settings by those of the backup and adds its fonts and picture. */
     static void apply(Context c, Content b) throws IOException, JSONException {
-        SharedPreferences.Editor e = Prefs.get(c).edit();
-        Map<String, ?> old = Prefs.get(c).getAll();
-        for (String k : old.keySet()) if (!SKIP.contains(k)) e.remove(k);
-        for (java.util.Iterator<String> it = b.settings.keys(); it.hasNext(); ) {
-            String k = it.next();
-            if (SKIP.contains(k)) continue;
-            JSONObject o = b.settings.getJSONObject(k);
-            if (o.has("b")) e.putBoolean(k, o.getBoolean("b"));
-            else if (o.has("i")) e.putInt(k, o.getInt("i"));
-            else if (o.has("l")) e.putLong(k, o.getLong("l"));
-            else if (o.has("f")) e.putFloat(k, (float) o.getDouble("f"));
-            else if (o.has("s")) e.putString(k, o.getString("s"));
-            else if (o.has("ss")) {
-                JSONArray a = o.getJSONArray("ss");
-                Set<String> set = new HashSet<>();
-                for (int i = 0; i < a.length(); i++) set.add(a.getString(i));
-                e.putStringSet(k, set);
+        try {
+            SharedPreferences.Editor e = Prefs.get(c).edit();
+            Map<String, ?> old = Prefs.get(c).getAll();
+            for (String k : old.keySet()) if (!SKIP.contains(k)) e.remove(k);
+            for (java.util.Iterator<String> it = b.settings.keys(); it.hasNext(); ) {
+                String k = it.next();
+                if (SKIP.contains(k)) continue;
+                JSONObject o = b.settings.getJSONObject(k);
+                if (o.has("b")) e.putBoolean(k, o.getBoolean("b"));
+                else if (o.has("i")) e.putInt(k, o.getInt("i"));
+                else if (o.has("l")) e.putLong(k, o.getLong("l"));
+                else if (o.has("f")) e.putFloat(k, (float) o.getDouble("f"));
+                else if (o.has("s")) e.putString(k, o.getString("s"));
+                else if (o.has("ss")) {
+                    JSONArray a = o.getJSONArray("ss");
+                    Set<String> set = new HashSet<>();
+                    for (int i = 0; i < a.length(); i++) set.add(a.getString(i));
+                    e.putStringSet(k, set);
+                }
             }
+            File dir = FontManager.userDir(c);
+            for (Map.Entry<String, File> f : b.fonts.entrySet()) {
+                File dest = new File(dir, f.getKey());
+                if (!dest.getCanonicalPath().startsWith(dir.getCanonicalPath() + File.separator)) continue;
+                move(f.getValue(), dest);
+            }
+            if (b.image != null) move(b.image, FxParams.imageFile(c));
+            e.commit();
+        } finally {
+            // a font may have been replaced by one with the same name: drop the loaded typefaces
+            FontManager.clearCache();
+            b.discard();
         }
-        File dir = FontManager.userDir(c);
-        for (Map.Entry<String, byte[]> f : b.fonts.entrySet()) {
-            File dest = new File(dir, f.getKey());
-            if (!dest.getCanonicalPath().startsWith(dir.getCanonicalPath() + File.separator)) continue;
-            write(dest, f.getValue());
-        }
-        File img = FxParams.imageFile(c);
-        if (b.image != null) write(img, b.image);
-        e.commit();
     }
 
-    private static void write(File f, byte[] data) throws IOException {
-        File tmp = new File(f.getParentFile(), f.getName() + ".tmp");
-        try (OutputStream os = new FileOutputStream(tmp)) {
-            os.write(data);
+    private static long unpack(InputStream in, File f, long max) throws IOException {
+        try (OutputStream os = new FileOutputStream(f)) {
+            return copy(in, os, max);
         }
-        if (!tmp.renameTo(f)) {
+    }
+
+    /** Puts a file in place without ever leaving a half-written file at its destination. Copied, not renamed:
+     *  a file renamed out of the cache folder would still count as cache. */
+    private static void move(File src, File dest) throws IOException {
+        File tmp = new File(dest.getParentFile(), dest.getName() + ".tmp");
+        try (InputStream in = new FileInputStream(src); OutputStream os = new FileOutputStream(tmp)) {
+            copy(in, os, Long.MAX_VALUE);
+        }
+        if (!tmp.renameTo(dest)) {
             //noinspection ResultOfMethodCallIgnored
             tmp.delete();
-            throw new IOException("cannot write " + f.getName());
+            throw new IOException("cannot write " + dest.getName());
         }
+    }
+
+    private static void deleteTree(File f) {
+        File[] l = f.listFiles();
+        if (l != null) for (File x : l) deleteTree(x);
+        //noinspection ResultOfMethodCallIgnored
+        f.delete();
     }
 
     private static byte[] bytes(InputStream in, long max) throws IOException {
@@ -184,7 +228,7 @@ final class Backup {
         return b.toByteArray();
     }
 
-    private static void copy(InputStream in, OutputStream out, long max) throws IOException {
+    private static long copy(InputStream in, OutputStream out, long max) throws IOException {
         byte[] buf = new byte[16384];
         long total = 0;
         for (int n; (n = in.read(buf)) > 0; ) {
@@ -192,5 +236,6 @@ final class Backup {
             if (total > max) throw new IOException("file too large");
             out.write(buf, 0, n);
         }
+        return total;
     }
 }

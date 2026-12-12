@@ -27,7 +27,6 @@ public abstract class BaseActivity extends AppCompatActivity {
     private Runnable afterPermission;
     private Runnable afterFonts;
     private ActivityResultLauncher<String[]> imageLauncher;
-    private java.util.function.Consumer<Uri> afterImage;
     private ActivityResultLauncher<String> backupLauncher;
     private ActivityResultLauncher<String[]> restoreLauncher;
 
@@ -41,11 +40,8 @@ public abstract class BaseActivity extends AppCompatActivity {
         bgLocationLauncher = registerForActivityResult(new ActivityResultContracts.RequestPermission(), r -> done());
         notificationLauncher = registerForActivityResult(new ActivityResultContracts.RequestPermission(), r -> done());
         fontLauncher = registerForActivityResult(new ActivityResultContracts.OpenMultipleDocuments(), this::installFonts);
-        imageLauncher = registerForActivityResult(new ActivityResultContracts.OpenDocument(), u -> {
-            java.util.function.Consumer<Uri> r = afterImage;
-            afterImage = null;
-            if (r != null && u != null) r.accept(u);
-        });
+        // handled here, not by a callback field: the result may reach a recreated activity
+        imageLauncher = registerForActivityResult(new ActivityResultContracts.OpenDocument(), u -> FxScreen.saveImage(this, u));
         backupLauncher = registerForActivityResult(new ActivityResultContracts.CreateDocument("application/zip"), this::saveBackup);
         restoreLauncher = registerForActivityResult(new ActivityResultContracts.OpenDocument(), this::restoreBackup);
     }
@@ -83,7 +79,7 @@ public abstract class BaseActivity extends AppCompatActivity {
             Backup.Content b;
             try {
                 b = Backup.read(this, u);
-            } catch (Exception e) {
+            } catch (Exception | OutOfMemoryError e) {
                 android.util.Log.w("YACW", "not a backup", e);
                 runOnUiThread(() -> Toast.makeText(this, R.string.backup_bad_file, Toast.LENGTH_LONG).show());
                 return;
@@ -91,20 +87,21 @@ public abstract class BaseActivity extends AppCompatActivity {
             runOnUiThread(() -> new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
                     .setTitle(R.string.backup_restore)
                     .setMessage(R.string.backup_restore_confirm)
-                    .setNegativeButton(R.string.cancel, null)
+                    .setNegativeButton(R.string.cancel, (d, w) -> b.discard())
+                    .setOnCancelListener(d -> b.discard())
                     .setPositiveButton(R.string.backup_restore_button, (d, w) -> new Thread(() -> {
                         boolean ok;
                         try {
                             Backup.apply(this, b);
                             ok = true;
-                        } catch (Exception e) {
+                        } catch (Exception | OutOfMemoryError e) {
                             android.util.Log.w("YACW", "restore failed", e);
                             ok = false;
                         }
                         final boolean done = ok;
                         runOnUiThread(() -> {
                             Toast.makeText(this, done ? R.string.backup_restored : R.string.backup_bad_file, Toast.LENGTH_SHORT).show();
-                            WidgetUpdater.updateAll(this);
+                            WidgetUpdater.updateAllAsync(this);
                             ch.gerhardt.yacw.App.applyTheme(this);
                             recreate();
                         });
@@ -162,8 +159,7 @@ public abstract class BaseActivity extends AppCompatActivity {
     }
 
     /** Lets the user choose a picture (image fill of the font effects). */
-    public void pickImage(java.util.function.Consumer<Uri> after) {
-        afterImage = after;
+    public void pickImage() {
         imageLauncher.launch(new String[]{"image/*"});
     }
 

@@ -264,13 +264,13 @@ final class FxScreen {
             case ELEMENTS: Dialogs.textColors(c); break;
             case GRADIENT_PICK: gradients(f); break;
             case PATTERN_PICK: patterns(f); break;
-            case IMAGE_PICK: f.base().pickImage(uri -> saveImage(f.base(), uri)); break;
+            case IMAGE_PICK: f.base().pickImage(); break;
             default: break;
         }
     }
 
     /** Copies the chosen picture, at most 1024 px on its longer side, to the app's files. */
-    private static void saveImage(BaseActivity a, Uri uri) {
+    static void saveImage(Context a, Uri uri) {
         if (uri == null) return;
         Context ac = a.getApplicationContext();
         BG.execute(() -> {

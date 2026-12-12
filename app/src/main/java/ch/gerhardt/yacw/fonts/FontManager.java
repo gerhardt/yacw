@@ -81,7 +81,8 @@ public final class FontManager {
             {"dancingscript", "Dancing Script (bundled)", R.font.f_dancingscript_400, R.font.f_dancingscript_700},
     };
 
-    private static final Map<String, Typeface> CACHE = new HashMap<>();
+    /** Used from the main thread and from the render threads. */
+    private static final Map<String, Typeface> CACHE = new java.util.concurrent.ConcurrentHashMap<>();
 
     private FontManager() {}
 
