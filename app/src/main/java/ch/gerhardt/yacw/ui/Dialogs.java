@@ -523,9 +523,27 @@ public final class Dialogs {
         b.show();
     }
 
+    /** A styled string resource with its "%1$s" replaced by the app's name, keeping the style (e.g. bold) on it. */
+    static CharSequence withAppName(Context c, int res) {
+        android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(c.getText(res));
+        String key = "%1$s", name = c.getString(R.string.app_name);
+        int i = b.toString().indexOf(key);
+        if (i < 0) return b;
+        int end = i + key.length();
+        Object[] spans = b.getSpans(i, end, Object.class);
+        int[][] where = new int[spans.length][];
+        for (int k = 0; k < spans.length; k++) where[k] = new int[]{b.getSpanStart(spans[k]), b.getSpanEnd(spans[k]), b.getSpanFlags(spans[k])};
+        b.replace(i, end, name);
+        for (int k = 0; k < spans.length; k++) {
+            int s0 = where[k][0], e0 = where[k][1];
+            b.setSpan(spans[k], s0 <= i ? s0 : i, e0 >= end ? e0 - key.length() + name.length() : i + name.length(), where[k][2]);
+        }
+        return b;
+    }
+
     public static void locationRationale(BaseActivity a, boolean background) {
         new MaterialAlertDialogBuilder(a).setTitle(R.string.location_rationale_title)
-                .setMessage(background ? R.string.location_bg_rationale : R.string.location_rationale)
+                .setMessage(background ? a.getText(R.string.location_bg_rationale) : withAppName(a, R.string.location_rationale))
                 .setPositiveButton(R.string.allow, (d, w) -> {
                     if (background) a.requestBackgroundLocation(null);
                     else a.requestLocation(null);
