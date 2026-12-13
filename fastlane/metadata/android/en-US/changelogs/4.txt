@@ -1,0 +1,2 @@
+• New option "Glow and fog strength": the same for thin and thick lines, so outlined and thin letters glow as strongly as bold ones
+• Choosing a ready-made look now shows all of its values in the effect settings; before, a list could show an old value (e.g. no distortion for "Neon flicker"), and choosing that value had no effect

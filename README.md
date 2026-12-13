@@ -207,7 +207,7 @@ The section shows only the switch while the effects are off. With effects off th
 | Font effects → Outline → Outline | None / Around the letters / Outline only / Several outlines (rings from the letters outwards) / Lines inward (an outline, the next line directly inside it, and so on until the letter is full) |
 | Font effects → Outline → Line thickness, Outline colors, Outline color, Length of one rainbow color, Number of outlines | Thickness 1–40; colors: one color / rainbow (changing along the outline) / rainbow in steps / like the fill |
 | Font effects → Light and depth | None / Shine (gloss and sparkles) / Emboss / 3D / 3D shadow / Soft shadow / Hard shadow; Strength, Direction, Shadow and 3D color |
-| Font effects → Glow, fog and blur | Glow strength and color, Fog strength and color, Blur, Motion blur |
+| Font effects → Glow, fog and blur | Glow strength and color, Fog strength and color, Glow and fog strength (grows with the line thickness / same for thin and thick lines), Blur, Motion blur |
 | Font effects → Distortion | None / Pixelated / Dizzy / Melting / Brush / Flicker (whole letters dim like a broken neon sign, changes every minute) / Glitch; Strength |
 
 Effects never change the size or position of the text. Glow, fog, blur and the cut-out plate may spread over the rest of the widget. Where they would reach its border they fade out softly just before it, so no hard edge appears (Android 12 or newer); the letters themselves never fade. Whatever is clearly visible above or below the letters (the plate, outlines, shadows, strong glow) is measured in the finished picture and keeps its room, so the next line moves down by that much and nothing collides; only faint parts such as the outer glow or fog may overlap it.

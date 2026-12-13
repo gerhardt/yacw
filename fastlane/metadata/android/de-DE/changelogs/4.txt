@@ -1,0 +1,2 @@
+• Neue Option „Stärke von Leuchten und Nebel“: gleich für dünne und dicke Linien, so leuchten umrandete und dünne Buchstaben so stark wie fette
+• Nach Wahl eines fertigen Looks zeigen die Effekt-Einstellungen alle seine Werte; vorher konnte eine Liste einen alten Wert zeigen (z. B. keine Verzerrung bei „Neon flackernd“), und dieser Wert ließ sich nicht wählen

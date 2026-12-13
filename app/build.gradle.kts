@@ -10,8 +10,8 @@ android {
         applicationId = "ch.gerhardt.yacw"
         minSdk = 26
         targetSdk = 37
-        versionCode = 3
-        versionName = "1.1.2"
+        versionCode = 4
+        versionName = "1.1.3"
     }
 
     // Release signing only where the credentials exist (~/.gradle/gradle.properties: YACW_STORE_FILE,
