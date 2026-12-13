@@ -1,0 +1,1 @@
+• Behoben: Die Standortabfrage zeigte „%1$s“ statt des App-Namens

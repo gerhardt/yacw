@@ -1,0 +1,1 @@
+• Fix: the location request showed "%1$s" instead of the app name
