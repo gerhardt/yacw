@@ -76,13 +76,53 @@ public final class WidgetUpdater {
 
     // ------------------------------------------------------------------ update
     public static void updateAll(Context c) {
+        // never on the main thread: font effects can take seconds to draw
+        if (onMain()) {
+            updateAllAsync(c);
+            return;
+        }
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         for (WidgetType t : WidgetType.values()) for (int id : ids(c, t)) update(c, m, t, id);
         TickScheduler.ensure(c);
     }
 
-    private static final java.util.concurrent.ExecutorService BG = java.util.concurrent.Executors.newSingleThreadExecutor();
+    /** The one thread that builds widgets, in order of the requests. */
+    private static final java.util.concurrent.ExecutorService BG = java.util.concurrent.Executors.newSingleThreadExecutor(
+            r -> new Thread(r, "yacw-widgets"));
     private static final java.util.concurrent.atomic.AtomicBoolean PENDING = new java.util.concurrent.atomic.AtomicBoolean();
+    private static final java.util.concurrent.atomic.AtomicBoolean TICK_PENDING = new java.util.concurrent.atomic.AtomicBoolean();
+    private static final java.util.Set<Integer> ID_PENDING = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    /** A receiver waiting for its widget work is released after this at the latest (Android allows about 10 s). */
+    private static final long BUDGET_MS = 8_000L;
+    private static final android.os.Handler MAIN = new android.os.Handler(android.os.Looper.getMainLooper());
+
+    private static boolean onMain() {
+        return android.os.Looper.myLooper() == android.os.Looper.getMainLooper();
+    }
+
+    /**
+     * Runs {@code work} on the widget thread, after the requests before it. The receiver stays alive until the work
+     * is done, at most {@link #BUDGET_MS}, so its process is not stopped half-way.
+     */
+    public static void inBackground(android.content.BroadcastReceiver r, Context c, java.util.function.Consumer<Context> work) {
+        Context ac = c.getApplicationContext();
+        android.content.BroadcastReceiver.PendingResult pr = r.goAsync();
+        java.util.concurrent.atomic.AtomicBoolean done = new java.util.concurrent.atomic.AtomicBoolean();
+        Runnable finish = () -> {
+            if (done.compareAndSet(false, true)) pr.finish();
+        };
+        MAIN.postDelayed(finish, BUDGET_MS);
+        BG.execute(() -> {
+            try {
+                work.accept(ac);
+            } catch (RuntimeException e) {
+                android.util.Log.w("YACW", "widget work failed", e);
+            } finally {
+                MAIN.removeCallbacks(finish);
+                finish.run();
+            }
+        });
+    }
 
     /**
      * {@link #updateAll} on a background thread (font effects can take a moment to draw), for changes in the
@@ -99,11 +139,27 @@ public final class WidgetUpdater {
 
     /** Only widgets whose content changes every minute (bitmap time/texts). */
     public static void updateTicking(Context c) {
+        if (onMain()) {
+            Context ac = c.getApplicationContext();
+            if (TICK_PENDING.compareAndSet(false, true)) BG.execute(() -> {
+                TICK_PENDING.set(false);
+                updateTicking(ac);
+            });
+            return;
+        }
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         for (WidgetType t : CLOCKS) for (int id : ids(c, t)) update(c, m, t, id);
     }
 
     public static void update(Context c, AppWidgetManager m, WidgetType t, int id) {
+        if (onMain()) {
+            Context ac = c.getApplicationContext();
+            if (ID_PENDING.add(id)) BG.execute(() -> {
+                ID_PENDING.remove(id);
+                update(ac, m, t, id);
+            });
+            return;
+        }
         try {
             m.updateAppWidget(id, t == WidgetType.FORECAST ? forecast(c, id, false) : clock(c, t, id, false));
         } catch (Exception e) {

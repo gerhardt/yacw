@@ -15,6 +15,7 @@
         <item>OpenWeatherMap (API-nøgle)</item>
         <item>Tomorrow.io (API-nøgle)</item>
         <item>Weather.com (API-nøgle)</item>
+        <item>Breezy Weather-appen (offline, uden placering)</item>
     </string-array>
     <string-array name="weatherUpdateIntervals">
         <item>Manuelt</item><item>Hvert 30. minut</item><item>Hver time</item><item>Hver 2. time</item><item>Hver 4. time</item><item>Hver 6. time</item><item>Hver 12. time</item>

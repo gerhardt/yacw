@@ -9,6 +9,7 @@ A privacy-friendly digital clock and weather widget for Android.
 * **Back up and restore** all settings, your fonts and the effect image in one file.
 * **12 languages:** English, German, French, Italian, Spanish, Portuguese, Dutch, Polish, Swedish, Danish and Czech.
 * **Several weather sources**, three of them keyless: Open-Meteo, MeteoSwiss ICON-CH (through Open-Meteo) and MET Norway. OpenWeatherMap, Tomorrow.io and Weather.com work with your own API key.
+* **Weather without internet or location:** with the [Breezy Weather](https://github.com/breezy-weather/breezy-weather) app as the source, YACW receives the forecast from that app on the phone and makes no network request and no location query of its own.
 * **Licensed under the GNU GPL v3.**
 
 <p>
@@ -218,9 +219,9 @@ Effects never change the size or position of the text. Glow, fog, blur and the c
 |---|---|
 | Weather → Show weather information | on / off |
 | Weather → Forecast widget settings | Text and backplate colors (clock widget colours / app theme), Show backplate, Text transparency, Weather icons, Show "Feels like", Show wind info, Show humidity level, Show atmospheric pressure, Show air quality index. *Tap actions*: Top area tap action, Bottom area tap action |
-| Weather → Weather source | Open-Meteo, MeteoSwiss ICON-CH, MET Norway, OpenWeatherMap, Tomorrow.io, Weather.com. Key-based sources ask for the API key |
+| Weather → Weather source | Open-Meteo, MeteoSwiss ICON-CH, MET Norway, OpenWeatherMap, Tomorrow.io, Weather.com, Breezy Weather app (offline). Key-based sources ask for the API key; choosing Breezy Weather explains how to switch it on there |
 | Weather → Update interval | Manual / 30 min / 1 h / 2 h / 4 h / 6 h / 12 h |
-| Weather → Location | Select city (search) / Automatic (geolocation) |
+| Weather → Location | Select city (search) / Automatic (geolocation). Not needed (greyed out) with the Breezy Weather app as the source |
 | Weather → Units | Temperature °F/°C, wind mph / km/h / m/s / kn, pressure inHg / mmHg / mbar / hPa, precipitation in / mm |
 | Weather → Weather icons | Monochromatic / Color / **Emoji (Unicode symbols)** |
 | Weather → Show air quality index | US AQI in the forecast window |
@@ -270,8 +271,9 @@ All screenshots are in [`docs/screenshots/`](docs/screenshots).
 | **OpenWeatherMap** | your key | https://home.openweathermap.org/api_keys – uses the free 2.5 `weather` + `forecast` endpoints (3-hourly steps) |
 | **Tomorrow.io** | your key | https://app.tomorrow.io/development/keys |
 | **Weather.com** | your key | The Weather Company API v3 key (e.g. the free key you get as a Weather Underground PWS owner) |
+| **Breezy Weather app** | – | Offline: the [Breezy Weather](https://github.com/breezy-weather/breezy-weather) app sends its current weather, hourly and daily forecast to YACW (in Breezy Weather: Settings → External modules → “Send Gadgetbridge data” → YACW Clock). YACW then uses no network and no location for the weather; the place and the update times are Breezy Weather's. Weather alerts and the air quality index are not available with this source |
 
-Severe-weather alerts come from the **US National Weather Service** (USA) and **MeteoAlarm** (Europe).
+Severe-weather alerts come from the **US National Weather Service** (USA) and **MeteoAlarm** (Europe); not with the Breezy Weather app as the source.
 
 ---
 
@@ -281,14 +283,14 @@ The app contains **no** advertising, analytics, crash-reporting or tracking code
 
 | Permission | Why |
 |---|---|
-| `INTERNET`, `ACCESS_NETWORK_STATE` | Download weather (only when weather is enabled) |
+| `INTERNET`, `ACCESS_NETWORK_STATE` | Download weather (only when weather is enabled; never with the Breezy Weather app as the source) |
 | `ACCESS_COARSE/FINE_LOCATION`, `ACCESS_BACKGROUND_LOCATION` | Only for *Location → Automatic*; coordinates are rounded to 0.01° (~1 km) before they leave the phone |
 | `SCHEDULE_EXACT_ALARM` | Minute updates for bitmap-drawn (non-SYSTEM) fonts |
 | `POST_NOTIFICATIONS` | Weather / alert notifications and the optional sync services |
 | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE` | Optional *Time sync* / *Battery level sync* services |
 | `RECEIVE_BOOT_COMPLETED` | Reschedule updates after a reboot |
 
-Network requests go only to:
+With the Breezy Weather app as the weather source the app makes no network requests at all. Otherwise network requests go only to:
 
 * the selected weather source;
 * `geocoding-api.open-meteo.com` and `air-quality-api.open-meteo.com`;

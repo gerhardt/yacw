@@ -48,9 +48,12 @@ public final class TextFx {
     /**
      * Draws the runs with the effects onto {@code out}. {@code toPx} maps run coordinates to pixels of out,
      * {@code em} is the text size in pixels. The transparency of the first run's colour applies to the whole result.
+     * Returns the first and last row of out that the solid parts cover (letters, outlines, plate, shadows and depth,
+     * at least half opaque; not glow, fog and blur, which may overlap the next line), or null.
      */
-    public static void draw(Bitmap out, Matrix toPx, List<Run> runs, float em, FxParams p, boolean textShadow, long minute) {
-        if (runs.isEmpty()) return;
+    public static int[] draw(Bitmap out, Matrix toPx, List<Run> runs, float em, FxParams p, boolean textShadow, long minute,
+                             Bitmap[] solidMask) {
+        if (runs.isEmpty()) return null;
         final int W = out.getWidth(), H = out.getHeight(), N = W * H;
         em = Math.max(4f, em);
 
@@ -86,7 +89,7 @@ public final class TextFx {
                 x += wd[i];
             }
         }
-        if (boxes.isEmpty()) return;
+        if (boxes.isEmpty()) return null;
         RectF[] bx = boxes.toArray(new RectF[0]);
 
         // ---- 2. shape changes
@@ -113,7 +116,7 @@ public final class TextFx {
                 if (y > maxY) maxY = y;
             }
         }
-        if (maxX < 0) return;
+        if (maxX < 0) return null;
         RectF bbox = new RectF(minX, minY, maxX + 1, maxY + 1);
 
         // ---- 3. distance map (outlines, contour lines, spiral, bevels)
@@ -229,6 +232,9 @@ public final class TextFx {
         }
         float d = p.depthEm() * em;
         float[] v = p.dir();
+        // shadows and depth go to a layer of their own: they count as solid, the fog below them does not
+        Bitmap under = Bitmap.createBitmap(W, H, Bitmap.Config.ARGB_8888);
+        Canvas uc = new Canvas(under);
         switch (p.depth) {
             case FxParams.DEPTH_3D: {
                 int n = Math.max(1, Math.min(90, Math.round(d)));
@@ -239,7 +245,7 @@ public final class TextFx {
                             : FxPalette.mix(p.depthColor, 0xFF000000, 0.4f * (2 * t - 1));
                     mp.setColor(c | 0xFF000000);
                     mp.setAlpha(Color.alpha(p.depthColor));
-                    rc.drawBitmap(mask, v[0] * k * step, v[1] * k * step, mp);
+                    uc.drawBitmap(mask, v[0] * k * step, v[1] * k * step, mp);
                 }
                 break;
             }
@@ -249,7 +255,7 @@ public final class TextFx {
                 for (int k = n; k >= 1; k--) {
                     mp.setColor(p.depthColor | 0xFF000000);
                     mp.setAlpha(Math.round(Color.alpha(p.depthColor) * 0.55f * (1f - (k - 1) / (float) n)));
-                    rc.drawBitmap(mask, v[0] * k * step, v[1] * k * step, mp);
+                    uc.drawBitmap(mask, v[0] * k * step, v[1] * k * step, mp);
                 }
                 break;
             }
@@ -260,13 +266,13 @@ public final class TextFx {
                 Bitmap sh = shape.extractAlpha(bp, off);
                 mp.setColor(p.depthColor | 0xFF000000);
                 mp.setAlpha(Math.round(Color.alpha(p.depthColor) * 0.8f));
-                rc.drawBitmap(sh, off[0] + v[0] * d, off[1] + v[1] * d, mp);
+                uc.drawBitmap(sh, off[0] + v[0] * d, off[1] + v[1] * d, mp);
                 break;
             }
             case FxParams.DEPTH_HARD:
                 mp.setColor(p.depthColor | 0xFF000000);
                 mp.setAlpha(Color.alpha(p.depthColor));
-                rc.drawBitmap(mask, v[0] * d, v[1] * d, mp);
+                uc.drawBitmap(mask, v[0] * d, v[1] * d, mp);
                 break;
             default:
                 if (textShadow && p.glow == 0 && !p.cutout) {
@@ -276,8 +282,20 @@ public final class TextFx {
                     Bitmap sh = shape.extractAlpha(bp, off);
                     mp.setColor(0xFF000000);
                     mp.setAlpha(0xB0);
-                    rc.drawBitmap(sh, off[0], off[1] + Math.max(1f, em / 60f), mp);
+                    uc.drawBitmap(sh, off[0], off[1] + Math.max(1f, em / 60f), mp);
                 }
+        }
+        rc.drawBitmap(under, 0, 0, null);
+        int[] solid = union(solidRows(under, alpha), solidRows(body, alpha));
+        if (solidMask != null) {
+            // what must never fade at the widget border: letters, outline, shadows, depth (not glow, fog, blur)
+            Bitmap m = Bitmap.createBitmap(W, H, Bitmap.Config.ALPHA_8);
+            Canvas mc = new Canvas(m);
+            Paint mp2 = new Paint();
+            mp2.setAlpha(alpha);
+            mc.drawBitmap(under, 0, 0, mp2);
+            mc.drawBitmap(body, 0, 0, mp2);
+            solidMask[0] = m;
         }
         if (p.glow > 0) {
             int[] off = new int[2];
@@ -302,6 +320,45 @@ public final class TextFx {
         Paint op = new Paint(Paint.FILTER_BITMAP_FLAG);
         op.setAlpha(alpha);
         new Canvas(out).drawBitmap(res, 0, 0, op);
+        return solid;
+    }
+
+    /**
+     * First and last row, then first and last column, with a pixel at least half opaque once the whole result is
+     * drawn at {@code alpha}, or null.
+     */
+    private static int[] solidRows(Bitmap b, int alpha) {
+        if (alpha < 128) return null;
+        return solidBounds(b, (128 * 255 + alpha - 1) / alpha);
+    }
+
+    /** First and last row, then first and last column, with a pixel of at least alpha {@code min}, or null. */
+    public static int[] solidBounds(Bitmap b, int min) {
+        int w = b.getWidth(), h = b.getHeight();
+        int[] row = new int[w];
+        int top = -1, bottom = -1, left = w, right = -1;
+        for (int y = 0; y < h; y++) {
+            b.getPixels(row, 0, w, 0, y, w, 1);
+            int x0 = -1, x1 = -1;
+            for (int x = 0; x < w; x++) {
+                if ((row[x] >>> 24) >= min) {
+                    if (x0 < 0) x0 = x;
+                    x1 = x;
+                }
+            }
+            if (x0 < 0) continue;
+            if (top < 0) top = y;
+            bottom = y;
+            left = Math.min(left, x0);
+            right = Math.max(right, x1);
+        }
+        return top < 0 ? null : new int[]{top, bottom, left, right};
+    }
+
+    private static int[] union(int[] a, int[] b) {
+        if (a == null) return b;
+        if (b == null) return a;
+        return new int[]{Math.min(a[0], b[0]), Math.max(a[1], b[1]), Math.min(a[2], b[2]), Math.max(a[3], b[3])};
     }
 
     // ------------------------------------------------------------------ fill

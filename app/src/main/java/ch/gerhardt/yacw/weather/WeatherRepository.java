@@ -66,6 +66,29 @@ public final class WeatherRepository {
         }
     }
 
+    private static final String BREEZY_FILE = "breezy_data.json";
+
+    /** Keeps the record Breezy Weather sent (also while another source is chosen, for a later switch). */
+    public static void storeBreezy(Context c, String json) {
+        try (FileOutputStream out = c.openFileOutput(BREEZY_FILE, Context.MODE_PRIVATE)) {
+            out.write(json.getBytes(StandardCharsets.UTF_8));
+        } catch (Exception ignored) {
+        }
+    }
+
+    private static String loadBreezy(Context c) {
+        File f = new File(c.getFilesDir(), BREEZY_FILE);
+        if (!f.exists()) return null;
+        try (FileInputStream in = new FileInputStream(f)) {
+            byte[] b = new byte[(int) f.length()];
+            int off = 0, r;
+            while (off < b.length && (r = in.read(b, off, b.length - off)) > 0) off += r;
+            return new String(b, StandardCharsets.UTF_8);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
     public static void clearAll(Context c) {
         File[] fs = c.getFilesDir().listFiles();
         if (fs != null) for (File f : fs) if (f.getName().startsWith("weather_")) f.delete();
@@ -78,6 +101,17 @@ public final class WeatherRepository {
             boolean ok = true;
             String error = "";
             try {
+                if (Breezy.selected(c)) {
+                    // sent by the Breezy Weather app: read again, so past hours and days drop out
+                    String raw = loadBreezy(c);
+                    if (raw == null) throw new Exception(c.getString(ch.gerhardt.yacw.R.string.breezy_waiting));
+                    save(c, "primary", Breezy.parse(raw, System.currentTimeMillis()));
+                    Prefs.get(c).edit().putString(LAST_ERROR, "").apply();
+                    WidgetUpdater.updateAll(c);
+                    WeatherData w = load(c, "primary");
+                    if (w != null) WeatherNotifier.show(c, w);
+                    return true;
+                }
                 Weather.Loc loc = resolvePrimary(c);
                 if (loc == null) throw new Exception(c.getString(ch.gerhardt.yacw.R.string.weather_no_location));
                 WeatherData old = load(c, "primary");

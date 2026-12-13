@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="breezy_title">Väder från Breezy Weather</string>
+    <string name="breezy_setup">YACW får vädret från appen Breezy Weather. YACW behöver då varken internetåtkomst eller plats för vädret.\n\nÖppna i Breezy Weather Inställningar → Externa moduler → ”Skicka Gadgetbridge-data” och slå på YACW Clock. Widgetarna uppdateras när Breezy Weather har nya data.\n\nVädervarningar och luftkvalitetsindexet från de andra källorna är inte tillgängliga på det här sättet.</string>
+    <string name="breezy_missing">Breezy Weather är inte installerad. Installera den (till exempel från F-Droid) och slå sedan på YACW Clock i dess inställningar under Externa moduler → ”Skicka Gadgetbridge-data”.</string>
+    <string name="breezy_open">Öppna Breezy Weather</string>
+    <string name="breezy_waiting">Ännu inga data från Breezy Weather</string>
+    <string name="breezy_location_not_needed">Behövs inte med Breezy Weather</string>
+</resources>

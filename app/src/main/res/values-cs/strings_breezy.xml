@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="breezy_title">Počasí z Breezy Weather</string>
+    <string name="breezy_setup">YACW dostává počasí z aplikace Breezy Weather. YACW pak pro počasí nepotřebuje přístup k internetu ani polohu.\n\nV Breezy Weather otevřete Nastavení → Externí moduly → „Odesílat data Gadgetbridge“ a zapněte YACW Clock. Widgety se aktualizují, jakmile má Breezy Weather nová data.\n\nVarování před počasím a index kvality ovzduší ostatních zdrojů nejsou takto k dispozici.</string>
+    <string name="breezy_missing">Breezy Weather není nainstalováno. Nainstalujte ho (například z F-Droid) a pak v jeho nastavení v části Externí moduly → „Odesílat data Gadgetbridge“ zapněte YACW Clock.</string>
+    <string name="breezy_open">Otevřít Breezy Weather</string>
+    <string name="breezy_waiting">Zatím žádná data z Breezy Weather</string>
+    <string name="breezy_location_not_needed">S Breezy Weather není potřeba</string>
+</resources>

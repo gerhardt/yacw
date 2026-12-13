@@ -76,6 +76,12 @@ public final class ClockRenderer {
             List<Piece> runs = new ArrayList<>();
             runs.add(new Piece(hours, ph, w / 2, base1, s.fxHours));
             runs.add(new Piece(minutes, pm, w / 2, base1 + lineH, s.fxMinutes));
+            if (centered(s)) {
+                // each line centered by what is drawn, not by the advance (a font's "1" often leans to one side)
+                List<Piece> c2 = new ArrayList<>();
+                for (Piece r : runs) c2.add(centerInk(java.util.Collections.singletonList(r), w).get(0));
+                runs = c2;
+            }
             return render(s, w, h, runs, size);
         }
 
@@ -126,7 +132,38 @@ public final class ClockRenderer {
         runs.add(new Piece(minutes, pm, x, mBase, s.fxMinutes));
         x += wM;
         if (!ampm.isEmpty()) runs.add(new Piece(" " + ampm, pa, x, base, s.fxAmPm));
+        // centered by what is drawn, not by the advance widths: a font's "1" often leaves its room on one side
+        if (centered(s)) runs = centerInk(runs, w);
         return render(s, w, h, runs, size);
+    }
+
+    private static boolean centered(WidgetStyle s) {
+        return (s.hGravity & android.view.Gravity.HORIZONTAL_GRAVITY_MASK) == android.view.Gravity.CENTER_HORIZONTAL;
+    }
+
+    /** The runs moved sideways so that their ink is centered in {@code w}; the box itself keeps its width. */
+    private static List<Piece> centerInk(List<Piece> runs, float w) {
+        float l = Float.MAX_VALUE, r = -Float.MAX_VALUE;
+        Rect b = new Rect();
+        for (Piece p : runs) {
+            if (p.text.trim().isEmpty()) continue;
+            p.paint.getTextBounds(p.text, 0, p.text.length(), b);
+            if (b.isEmpty()) continue;
+            float x0 = p.x;
+            Paint.Align a = p.paint.getTextAlign();
+            if (a != Paint.Align.LEFT) {
+                float adv = p.paint.measureText(p.text);
+                x0 -= a == Paint.Align.CENTER ? adv / 2 : adv;
+            }
+            l = Math.min(l, x0 + b.left);
+            r = Math.max(r, x0 + b.right);
+        }
+        if (l > r) return runs;
+        float dx = w / 2 - (l + r) / 2;
+        if (Math.abs(dx) < 0.5f) return runs;
+        List<Piece> out = new ArrayList<>(runs.size());
+        for (Piece p : runs) out.add(new Piece(p.text, p.paint, p.x + dx, p.y, p.fx));
+        return out;
     }
 
     /**
@@ -159,8 +196,25 @@ public final class ClockRenderer {
         float h = Math.max(1, r.bottom) - fm.ascent + 2 * pad;
         List<Piece> runs = new ArrayList<>();
         runs.add(new Piece(text, p, pad, pad - fm.ascent, fx != null));
-        return render(fx, false, w, h, runs, p.getTextSize());
+        Bitmap b = render(fx, false, w, h, runs, p.getTextSize());
+        // a window of fixed size around the text: the picture is scaled to fit its view, so the room of a strong glow
+        // or fog would make the letters smaller. What reaches beyond the window fades out before its edges.
+        float em = p.getTextSize();
+        Info in = INFO.get(b);
+        float k = in != null ? in.em / em : b.getWidth() / w;
+        RectF box = in != null ? in.box : new RectF(0, 0, b.getWidth(), b.getHeight());
+        RectF win = new RectF(box.left - SAMPLE_MX * em * k, box.top - SAMPLE_MY * em * k,
+                box.right + SAMPLE_MX * em * k, box.bottom + SAMPLE_MY * em * k);
+        Bitmap src = in != null ? fadeTo(b, win) : b;
+        Bitmap out = Bitmap.createBitmap(Math.max(1, Math.round(win.width())), Math.max(1, Math.round(win.height())), Bitmap.Config.ARGB_8888);
+        // same density first: a canvas scales a bitmap of another density while drawing it
+        out.setDensity(src.getDensity());
+        new Canvas(out).drawBitmap(src, -win.left, -win.top, null);
+        return out;
     }
+
+    /** Room around the text of a sample, in em: sideways, above and below. */
+    private static final float SAMPLE_MX = 0.6f, SAMPLE_MY = 0.32f;
 
     /** One piece of text at its baseline; {@code fx}: drawn with the font effects. */
     private static final class Piece {
@@ -193,11 +247,14 @@ public final class ClockRenderer {
         /** The text's own box and the font size, in bitmap px. */
         final RectF box;
         final float em;
+        /** Alpha of what must not fade (letters, outline, shadows, depth), same size as the bitmap; or null. */
+        final Bitmap solid;
 
-        Info(RectF overflow, RectF box, float em) {
+        Info(RectF overflow, RectF box, float em, Bitmap solid) {
             this.overflow = overflow;
             this.box = box;
             this.em = em;
+            this.solid = solid;
         }
     }
 
@@ -215,6 +272,10 @@ public final class ClockRenderer {
 
     /** Width of the fade towards the widget border, in em. */
     private static final float FADE_EM = 0.7f;
+    /** How far a fade at the widget border may reach into the text's own box, in em. */
+    private static final float FADE_IN_EM = 0.15f;
+    /** How much further glow and fog may reach on the side opposite a cut, in em. */
+    private static final float SPREAD_EM = 0.4f;
     /** Alpha (of 255) at the border from which on a fade is drawn. */
     private static final int FADE_MIN_ALPHA = 3;
 
@@ -237,9 +298,37 @@ public final class ClockRenderer {
                 cut(b, true, (int) Math.ceil(r) - 1, t, bo) ? bx : 0,
                 cut(b, false, (int) Math.ceil(bo) - 1, l, r) ? by : 0};
         if (w[0] < 1 && w[1] < 1 && w[2] < 1 && w[3] < 1) return b;
+        // glow and fog stay about centered on the text: where one side is cut at the border, the opposite side reaches
+        // only a little further. Each fade uses the room beside the text and reaches only a little into it, so the
+        // effects keep their strength around the letters.
+        RectF tb = in.box;
+        float reach = SPREAD_EM * in.em, into = FADE_IN_EM * in.em, longest = FADE_EM * in.em;
+        if (w[0] >= 1 || w[2] >= 1) {
+            float dl = Math.max(0f, tb.left - l), dr = Math.max(0f, r - tb.right);
+            float cut = Math.min(w[0] >= 1 ? dl : Float.MAX_VALUE, w[2] >= 1 ? dr : Float.MAX_VALUE);
+            float el = Math.min(dl, cut + reach), er = Math.min(dr, cut + reach);
+            w[0] = w[0] >= 1 || el < dl - 0.5f ? Math.min(longest, el + into) : 0f;
+            w[2] = w[2] >= 1 || er < dr - 0.5f ? Math.min(longest, er + into) : 0f;
+            l = Math.max(l, tb.left - el);
+            r = Math.min(r, tb.right + er);
+        }
+        if (w[1] >= 1 || w[3] >= 1) {
+            float dt = Math.max(0f, tb.top - t), db = Math.max(0f, bo - tb.bottom);
+            float cut = Math.min(w[1] >= 1 ? dt : Float.MAX_VALUE, w[3] >= 1 ? db : Float.MAX_VALUE);
+            float et = Math.min(dt, cut + reach), eb = Math.min(db, cut + reach);
+            w[1] = w[1] >= 1 || et < dt - 0.5f ? Math.min(longest, et + into) : 0f;
+            w[3] = w[3] >= 1 || eb < db - 0.5f ? Math.min(longest, eb + into) : 0f;
+            t = Math.max(t, tb.top - et);
+            bo = Math.min(bo, tb.bottom + eb);
+        }
         int[] px = new int[bw * bh];
         b.getPixels(px, 0, bw, 0, 0, bw, bh);
         RectF box = in.box;
+        int[] keep = null;
+        if (in.solid != null && in.solid.getWidth() == bw && in.solid.getHeight() == bh) {
+            keep = new int[bw * bh];
+            in.solid.getPixels(keep, 0, bw, 0, 0, bw, bh);
+        }
         for (int y = 0; y < bh; y++) {
             float fy = 1f;
             if (w[1] >= 1) fy *= ramp((y + 0.5f - t) / w[1]);
@@ -253,9 +342,18 @@ public final class ClockRenderer {
                 if (f >= 1f) continue;
                 int c = px[o + x], a = c >>> 24;
                 if (a == 0) continue;
-                // the letters themselves (nearly opaque, inside the text's box) keep their alpha
-                if (rowInBox && x >= box.left && x < box.right) f += (1f - f) * ramp((a - 150) / 90f);
-                px[o + x] = (Math.round(a * f) << 24) | (c & 0xFFFFFF);
+                int na;
+                if (keep != null) {
+                    // the letters, outline, shadows and depth keep their alpha; glow and fog around them fade
+                    na = Math.round(a * f);
+                    int k = keep[o + x] >>> 24;
+                    if (k > na) na = Math.min(a, k);
+                } else {
+                    // without a mask: what is nearly opaque inside the text's box counts as the letters
+                    if (rowInBox && x >= box.left && x < box.right) f += (1f - f) * ramp((a - 150) / 90f);
+                    na = Math.round(a * f);
+                }
+                px[o + x] = (na << 24) | (c & 0xFFFFFF);
             }
         }
         Bitmap out = Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888);
@@ -322,8 +420,6 @@ public final class ClockRenderer {
         float W = w + ml + mr, H = h + mt + mb;
         Bitmap b = create(W, H);
         float scale = b.getWidth() / W;
-        // a bitmap reduced to the size limit is shown at full size all the same: the text keeps its size
-        if (scale < 0.999f) b.setDensity(Math.max(1, Math.round(b.getDensity() * scale)));
 
         Canvas cv = new Canvas(b);
         cv.scale(scale, scale);
@@ -336,48 +432,40 @@ public final class ClockRenderer {
         Matrix toPx = new Matrix();
         toPx.setTranslate(ml, mt);
         toPx.postScale(scale, scale);
+        int[] rows;
+        Bitmap[] solid = new Bitmap[1];
         try {
-            TextFx.draw(b, toPx, fxRuns, em * scale, fx, shadow, minute);
+            rows = TextFx.draw(b, toPx, fxRuns, em * scale, fx, shadow, minute, solid);
         } catch (OutOfMemoryError e) {
             // a huge widget with heavy effects: plain text rather than nothing
             Canvas plain = new Canvas(b);
             plain.concat(toPx);
             for (TextFx.Run r : fxRuns) plain.drawText(r.text, r.x, r.y, r.paint);
+            rows = TextFx.solidBounds(b, 128);
+            solid[0] = null;
         }
-        // what is clearly visible above and below the text (plate, outline, shadows, strong glow) keeps its room in
-        // the layout, so the next line moves away; only faint parts (outer glow, fog) may overlap it
-        int[] rows = solidRows(b);
-        float top = mt, bottom = mb;
+        // what is clearly visible outside the text's box (plate, outline, shadows, depth) keeps its room in the
+        // layout, so the next line moves away and the widget border does not cut it; glow, fog and blur may overlap
+        // and never make the text smaller
+        float top = mt, bottom = mb, left = ml, right = mr;
         if (rows != null) {
             float gap = 0.04f * em;
             float solidTop = Math.max(0f, mt - rows[0] / scale), solidBottom = Math.max(0f, (rows[1] + 1) / scale - (mt + h));
             if (solidTop > 0.5f) top = Math.max(0f, mt - Math.min(mt, solidTop + gap));
             if (solidBottom > 0.5f) bottom = Math.max(0f, mb - Math.min(mb, solidBottom + gap));
+            float solidLeft = Math.max(0f, ml - rows[2] / scale), solidRight = Math.max(0f, (rows[3] + 1) / scale - (ml + w));
+            if (solidLeft > 0.5f) left = Math.max(0f, ml - Math.min(ml, solidLeft + gap));
+            if (solidRight > 0.5f) right = Math.max(0f, mr - Math.min(mr, solidRight + gap));
         }
-        INFO.put(b, new Info(new RectF(ml, top, mr, bottom),
-                new RectF(ml * scale, mt * scale, (ml + w) * scale, (mt + h) * scale), em * scale));
+        // a bitmap reduced to the size limit is shown at full size all the same: the text keeps its size. Only now,
+        // once all is drawn: a canvas scales every bitmap drawn into it by the density ratio
+        if (scale < 0.999f) b.setDensity(Math.max(1, Math.round(b.getDensity() * scale)));
+        INFO.put(b, new Info(new RectF(left, top, right, bottom),
+                new RectF(ml * scale, mt * scale, (ml + w) * scale, (mt + h) * scale), em * scale, solid[0]));
         synchronized (CACHE) {
             CACHE.put(key, b);
         }
         return b;
-    }
-
-    /** First and last row of the bitmap with a pixel at least half opaque, or null. */
-    private static int[] solidRows(Bitmap b) {
-        int w = b.getWidth(), h = b.getHeight();
-        int[] row = new int[w];
-        int first = -1, last = -1;
-        for (int y = 0; y < h; y++) {
-            b.getPixels(row, 0, w, 0, y, w, 1);
-            for (int x = 0; x < w; x++) {
-                if ((row[x] >>> 24) >= 128) {
-                    if (first < 0) first = y;
-                    last = y;
-                    break;
-                }
-            }
-        }
-        return first < 0 ? null : new int[]{first, last};
     }
 
     private static Bitmap create(float w, float h) {

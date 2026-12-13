@@ -15,6 +15,11 @@ import ch.gerhardt.yacw.widget.WidgetUpdater;
 public class WeatherJobService extends JobService {
     private static final int JOB_PERIODIC = 1001, JOB_NOW = 1002;
 
+    @SuppressWarnings("deprecation")
+    private static boolean needsNetwork(JobInfo j) {
+        return android.os.Build.VERSION.SDK_INT >= 28 ? j.getRequiredNetwork() != null : j.getNetworkType() != JobInfo.NETWORK_TYPE_NONE;
+    }
+
     public static void schedule(Context c) {
         JobScheduler js = c.getSystemService(JobScheduler.class);
         int h = Prefs.intStr(c, Prefs.WEATHER_INTERVAL, 2);
@@ -23,12 +28,14 @@ public class WeatherJobService extends JobService {
             return;
         }
         long period = h == 0 ? 30 * 60_000L : h * 3600_000L;
+        // Breezy Weather sends its data itself: the job then only drops past hours, without the network
+        int net = Breezy.selected(c) ? JobInfo.NETWORK_TYPE_NONE : JobInfo.NETWORK_TYPE_ANY;
         JobInfo existing = js.getPendingJob(JOB_PERIODIC);
-        if (existing != null && existing.getIntervalMillis() == period) return;
+        if (existing != null && existing.getIntervalMillis() == period && needsNetwork(existing) == (net != JobInfo.NETWORK_TYPE_NONE)) return;
         try {
             js.schedule(new JobInfo.Builder(JOB_PERIODIC, new ComponentName(c, WeatherJobService.class))
                 .setPeriodic(period, Math.min(period / 2, 15 * 60_000L))
-                .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                .setRequiredNetworkType(net)
                 .setPersisted(true)
                 .build());
         } catch (RuntimeException e) {
@@ -42,7 +49,7 @@ public class WeatherJobService extends JobService {
         b.putBoolean("force", force);
         try {
             c.getSystemService(JobScheduler.class).schedule(new JobInfo.Builder(JOB_NOW, new ComponentName(c, WeatherJobService.class))
-                    .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                    .setRequiredNetworkType(Breezy.selected(c) ? JobInfo.NETWORK_TYPE_NONE : JobInfo.NETWORK_TYPE_ANY)
                     .setExtras(b)
                     .build());
         } catch (RuntimeException e) {

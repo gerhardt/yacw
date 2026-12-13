@@ -167,7 +167,10 @@ public class MainActivity extends BaseActivity implements SharedPreferences.OnSh
                 || (key.equals(Prefs.SHOW_WEATHER) && sp.getBoolean(key, true))) {
             WeatherJobService.refreshNow(this, true);
         }
-        if (key.equals(Prefs.WEATHER_INTERVAL) || key.equals(Prefs.SHOW_WEATHER)) WeatherJobService.schedule(this);
+        if (key.equals(Prefs.WEATHER_INTERVAL) || key.equals(Prefs.SHOW_WEATHER) || key.equals(Prefs.WEATHER_SOURCE)) {
+            WeatherJobService.schedule(this);
+        }
+        if (key.equals(Prefs.WEATHER_SOURCE)) refreshWarning();
         if (key.startsWith("weatherNotification") || key.equals(Prefs.WN_ENABLED)) {
             new Thread(() -> {
                 ch.gerhardt.yacw.weather.WeatherData w = ch.gerhardt.yacw.weather.WeatherRepository.load(this, "primary");
@@ -202,7 +205,7 @@ public class MainActivity extends BaseActivity implements SharedPreferences.OnSh
         TextView text = findViewById(R.id.warning_text);
         MaterialButton btn = findViewById(R.id.warning_button);
         boolean weather = Prefs.bool(this, Prefs.SHOW_WEATHER, true) && WidgetUpdater.anyWidget(this);
-        boolean auto = Prefs.intStr(this, Prefs.LOCATION_TYPE, 1) == 1;
+        boolean auto = Prefs.intStr(this, Prefs.LOCATION_TYPE, 1) == 1 && !ch.gerhardt.yacw.weather.Breezy.selected(this);
         int msg = 0;
         Runnable action = null;
         int btnText = R.string.more_info;

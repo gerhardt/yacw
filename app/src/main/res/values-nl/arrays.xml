@@ -15,6 +15,7 @@
         <item>OpenWeatherMap (API-sleutel)</item>
         <item>Tomorrow.io (API-sleutel)</item>
         <item>Weather.com (API-sleutel)</item>
+        <item>Breezy Weather-app (offline, zonder locatie)</item>
     </string-array>
     <string-array name="weatherUpdateIntervals">
         <item>Handmatig</item><item>Elke 30 minuten</item><item>Elk uur</item><item>Elke 2 uur</item><item>Elke 4 uur</item><item>Elke 6 uur</item><item>Elke 12 uur</item>

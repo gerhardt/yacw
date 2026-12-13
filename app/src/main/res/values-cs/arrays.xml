@@ -15,6 +15,7 @@
         <item>OpenWeatherMap (klíč API)</item>
         <item>Tomorrow.io (klíč API)</item>
         <item>Weather.com (klíč API)</item>
+        <item>Aplikace Breezy Weather (offline, bez polohy)</item>
     </string-array>
     <string-array name="weatherUpdateIntervals">
         <item>Ručně</item><item>Každých 30 minut</item><item>Každou hodinu</item><item>Každé 2 hodiny</item><item>Každé 4 hodiny</item><item>Každých 6 hodin</item><item>Každých 12 hodin</item>

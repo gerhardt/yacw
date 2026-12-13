@@ -37,20 +37,23 @@ public class WidgetActionReceiver extends BroadcastReceiver {
             case ACTION_SWITCH_MODE: {
                 int m = Prefs.intStr(c, Prefs.FW_MODE, 0);
                 Prefs.get(c).edit().putString(Prefs.FW_MODE, m == 0 ? "1" : "0").apply();
-                android.appwidget.AppWidgetManager am = android.appwidget.AppWidgetManager.getInstance(c);
-                for (int id : WidgetUpdater.ids(c, WidgetType.FORECAST)) WidgetUpdater.update(c, am, WidgetType.FORECAST, id);
+                WidgetUpdater.inBackground(this, c, WidgetActionReceiver::updateForecasts);
                 break;
             }
             case ACTION_HOUR: {
-                android.appwidget.AppWidgetManager am = android.appwidget.AppWidgetManager.getInstance(c);
-                for (int id : WidgetUpdater.ids(c, WidgetType.FORECAST)) WidgetUpdater.update(c, am, WidgetType.FORECAST, id);
+                WidgetUpdater.inBackground(this, c, WidgetActionReceiver::updateForecasts);
                 TickScheduler.scheduleHourly(c);
                 break;
             }
             case ACTION_TICK:
-                WidgetUpdater.updateTicking(c);
+                WidgetUpdater.inBackground(this, c, WidgetUpdater::updateTicking);
                 TickScheduler.scheduleNext(c);
                 break;
         }
+    }
+
+    private static void updateForecasts(Context c) {
+        android.appwidget.AppWidgetManager am = android.appwidget.AppWidgetManager.getInstance(c);
+        for (int id : WidgetUpdater.ids(c, WidgetType.FORECAST)) WidgetUpdater.update(c, am, WidgetType.FORECAST, id);
     }
 }

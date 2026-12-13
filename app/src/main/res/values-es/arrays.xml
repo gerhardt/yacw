@@ -15,6 +15,7 @@
         <item>OpenWeatherMap (clave API)</item>
         <item>Tomorrow.io (clave API)</item>
         <item>Weather.com (clave API)</item>
+        <item>App Breezy Weather (sin conexión, sin ubicación)</item>
     </string-array>
     <string-array name="weatherUpdateIntervals">
         <item>Manual</item><item>Cada 30 minutos</item><item>Cada hora</item><item>Cada 2 horas</item><item>Cada 4 horas</item><item>Cada 6 horas</item><item>Cada 12 horas</item>

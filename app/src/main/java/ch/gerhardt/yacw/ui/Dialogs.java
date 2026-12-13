@@ -507,6 +507,22 @@ public final class Dialogs {
                 .setNegativeButton(R.string.cancel, null).show();
     }
 
+    /** How to let the Breezy Weather app send its weather; opens it when installed. */
+    public static void breezy(Context c) {
+        boolean has = ch.gerhardt.yacw.weather.Breezy.installed(c);
+        MaterialAlertDialogBuilder b = new MaterialAlertDialogBuilder(c).setTitle(R.string.breezy_title)
+                .setMessage(has ? R.string.breezy_setup : R.string.breezy_missing);
+        if (has) {
+            b.setPositiveButton(R.string.breezy_open, (d, w) -> {
+                android.content.Intent i = c.getPackageManager().getLaunchIntentForPackage(ch.gerhardt.yacw.weather.Breezy.PACKAGE);
+                if (i != null) c.startActivity(i);
+            }).setNegativeButton(R.string.ok, null);
+        } else {
+            b.setPositiveButton(R.string.ok, null);
+        }
+        b.show();
+    }
+
     public static void locationRationale(BaseActivity a, boolean background) {
         new MaterialAlertDialogBuilder(a).setTitle(R.string.location_rationale_title)
                 .setMessage(background ? R.string.location_bg_rationale : R.string.location_rationale)

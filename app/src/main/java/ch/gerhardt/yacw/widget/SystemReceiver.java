@@ -11,7 +11,7 @@ public class SystemReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context c, Intent i) {
         String a = i.getAction() == null ? "" : i.getAction();
-        WidgetUpdater.updateAll(c);
+        WidgetUpdater.inBackground(this, c, WidgetUpdater::updateAll);
         if (Intent.ACTION_BOOT_COMPLETED.equals(a) || Intent.ACTION_MY_PACKAGE_REPLACED.equals(a)) {
             WeatherJobService.schedule(c);
             WeatherJobService.refreshNow(c, false);

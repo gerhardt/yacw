@@ -13,14 +13,18 @@ public abstract class ClockWidgetProvider extends AppWidgetProvider {
 
     @Override
     public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
-        for (int id : ids) WidgetUpdater.update(c, m, type(), id);
+        WidgetType t = type();
+        WidgetUpdater.inBackground(this, c, ac -> {
+            for (int id : ids) WidgetUpdater.update(ac, m, t, id);
+        });
         TickScheduler.ensure(c);
         WeatherJobService.schedule(c);
     }
 
     @Override
     public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int id, Bundle o) {
-        WidgetUpdater.update(c, m, type(), id);
+        WidgetType t = type();
+        WidgetUpdater.inBackground(this, c, ac -> WidgetUpdater.update(ac, m, t, id));
     }
 
     @Override

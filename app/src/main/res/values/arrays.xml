@@ -26,9 +26,10 @@
         <item>OpenWeatherMap (API key)</item>
         <item>Tomorrow.io (API key)</item>
         <item>Weather.com (API key)</item>
+        <item>Breezy Weather app (offline, no location)</item>
     </string-array>
     <string-array name="weatherProviders_values">
-        <item>openmeteo</item><item>meteoswiss</item><item>yrno</item><item>openweathermap</item><item>tomorrowio</item><item>weathercom</item>
+        <item>openmeteo</item><item>meteoswiss</item><item>yrno</item><item>openweathermap</item><item>tomorrowio</item><item>weathercom</item><item>breezy</item>
     </string-array>
     <string-array name="weatherUpdateIntervals">
         <item>Manual</item><item>Every 30 minutes</item><item>Every hour</item><item>Every 2 hours</item><item>Every 4 hours</item><item>Every 6 hours</item><item>Every 12 hours</item>

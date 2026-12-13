@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="breezy_title">Meteo da Breezy Weather</string>
+    <string name="breezy_setup">YACW riceve il meteo dall’app Breezy Weather. Così YACW non ha bisogno né di accesso a Internet né della posizione per il meteo.\n\nIn Breezy Weather apri Impostazioni → Moduli esterni → «Invia dati Gadgetbridge» e attiva YACW Clock. I widget si aggiornano quando Breezy Weather ha nuovi dati.\n\nGli avvisi meteo e l’indice di qualità dell’aria delle altre fonti non sono disponibili in questo modo.</string>
+    <string name="breezy_missing">Breezy Weather non è installato. Installalo (per esempio da F-Droid), poi attiva YACW Clock nelle sue impostazioni in Moduli esterni → «Invia dati Gadgetbridge».</string>
+    <string name="breezy_open">Apri Breezy Weather</string>
+    <string name="breezy_waiting">Ancora nessun dato da Breezy Weather</string>
+    <string name="breezy_location_not_needed">Non serve con Breezy Weather</string>
+</resources>

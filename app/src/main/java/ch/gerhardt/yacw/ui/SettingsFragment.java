@@ -284,11 +284,22 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Shared
                         Dialogs.apiKey(this, id, () -> lp.setValue(id));
                         return false;
                     }
+                    boolean breezy = ch.gerhardt.yacw.weather.Breezy.ID.equals(id);
+                    Preference loc = findPreference(Prefs.LOCATION_TYPE);
+                    if (loc != null) {
+                        loc.setEnabled(!breezy);
+                        loc.notifyDependencyChange(false);
+                    }
+                    if (breezy) Dialogs.breezy(requireContext());
                     return true;
                 });
                 return;
             case Prefs.LOCATION_TYPE:
+                lp.setEnabled(!ch.gerhardt.yacw.weather.Breezy.selected(requireContext()));
                 lp.setSummaryProvider(p -> {
+                    if (!p.isEnabled() && ch.gerhardt.yacw.weather.Breezy.selected(requireContext())) {
+                        return getString(R.string.breezy_location_not_needed);
+                    }
                     Weather.Loc l = WeatherRepository.primaryLocation(requireContext());
                     String e = String.valueOf(((ListPreference) p).getEntry());
                     if (l != null && !l.name.isEmpty()) e += " (" + l.name + ")";

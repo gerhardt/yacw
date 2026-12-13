@@ -15,6 +15,7 @@
         <item>OpenWeatherMap (API-nyckel)</item>
         <item>Tomorrow.io (API-nyckel)</item>
         <item>Weather.com (API-nyckel)</item>
+        <item>Appen Breezy Weather (offline, utan plats)</item>
     </string-array>
     <string-array name="weatherUpdateIntervals">
         <item>Manuellt</item><item>Var 30:e minut</item><item>Varje timme</item><item>Varannan timme</item><item>Var 4:e timme</item><item>Var 6:e timme</item><item>Var 12:e timme</item>
