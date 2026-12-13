@@ -22,7 +22,7 @@ public final class FxParams {
             OUTLINE_COLOR = "fxOutlineColor", OUTLINE_PERIOD = "fxOutlinePeriod", RINGS = "fxRings";
     public static final String DEPTH = "fxDepth", DEPTH_AMOUNT = "fxDepthAmount", DEPTH_DIR = "fxDepthDir", DEPTH_COLOR = "fxDepthColor";
     public static final String GLOW = "fxGlow", GLOW_COLOR = "fxGlowColor", FOG = "fxFog", FOG_COLOR = "fxFogColor",
-            BLUR = "fxBlur", MOTION = "fxMotion";
+            BLUR = "fxBlur", MOTION = "fxMotion", HALO = "fxHalo";
     public static final String DISTORT = "fxDistort", DISTORT_AMOUNT = "fxDistortAmount";
     /** Which elements are drawn with the effects (set in the Text colours dialog). The colon goes with the hours. */
     public static final String EL_HOURS = "fxElHours", EL_MIN = "fxElMinutes", EL_AMPM = "fxElAmPm", EL_DATE = "fxElDate",
@@ -36,6 +36,8 @@ public final class FxParams {
     public static final int OUTLINE_NONE = 0, OUTLINE_AROUND = 1, OUTLINE_ONLY = 2, OUTLINE_RINGS = 3, OUTLINE_INWARD = 4;
     public static final int OMODE_COLOR = 0, OMODE_RAINBOW = 1, OMODE_RAINBOW_STEPS = 2, OMODE_FILL = 3;
     public static final int DEPTH_NONE = 0, DEPTH_SHINE = 1, DEPTH_EMBOSS = 2, DEPTH_3D = 3, DEPTH_LONG = 4, DEPTH_SOFT = 5, DEPTH_HARD = 6;
+    /** How glow and fog are measured: from the lines as they are, or the same for thin and thick lines. */
+    public static final int HALO_THICKNESS = 0, HALO_EVEN = 1;
     public static final int DIST_NONE = 0, DIST_PIXEL = 1, DIST_DIZZY = 2, DIST_MELT = 3, DIST_BRUSH = 4, DIST_FLICKER = 5, DIST_GLITCH = 6;
 
     /** Defaults; the settings screen and the looks use the same table. */
@@ -74,6 +76,7 @@ public final class FxParams {
         DEF.put(GLOW_COLOR, 0xFF00E5FF);
         DEF.put(FOG, 0);
         DEF.put(FOG_COLOR, 0xFFFFFFFF);
+        DEF.put(HALO, "0");
         DEF.put(BLUR, 0);
         DEF.put(MOTION, 0);
         DEF.put(DISTORT, "0");
@@ -94,7 +97,7 @@ public final class FxParams {
     public final int plate;
     public final int outline, outlineWidth, outlineMode, outlineColor, outlinePeriod, rings;
     public final int depth, depthAmount, depthDir, depthColor;
-    public final int glow, glowColor, fog, fogColor, blur, motion;
+    public final int glow, glowColor, fog, fogColor, halo, blur, motion;
     public final int distort, distortAmount;
     /** The chosen picture for the image fill, or null. */
     public final File image;
@@ -132,6 +135,7 @@ public final class FxParams {
         glowColor = i(m, GLOW_COLOR);
         fog = i(m, FOG);
         fogColor = i(m, FOG_COLOR);
+        halo = i(m, HALO);
         blur = i(m, BLUR);
         motion = i(m, MOTION);
         distort = i(m, DISTORT);
@@ -202,6 +206,11 @@ public final class FxParams {
         return 0.12f + fog / 100f * 0.45f;
     }
 
+    /** Half the width of the band around the letters' edges that glow and fog start from (HALO_EVEN). */
+    float haloBandEm() {
+        return halo == HALO_EVEN ? 0.05f : 0f;
+    }
+
     float blurEm() {
         return blur / 100f * 0.12f;
     }
@@ -241,8 +250,8 @@ public final class FxParams {
     public RectF margins() {
         float o = outline == OUTLINE_AROUND ? outlineEm() : outline == OUTLINE_ONLY ? outlineEm() / 2 : outline == OUTLINE_RINGS ? outlineEm() * rings : 0f;
         float around = 0.04f;                                              // anti-aliasing, the normal text shadow
-        if (glow > 0) around = Math.max(around, glowEm() * 1.4f);
-        if (fog > 0) around = Math.max(around, fogEm() * 1.1f);
+        if (glow > 0) around = Math.max(around, glowEm() * 1.4f + haloBandEm());
+        if (fog > 0) around = Math.max(around, fogEm() * 1.1f + haloBandEm());
         if (blur > 0) around = Math.max(around, blurEm() * 2.2f);
         if (distort == DIST_DIZZY) around = Math.max(around, 0.03f + distortAmount / 100f * 0.1f);
         if (distort == DIST_GLITCH) around = Math.max(around, 0.02f + distortAmount / 100f * 0.12f);

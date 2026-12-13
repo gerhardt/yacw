@@ -50,6 +50,7 @@
     <string name="fx_fog">Dimma</string>
     <string name="fx_fog_color">Dimfärg</string>
     <string name="fx_blur">Oskärpa</string>
+    <string name="fx_halo">Styrka för glöd och dimma</string>
     <string name="fx_motion">Rörelseoskärpa</string>
     <string name="fx_cat_distort">Förvrängning</string>
     <string name="fx_distort">Förvrängning</string>
@@ -121,6 +122,10 @@
         <item>Ned till vänster</item>
         <item>Upp till höger</item>
         <item>Upp till vänster</item>
+    </string-array>
+    <string-array name="fx_halos">
+        <item>Ökar med linjetjockleken</item>
+        <item>Samma för tunna och tjocka linjer</item>
     </string-array>
     <string-array name="fx_distorts">
         <item>Ingen</item>

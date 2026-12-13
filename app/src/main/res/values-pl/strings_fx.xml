@@ -50,6 +50,7 @@
     <string name="fx_fog">Mgła</string>
     <string name="fx_fog_color">Kolor mgły</string>
     <string name="fx_blur">Rozmycie</string>
+    <string name="fx_halo">Siła poświaty i mgły</string>
     <string name="fx_motion">Rozmycie ruchu</string>
     <string name="fx_cat_distort">Zniekształcenie</string>
     <string name="fx_distort">Zniekształcenie</string>
@@ -121,6 +122,10 @@
         <item>W lewo w dół</item>
         <item>W prawo w górę</item>
         <item>W lewo w górę</item>
+    </string-array>
+    <string-array name="fx_halos">
+        <item>Rośnie z grubością linii</item>
+        <item>Taka sama dla cienkich i grubych linii</item>
     </string-array>
     <string-array name="fx_distorts">
         <item>Brak</item>

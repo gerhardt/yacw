@@ -220,9 +220,11 @@ public final class TextFx {
         }
         Bitmap mask = shape.extractAlpha();
         Paint mp = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG);
+        // glow and fog start from the letters, or from a band of fixed width along their edges (same for thin and thick lines)
+        Bitmap halo = (p.glow > 0 || p.fog > 0) && p.halo == FxParams.HALO_EVEN ? band(shape, W, H, p.haloBandEm() * em) : shape;
         Bitmap fog = null;
         if (p.fog > 0) {
-            fog = fog(shape, W, H, em, p);
+            fog = fog(halo, W, H, em, p);
             rc.drawBitmap(fog, 0, 0, null);
         }
         float d = p.depthEm() * em;
@@ -281,7 +283,7 @@ public final class TextFx {
             int[] off = new int[2];
             Paint bp = new Paint();
             bp.setMaskFilter(new BlurMaskFilter(Math.max(1f, p.glowEm() * em), BlurMaskFilter.Blur.NORMAL));
-            Bitmap gl = shape.extractAlpha(bp, off);
+            Bitmap gl = halo.extractAlpha(bp, off);
             mp.setColor(p.glowColor | 0xFF000000);
             mp.setAlpha(Color.alpha(p.glowColor));
             int times = p.glow > 66 ? 3 : p.glow > 33 ? 2 : 1;
@@ -603,6 +605,25 @@ public final class TextFx {
         out.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
         new Canvas(plate).drawBitmap(mask, 0, 0, out);
         return plate;
+    }
+
+    /**
+     * The letters reduced to a band of the same width along all their edges: a thin line becomes about as wide
+     * as the band, and the inside of thick letters is left out, so the glow around both is equally strong.
+     */
+    private static Bitmap band(Bitmap shape, int W, int H, float r) {
+        int N = W * H;
+        int[] px = new int[N];
+        shape.getPixels(px, 0, W, 0, 0, W, H);
+        float[] a = new float[N];
+        for (int i = 0; i < N; i++) a[i] = (px[i] >>> 24) / 255f;
+        float[] sd = signedDistance(a, W, H);
+        r = Math.max(1.5f, r);
+        for (int i = 0; i < N; i++) {
+            float v = clamp(r - Math.abs(sd[i]) + 0.5f);
+            px[i] = Math.round(v * 255) << 24;
+        }
+        return Bitmap.createBitmap(px, W, H, Bitmap.Config.ARGB_8888);
     }
 
     /** Fog: a blurred halo of the letters, broken up by cloudy noise (computed at a quarter of the size). */

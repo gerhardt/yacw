@@ -50,6 +50,7 @@
     <string name="fx_fog">Niebla</string>
     <string name="fx_fog_color">Color de la niebla</string>
     <string name="fx_blur">Desenfoque</string>
+    <string name="fx_halo">Intensidad del brillo y la niebla</string>
     <string name="fx_motion">Desenfoque de movimiento</string>
     <string name="fx_cat_distort">Distorsión</string>
     <string name="fx_distort">Distorsión</string>
@@ -121,6 +122,10 @@
         <item>Abajo a la izquierda</item>
         <item>Arriba a la derecha</item>
         <item>Arriba a la izquierda</item>
+    </string-array>
+    <string-array name="fx_halos">
+        <item>Crece con el grosor de las líneas</item>
+        <item>Igual para líneas finas y gruesas</item>
     </string-array>
     <string-array name="fx_distorts">
         <item>Ninguna</item>

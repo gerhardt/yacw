@@ -50,6 +50,7 @@
     <string name="fx_fog">Nebbia</string>
     <string name="fx_fog_color">Colore della nebbia</string>
     <string name="fx_blur">Sfocatura</string>
+    <string name="fx_halo">Intensità di bagliore e nebbia</string>
     <string name="fx_motion">Sfocatura di movimento</string>
     <string name="fx_cat_distort">Distorsione</string>
     <string name="fx_distort">Distorsione</string>
@@ -121,6 +122,10 @@
         <item>In basso a sinistra</item>
         <item>In alto a destra</item>
         <item>In alto a sinistra</item>
+    </string-array>
+    <string-array name="fx_halos">
+        <item>Cresce con lo spessore delle linee</item>
+        <item>Uguale per linee sottili e spesse</item>
     </string-array>
     <string-array name="fx_distorts">
         <item>Nessuna</item>

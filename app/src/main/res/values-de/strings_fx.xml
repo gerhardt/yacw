@@ -50,6 +50,7 @@
     <string name="fx_fog">Nebel</string>
     <string name="fx_fog_color">Nebelfarbe</string>
     <string name="fx_blur">Unschärfe</string>
+    <string name="fx_halo">Stärke von Leuchten und Nebel</string>
     <string name="fx_motion">Bewegungsunschärfe</string>
     <string name="fx_cat_distort">Verzerrung</string>
     <string name="fx_distort">Verzerrung</string>
@@ -121,6 +122,10 @@
         <item>Nach links unten</item>
         <item>Nach rechts oben</item>
         <item>Nach links oben</item>
+    </string-array>
+    <string-array name="fx_halos">
+        <item>Wächst mit der Liniendicke</item>
+        <item>Gleich für dünne und dicke Linien</item>
     </string-array>
     <string-array name="fx_distorts">
         <item>Keine</item>

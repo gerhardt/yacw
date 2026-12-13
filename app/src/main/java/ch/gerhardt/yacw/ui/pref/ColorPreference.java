@@ -82,4 +82,15 @@ public class ColorPreference extends Preference {
             }
         });
     }
+
+    private int lastShown = Integer.MIN_VALUE;
+
+    /** Redraws the item when the stored value was changed elsewhere (a look, a restored backup). */
+    public void shown() {
+        int v = value();
+        if (v != lastShown) {
+            lastShown = v;
+            notifyChanged();
+        }
+    }
 }

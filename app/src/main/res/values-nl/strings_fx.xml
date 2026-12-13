@@ -50,6 +50,7 @@
     <string name="fx_fog">Mist</string>
     <string name="fx_fog_color">Mistkleur</string>
     <string name="fx_blur">Vervaging</string>
+    <string name="fx_halo">Sterkte van gloed en mist</string>
     <string name="fx_motion">Bewegingsonscherpte</string>
     <string name="fx_cat_distort">Vervorming</string>
     <string name="fx_distort">Vervorming</string>
@@ -121,6 +122,10 @@
         <item>Naar linksonder</item>
         <item>Naar rechtsboven</item>
         <item>Naar linksboven</item>
+    </string-array>
+    <string-array name="fx_halos">
+        <item>Groeit met de lijndikte</item>
+        <item>Gelijk voor dunne en dikke lijnen</item>
     </string-array>
     <string-array name="fx_distorts">
         <item>Geen</item>

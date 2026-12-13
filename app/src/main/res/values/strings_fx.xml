@@ -50,6 +50,7 @@
     <string name="fx_fog">Fog</string>
     <string name="fx_fog_color">Fog color</string>
     <string name="fx_blur">Blur</string>
+    <string name="fx_halo">Glow and fog strength</string>
     <string name="fx_motion">Motion blur</string>
     <string name="fx_cat_distort">Distortion</string>
     <string name="fx_distort">Distortion</string>
@@ -121,6 +122,10 @@
         <item>Down left</item>
         <item>Up right</item>
         <item>Up left</item>
+    </string-array>
+    <string-array name="fx_halos">
+        <item>Grows with the line thickness</item>
+        <item>Same for thin and thick lines</item>
     </string-array>
     <string-array name="fx_distorts">
         <item>None</item>

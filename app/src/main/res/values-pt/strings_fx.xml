@@ -50,6 +50,7 @@
     <string name="fx_fog">Nevoeiro</string>
     <string name="fx_fog_color">Cor do nevoeiro</string>
     <string name="fx_blur">Desfocagem</string>
+    <string name="fx_halo">Intensidade do brilho e do nevoeiro</string>
     <string name="fx_motion">Desfocagem de movimento</string>
     <string name="fx_cat_distort">Distorção</string>
     <string name="fx_distort">Distorção</string>
@@ -121,6 +122,10 @@
         <item>Para baixo à esquerda</item>
         <item>Para cima à direita</item>
         <item>Para cima à esquerda</item>
+    </string-array>
+    <string-array name="fx_halos">
+        <item>Aumenta com a espessura das linhas</item>
+        <item>Igual para linhas finas e grossas</item>
     </string-array>
     <string-array name="fx_distorts">
         <item>Nenhuma</item>

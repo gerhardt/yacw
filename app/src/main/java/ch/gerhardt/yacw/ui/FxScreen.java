@@ -26,6 +26,7 @@ import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceScreen;
 import androidx.preference.PreferenceViewHolder;
 import androidx.preference.SwitchPreferenceCompat;
+import androidx.preference.TwoStatePreference;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -126,6 +127,7 @@ final class FxScreen {
         glow.addPreference(new ColorPreference(c, GLOW_COLOR, R.string.fx_glow_color, (Integer) DEF.get(GLOW_COLOR), true));
         glow.addPreference(new SliderPreference(c, FOG, R.string.fx_fog, 0, 100, 0, null));
         glow.addPreference(new ColorPreference(c, FOG_COLOR, R.string.fx_fog_color, (Integer) DEF.get(FOG_COLOR), true));
+        list(glow, HALO, R.string.fx_halo, R.array.fx_halos);
         glow.addPreference(new SliderPreference(c, BLUR, R.string.fx_blur, 0, 100, 0, null));
         glow.addPreference(new SliderPreference(c, MOTION, R.string.fx_motion, 0, 100, 0, null));
 
@@ -189,6 +191,7 @@ final class FxScreen {
             Preference x = root.getPreference(i);
             if (!ON.equals(x.getKey())) x.setVisible(on);
         }
+        sync(f, m);
         if (!on) return;
         boolean grad = p.fill == FILL_GRADIENT, custom = grad && p.gradient == 0;
         boolean pat = p.fill == FILL_PATTERN, bands = pat || p.fill == FILL_CONTOUR || p.fill == FILL_SPIRAL;
@@ -221,6 +224,7 @@ final class FxScreen {
         vis(f, DEPTH_COLOR, p.depth >= DEPTH_3D);
         vis(f, GLOW_COLOR, p.glow > 0);
         vis(f, FOG_COLOR, p.fog > 0);
+        vis(f, HALO, p.glow > 0 || p.fog > 0);
         vis(f, DISTORT_AMOUNT, p.distort != DIST_NONE && p.distort != DIST_FLICKER);
 
         Preference el = f.findPreference(ELEMENTS);
@@ -234,6 +238,33 @@ final class FxScreen {
         if (pp instanceof SwatchPref) ((SwatchPref) pp).set(patternSwatch(c, p, p.pattern, 64, 30));
         Preference sm = f.findPreference(SAMPLE);
         if (sm instanceof SamplePreference) ((SamplePreference) sm).render();
+    }
+
+    /**
+     * Shows the stored values in the items. A look, the gradient, pattern and image choosers write the settings
+     * directly; without this a list would keep showing its old value, and choosing that value again would not
+     * store it (a list only stores a value that differs from the one it shows).
+     */
+    private static void sync(SettingsFragment f, Map<String, ?> m) {
+        for (Map.Entry<String, Object> e : DEF.entrySet()) {
+            String k = e.getKey();
+            Preference x = f.findPreference(k);
+            if (x == null) continue;
+            Object v = m.containsKey(k) ? m.get(k) : e.getValue();
+            if (x instanceof ListPreference) {
+                ListPreference lp = (ListPreference) x;
+                String s = String.valueOf(v);
+                if (!s.equals(lp.getValue())) lp.setValue(s);
+            } else if (x instanceof TwoStatePreference) {
+                TwoStatePreference tp = (TwoStatePreference) x;
+                boolean b = v instanceof Boolean ? (Boolean) v : (Boolean) e.getValue();
+                if (tp.isChecked() != b) tp.setChecked(b);
+            } else if (x instanceof SliderPreference) {
+                ((SliderPreference) x).shown();
+            } else if (x instanceof ColorPreference) {
+                ((ColorPreference) x).shown();
+            }
+        }
     }
 
     private static void vis(SettingsFragment f, String key, boolean v) {

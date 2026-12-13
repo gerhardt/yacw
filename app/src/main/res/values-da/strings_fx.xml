@@ -50,6 +50,7 @@
     <string name="fx_fog">Tåge</string>
     <string name="fx_fog_color">Tågefarve</string>
     <string name="fx_blur">Sløring</string>
+    <string name="fx_halo">Styrke af glød og tåge</string>
     <string name="fx_motion">Bevægelsessløring</string>
     <string name="fx_cat_distort">Forvrængning</string>
     <string name="fx_distort">Forvrængning</string>
@@ -121,6 +122,10 @@
         <item>Ned til venstre</item>
         <item>Op til højre</item>
         <item>Op til venstre</item>
+    </string-array>
+    <string-array name="fx_halos">
+        <item>Vokser med stregtykkelsen</item>
+        <item>Ens for tynde og tykke streger</item>
     </string-array>
     <string-array name="fx_distorts">
         <item>Ingen</item>

@@ -50,6 +50,7 @@
     <string name="fx_fog">Brouillard</string>
     <string name="fx_fog_color">Couleur du brouillard</string>
     <string name="fx_blur">Flou</string>
+    <string name="fx_halo">Intensité de la lueur et du brouillard</string>
     <string name="fx_motion">Flou de mouvement</string>
     <string name="fx_cat_distort">Déformation</string>
     <string name="fx_distort">Déformation</string>
@@ -121,6 +122,10 @@
         <item>Vers le bas à gauche</item>
         <item>Vers le haut à droite</item>
         <item>Vers le haut à gauche</item>
+    </string-array>
+    <string-array name="fx_halos">
+        <item>Augmente avec l\'épaisseur des traits</item>
+        <item>Identique pour traits fins et épais</item>
     </string-array>
     <string-array name="fx_distorts">
         <item>Aucune</item>
