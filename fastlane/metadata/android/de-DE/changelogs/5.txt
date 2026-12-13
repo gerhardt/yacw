@@ -1,0 +1,5 @@
+• Leuchten, Nebel und Unschärfe machen die Uhrzeit nicht mehr kleiner; dicke Umrisse werden am Widgetrand nicht mehr abgeschnitten
+• Behoben: sehr große Uhren wurden zu klein und nicht mittig gezeichnet
+• Nebel und Leuchten laufen am Widgetrand weich aus und bleiben um die Uhrzeit zentriert
+• Widgets werden im Hintergrund gezeichnet: kein Hängen bei aufwendigen Effekten
+• Neue Wetterquelle „Breezy-Weather-App“: ohne Netz und ohne Standort

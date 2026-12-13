@@ -24,6 +24,7 @@
 <ul>
 <li>Ohne Schlüssel: Open-Meteo, MeteoSwiss ICON-CH (über Open-Meteo) und MET Norway</li>
 <li>Mit eigenem API-Schlüssel: OpenWeatherMap, Tomorrow.io, Weather.com</li>
+<li>Offline: Die App Breezy Weather sendet ihre Vorhersage an YACW, das dann für das Wetter weder Netz noch Standort braucht</li>
 <li>Ausführliches Vorhersagefenster, Luftqualitätsindex, Wetterbenachrichtigungen und Unwetterwarnungen (US NWS, MeteoAlarm)</li>
 <li>Einfarbige, farbige oder Emoji-Wettersymbole</li>
 <li>Automatischer Standort (auf etwa 1 km gerundet) oder eine gewählte Stadt</li>

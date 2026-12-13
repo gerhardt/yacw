@@ -1,0 +1,5 @@
+• Glow, fog and blur no longer make the time smaller; thick outlines are no longer cut at the widget edge
+• Fix: very large clocks were drawn too small and off-centre
+• Fog and glow fade out softly at the widget edge and stay centred on the time
+• Widgets are drawn in the background: no hangs with heavy effects
+• New weather source "Breezy Weather app": no network and no location needed
