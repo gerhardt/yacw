@@ -276,10 +276,11 @@ public final class TextFx {
                 break;
             default:
                 if (textShadow && p.glow == 0 && !p.cutout) {
+                    // the widget's plain text shadow follows what is drawn: hollow or invisible letters get no dark inside
                     int[] off = new int[2];
                     Paint bp = new Paint();
                     bp.setMaskFilter(new BlurMaskFilter(Math.max(1f, em / 40f), BlurMaskFilter.Blur.NORMAL));
-                    Bitmap sh = shape.extractAlpha(bp, off);
+                    Bitmap sh = body.extractAlpha(bp, off);
                     mp.setColor(0xFF000000);
                     mp.setAlpha(0xB0);
                     uc.drawBitmap(sh, off[0], off[1] + Math.max(1f, em / 60f), mp);
