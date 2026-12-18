@@ -1,0 +1,2 @@
+• Behoben: Mit Schrifteffekten ohne Füllung machte der Textschatten hohle Buchstaben innen dunkel
+• Die Vorschau der Schrifteffekte zeigt jetzt den Textschatten, wenn er eingeschaltet ist

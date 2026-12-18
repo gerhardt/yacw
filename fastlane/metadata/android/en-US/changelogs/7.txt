@@ -1,0 +1,2 @@
+• Fix: with font effects and no fill, the text shadow made hollow letters dark inside
+• The font effects preview now shows the text shadow when it is on
