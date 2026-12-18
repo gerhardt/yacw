@@ -563,10 +563,12 @@ final class FxScreen {
             int gen = ++generation;
             boolean on = Prefs.bool(c, ON, false);
             Map<String, ?> m = Prefs.get(c).getAll();
-            int color = new ch.gerhardt.yacw.widget.WidgetStyle(c, ch.gerhardt.yacw.widget.WidgetType.SMALL).cHours | 0xFF000000;
+            ch.gerhardt.yacw.widget.WidgetStyle st = new ch.gerhardt.yacw.widget.WidgetStyle(c, ch.gerhardt.yacw.widget.WidgetType.SMALL);
+            int color = st.cHours | 0xFF000000;
+            boolean shadow = st.shadow;
             BG.execute(() -> {
                 if (gen != generation) return;
-                Bitmap b = ClockRenderer.sample(c, on ? FxParams.of(c, m) : null, "12:34", 56, color);
+                Bitmap b = ClockRenderer.sample(c, on ? FxParams.of(c, m) : null, "12:34", 56, color, shadow);
                 MAIN.post(() -> {
                     if (gen != generation) return;
                     bmp = b;

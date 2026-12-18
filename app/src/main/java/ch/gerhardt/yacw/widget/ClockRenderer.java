@@ -184,10 +184,15 @@ public final class ClockRenderer {
 
     /** Sample of the font effects ("12:34" in the time font) for the settings. */
     public static Bitmap sample(Context c, FxParams fx, String text, float sp, int color) {
+        return sample(c, fx, text, sp, color, false);
+    }
+
+    /** {@code shadow}: with the widget's text shadow, as on the home screen. */
+    public static Bitmap sample(Context c, FxParams fx, String text, float sp, int color, boolean shadow) {
         // like the hours of the widget: bold if "Bold hours" is on
         boolean bold = ch.gerhardt.yacw.Prefs.bool(c, ch.gerhardt.yacw.Prefs.BOLD_HOURS, false);
         Typeface tf = FontManager.typeface(c, FontManager.current(c), bold);
-        Paint p = paint(c, tf, px(c, sp), color, false);
+        Paint p = paint(c, tf, px(c, sp), color, shadow && fx == null);
         Paint.FontMetrics fm = p.getFontMetrics();
         Rect r = new Rect();
         p.getTextBounds(text, 0, text.length(), r);
@@ -196,7 +201,7 @@ public final class ClockRenderer {
         float h = Math.max(1, r.bottom) - fm.ascent + 2 * pad;
         List<Piece> runs = new ArrayList<>();
         runs.add(new Piece(text, p, pad, pad - fm.ascent, fx != null));
-        Bitmap b = render(fx, false, w, h, runs, p.getTextSize());
+        Bitmap b = render(fx, shadow, w, h, runs, p.getTextSize());
         // a window of fixed size around the text: the picture is scaled to fit its view, so the room of a strong glow
         // or fog would make the letters smaller. What reaches beyond the window fades out before its edges.
         float em = p.getTextSize();
